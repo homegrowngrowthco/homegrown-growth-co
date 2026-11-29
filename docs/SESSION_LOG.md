@@ -2,7 +2,7 @@
 
 Append-only archive, moved verbatim from CLAUDE.md on 2026-07-18. Entries are strictly newest-first.
 
-New-entry convention: one entry per session, 20 lines or fewer (shipped / SHAs / verify / revert / gotchas). Docs-only commits go direct to the default branch (`main`).
+New-entry convention: one entry per session, 20 lines or fewer (shipped / SHAs / verify / revert / gotchas). Docs-only commits need no PR but are made in a worktree, never in the main checkout (ops root `CLAUDE.md` rule 2; issue 280 D, 2026-11-29).
 
 Archived text below is preserved as originally written.
 
