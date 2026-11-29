@@ -59,7 +59,7 @@ Open tasks live in [`TODO.md`](TODO.md), the single source of truth, ranked and 
 - **`docs/SESSION_LOG.md` is the append-only history**, strictly newest-first. One entry per session, 20 lines or fewer: shipped / SHAs / verify / revert / gotchas.
 - **`TODO.md` holds open tasks only.** Delete `[x]` items when done (rescue any live follow-up as a new open item first); keep each item to 3 lines or fewer; detail belongs in `SITE_STATUS.md` or the session log.
 - **Guardrail:** `npm run qa:docs` (`scripts/lint-docs.mjs`) fails if CLAUDE.md exceeds 400 lines or TODO.md contains `- [x]`; warns on open items over 400 chars.
-- Docs-only commits go direct to `main` (they produce a byte-identical site build). Feature work uses branches + `--no-ff` merges.
+- Docs-only commits need no PR but are made in a worktree, never in the main checkout (ops root `CLAUDE.md` rule 2; issue 280 D, 2026-11-29); they produce a byte-identical site build. Feature work uses branches + `--no-ff` merges.
 - No em or en dashes in newly authored site copy or docs prose (archived text stays as written).
 - Git: stage explicit paths (never `git add -A`); secret-scan the staged diff before pushing.
 
