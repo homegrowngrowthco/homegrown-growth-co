@@ -47,7 +47,7 @@ Static marketing site for Homegrown Growth Co., Ian's fractional growth-operatio
 None for build. Deploy uses GitHub Actions secrets `NETLIFY_AUTH_TOKEN` + `NETLIFY_SITE_ID`.
 
 ## Deployment
-Push to `main` triggers GitHub Actions: `npm ci && npm run build && netlify deploy --dir=dist --prod`, then an IndexNow ping. End-to-end ~1 minute. PRs deploy a Netlify branch preview (deploy-ID URL, not a `deploy-preview-N` URL; the Netlify GitHub App is not installed).
+Push to `main` triggers GitHub Actions: `npm ci && npm run build && netlify deploy --dir=dist --prod`, then an IndexNow ping. End-to-end ~1 minute. PRs deploy a Netlify branch preview (deploy-ID URL, not a `deploy-preview-N` URL; the Netlify GitHub App is not installed). To find a PR's preview URL: `gh run list --branch <branch> --limit 1 --json databaseId` for the run id, then `gh run view <run-id> --log | grep -iE "netlify\.app|build logs"`. An empty commit does not reliably start a new PR run; close and reopen the PR or run `gh pr update-branch <n>`.
 
 **When adding a new page**, use `/add-page <slug>`: it scaffolds `src/pages/<slug>.astro` and appends the URL to the IndexNow list in `deploy.yml`. Sitemap and nav/footer are automatic. Manual path: create the page, append to the IndexNow `urlList`, optionally update `link-check.yml` + `SITE_STATUS.md`.
 
@@ -67,13 +67,13 @@ Open tasks live in [`TODO.md`](TODO.md), the single source of truth, ranked and 
 - **PS 5.1 mangles embedded double quotes in `git commit -m`.** Write the message to a file and use `git commit -F`.
 - **Netlify deploy previews send `X-Robots-Tag: noindex`.** Lighthouse SEO ~0.69 on previews is an artifact; audit prod for a true score.
 - **Netlify strips `data-netlify` from rendered HTML.** That is the detection SUCCESS signal, not a regression.
-- **Editing `.github/workflows/*` needs the gh token `workflow` scope** (the token has it; see memory).
+- **Editing `.github/workflows/*` needs the gh token `workflow` scope** (the token has it since 2026-06-12; if a workflow-scope error reappears after a re-auth, run `gh auth refresh -s workflow`).
 - **Lighthouse CLI exits 1 even on success** (still writes valid JSON); occasional runs need one retry.
-- **IndexNow pings Bing/Yandex only and link-check is CI-only.** Neither affects Google indexing. GSC's Pages report lags the live index by days; trust the URL Inspection API (`/gsc-status`).
+- **IndexNow pings Bing/Yandex only and link-check is CI-only.** Neither affects Google indexing. GSC's Pages report lags the live index by days; trust the URL Inspection API (`/gsc-status`). The same cached `~/.gsc` token covers the Search Analytics API (`webmasters.readonly`: clicks, impressions, CTR and position by query, page or date), so no new consent is needed. The Links report is NOT in the API: a backlink check needs a manual export from the Search Console UI.
 - **Keep schema single-sourced from visible content** (ServicePage FAQ text derives from `htmlA`; `/services` ItemList builds from the rendered array). Never reintroduce a parallel schema field.
 - **Twilio SMS compliance:** sole-prop legal name = `Ian Chamberland` (DBA Homegrown Growth Co.); SMS consent must be standalone (never bundled with terms/intake/contract wording anywhere, including Twilio free-text fields); site copy is strictly transactional, "no marketing" stated.
 - **Local `npm run build` fails on Ian's laptop since Astro 7** (seen 2026-11-10): Windows Smart App Control blocks rolldown's native binding (`An Application Control policy has blocked this file`). Never work around the policy; build in CI (the PR's Deploy workflow and its Netlify preview).
-- **Stale `.astro` content-store cache** can throw phantom "duplicate id" glob-loader warnings; delete `.astro/` + `dist/` and rebuild.
+- **Stale `.astro` content-store cache** can throw phantom "duplicate id" glob-loader warnings; delete `.astro/` + `dist/` and `node_modules/.astro` (the content-layer cache, `data-store.json`, lives there since Astro 5), then rebuild. `npm ci` clears it, so CI never shows this.
 - **Flat output is load-bearing.** The directory format reintroduces trailing-slash 301 chains. Under Astro 7 the setting is `build.format: 'preserve'` (`'file'` breaks the homepage font preload); with it, add a page as `src/pages/<slug>.astro`, never `<dir>/index.astro` (see `astro.config.mjs`).
 - Resources posts support an optional `faqs:[{q,a}]` frontmatter field that renders a visible accordion AND emits FAQPage schema from the same array.
 
