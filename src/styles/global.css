@@ -150,6 +150,10 @@ ul, ol { list-style: none; }
 button { cursor: pointer; border: none; background: none; font: inherit; }
 input, textarea { font: inherit; }
 
+/* The hidden attribute always hides. A class that sets display (.sms-form's flex) otherwise beats the
+   browser's own [hidden] rule, so script that set form.hidden = true left the form on screen. */
+[hidden] { display: none !important; }
+
 /* ============================================================
    TYPOGRAPHY
    ============================================================ */
@@ -3607,8 +3611,19 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 0 3px rgba(74, 173, 168, 0.18);
 }
 
-.form-field input:invalid:not(:placeholder-shown) {
+/* Red border only once the user has interacted with the field or tried to submit, never on an untouched
+   form. An input with no placeholder (the SMS form's name and email) never matches :placeholder-shown, so
+   the old :invalid:not(:placeholder-shown) rule marked those red on page load. */
+.form-field input:user-invalid {
   border-color: #c0392b;
+}
+
+/* Fallback for browsers without :user-invalid: the old rule, kept only for inputs that have a placeholder,
+   where :placeholder-shown tells an empty field from a typed one and cannot misfire on load. */
+@supports not selector(:user-invalid) {
+  .form-field input[placeholder]:invalid:not(:placeholder-shown) {
+    border-color: #c0392b;
+  }
 }
 
 .form-field__help {
