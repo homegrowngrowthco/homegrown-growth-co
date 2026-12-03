@@ -18,6 +18,9 @@ Archived text below is preserved as originally written.
 - Found, not fixed on the live site: in the drafts' menu script a mouse click closed the Services menu that hover had just opened (fixed in A2's `main.js`). Whether the live site's menu does the same was not checked.
 - Gotchas: every push to `main` deploys production, a docs-only one included, so this entry rides on the revamp branch `op1818-revamp`. A PR's CI makes a Netlify draft deploy, which is the preview (a local `npm run build` is blocked on the laptop).
 - Next: Ian picks a direction on ops issue 297; then build it into Home, Services, Pricing and ROI call on this branch, PR, preview link, his go before merge.
+- Build, nothing merged: Ian picked A2 ("Build the serif"). PR #15 from `op1818-revamp`: new tokens and the two fonts (Geist removed), header with the Services menu (the live menu was hover-only CSS, so it had no click-closes bug; the new one takes the mock's fix), footer, Home rebuilt from A2, Services, Pricing and ROI call rebuilt in the same system, every other route restyled through `global.css` with labels above headings, pills, uppercase, monospace, shadows and gradients removed. Locked items unchanged: `SmsOptInForm.astro` untouched, form names and fields, Netlify stubs, `analytics.js`, Calendly embed and `book_roi_call`, URLs, `netlify.toml`.
+- Verify: `node C:/tmp/hgc-revamp/op1818/build/sweep.cjs <preview url>` (28 routes at 1440 and 390, POSTs and analytics blocked) and `node C:/tmp/hgc-revamp/op1818/build/functional.cjs <preview url>` (menu, audit form, SMS consent compared with production, Calendly, analytics requests seen then aborted).
+- Revert: close PR #15 (nothing merged, production untouched). Found, not changed: `/roi-call` mounts two Calendly iframes, on production too (widget.js auto-init plus the `initInlineWidget` call in `nav.ts`).
 
 ### Op #1581, 2026-11-10 (CLAUDE.md to the Astro 7 state, stable /resources order)
 

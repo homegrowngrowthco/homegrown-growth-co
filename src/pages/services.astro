@@ -294,7 +294,7 @@ const schema = {
                   <div class="svc-entry__main">
                     <h3 class="svc-entry__name"><a href={row.href}>{row.name}</a></h3>
                     <p class="svc-entry__hook">{row.hook}</p>
-                    <a href={row.href} class="link link--go">Full details <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                    <a href={row.href} class="link link--go">Full details<span class="visually-hidden">: {row.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
                   </div>
                   <div class="svc-entry__detail">
                     <h4 class="svc-entry__sub">What's included</h4>
