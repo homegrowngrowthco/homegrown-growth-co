@@ -94,23 +94,20 @@ const fitBad = [
   canonical={canonical}
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
     <PageHero
-      tag="For Local & Multi-Location Businesses"
       headline="Get found. Get booked. Get repeat business."
       subtitle="A fractional growth partner for local and multi-location service businesses. Local SEO and GEO, demand gen, workflow automation, and CRM, owned end-to-end so leads stop falling through the cracks."
       headlineMaxWidth="820px"
       heroImage="/images/hero-local.jpg"
       heroImageAlt="Local business storefront"
-    />
-
-    <div class="container" style="margin-top: -32px; margin-bottom: 24px;">
-      <div class="btn-group fade-up fade-up-delay-3" style="justify-content: center;">
+    >
+      <div class="btn-group">
         <a href="/roi-call" class="btn btn--primary btn--lg">Book a Free ROI Call</a>
         <a href="/services" class="btn btn--outline btn--lg">See what's included</a>
       </div>
-    </div>
+    </PageHero>
 
     <section class="proof-strip-section" aria-label="Who this is for">
       <div class="container">
@@ -129,7 +126,6 @@ const fitBad = [
     <section class="section section--bg" aria-labelledby="pain-heading">
       <div class="container">
         <div class="section-header section-header--center fade-up mb-48">
-          <span class="section-eyebrow">Sound familiar?</span>
           <h2 class="display-md section-title" id="pain-heading">Where local businesses leak customers.</h2>
           <p class="section-subtitle mx-auto">These are the patterns that show up across restaurants, healthcare practices, home services, and multi-location franchises.</p>
         </div>
@@ -149,7 +145,6 @@ const fitBad = [
     <section class="section section--surface" aria-labelledby="local-services-heading">
       <div class="container">
         <div class="section-header section-header--center fade-up mb-48">
-          <span class="section-eyebrow">What We Build</span>
           <h2 class="display-md section-title" id="local-services-heading">The full stack, or just the piece you need.</h2>
           <p class="section-subtitle mx-auto">Every engagement starts with a structured discovery. Nothing gets built until there's a clear picture of where customers are coming from and where they're dropping off.</p>
         </div>
@@ -157,7 +152,6 @@ const fitBad = [
         <div class="saas-services-grid">
           {localServices.map((s, i) => (
             <div class:list={['saas-service-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <span class="saas-service-card__tag">{s.tag}</span>
               <h3 class="saas-service-card__title">{s.title}</h3>
               <p class="saas-service-card__body">{s.body}</p>
               <ul class="saas-service-card__bullets">
@@ -172,7 +166,6 @@ const fitBad = [
     <section class="dark-section" aria-labelledby="process-heading">
       <div class="container">
         <div class="section-header fade-up">
-          <span class="section-eyebrow section-eyebrow--light">How It Works</span>
           <h2 class="display-lg section-title title--on-dark" id="process-heading">From first call to first measurable win in weeks.</h2>
         </div>
         <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: -16px 0 40px; font-size: 1.0625rem; line-height: 1.7;" class="fade-up">No 90-day "strategy phase" before anything ships. We move fast on the highest-leverage fix and build from there.</p>
@@ -192,7 +185,6 @@ const fitBad = [
     <section class="section section--surface" aria-labelledby="stats-heading">
       <div class="container">
         <div class="section-header section-header--center fade-up mb-48">
-          <span class="section-eyebrow">What This Looks Like</span>
           <h2 class="display-md section-title" id="stats-heading">Outcomes, not activity.</h2>
           <p class="section-subtitle mx-auto">Every engagement ties deliverables to measurable improvements. These are the benchmarks we track for local clients.</p>
         </div>
@@ -211,7 +203,6 @@ const fitBad = [
     <section class="section section--bg" aria-labelledby="fit-heading">
       <div class="container container--narrow">
         <div class="section-header section-header--center fade-up mb-48">
-          <span class="section-eyebrow">Who This Is For</span>
           <h2 class="display-md section-title" id="fit-heading">Good fit vs. not.</h2>
           <p class="section-subtitle mx-auto">This works best in specific conditions. If you're not in that zone, I'll tell you on the first call.</p>
         </div>
@@ -240,7 +231,6 @@ const fitBad = [
     <section class="section section--surface" aria-labelledby="local-faq-heading">
       <div class="container container--narrow">
         <div class="section-header fade-up mb-40">
-          <span class="section-eyebrow">FAQ</span>
           <h2 class="display-md section-title" id="local-faq-heading">Common questions.</h2>
         </div>
         <div class="faq-stack">
@@ -262,7 +252,7 @@ const fitBad = [
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">Ready to be found, booked, and reviewed?</h2>
           <p class="cta-body">A free ROI call to find out exactly where customers are leaking out of your funnel, and whether this is the right fit. No pitch, no proposal. An honest conversation.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
         </div>
       </div>
     </section>

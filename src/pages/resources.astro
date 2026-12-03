@@ -25,10 +25,9 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
   description={description}
   canonical={canonical}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
     <PageHero
-      tag="Resources"
       headline="Notes on building revenue engines."
       subtitle="Practical writing on growth operations, RevOps, demand generation, and the systems that make revenue compound."
       headlineMaxWidth="820px"
@@ -41,9 +40,6 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
           <div class="resource-grid">
             {posts.map((post, i) => (
               <a href={`/resources/${post.id}`} class:list={['resource-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-                {post.data.tags.length > 0 && (
-                  <span class="resource-card__tag">{post.data.tags[0]}</span>
-                )}
                 <h2 class="resource-card__title">{post.data.title}</h2>
                 <p class="resource-card__excerpt">{post.data.excerpt}</p>
                 <span class="resource-card__meta">
@@ -56,17 +52,14 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
         ) : (
           <div class="placeholder-grid">
             <article class="placeholder-card fade-up fade-up-delay-1">
-              <span class="placeholder-card__tag">Coming soon</span>
               <h2 class="placeholder-card__title">First article in progress...</h2>
               <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
             </article>
             <article class="placeholder-card fade-up fade-up-delay-2">
-              <span class="placeholder-card__tag">Coming soon</span>
               <h2 class="placeholder-card__title">First article in progress...</h2>
               <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
             </article>
             <article class="placeholder-card fade-up fade-up-delay-3">
-              <span class="placeholder-card__tag">Coming soon</span>
               <h2 class="placeholder-card__title">First article in progress...</h2>
               <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
             </article>
@@ -81,7 +74,7 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">Want the short version,<br />tailored to you?</h2>
           <p class="cta-body">Book a free ROI call. We diagnose where revenue is leaking and what would actually move the needle, no pitch required.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
         </div>
       </div>
     </section>

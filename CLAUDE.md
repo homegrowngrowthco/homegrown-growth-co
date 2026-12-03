@@ -10,7 +10,7 @@ Static marketing site for Homegrown Growth Co., Ian's fractional growth-operatio
 - **Astro 7** (exact versions in `package.json`; upgraded from Astro 5 on 2026-11-08, PR #8, op #1549) + **TypeScript strict** + **vanilla CSS** (no Tailwind; the design system in `src/styles/global.css` is the canonical source)
 - `output: 'static'` + flat `dist/<slug>.html` output, served at `/<slug>` natively by Netlify without trailing-slash 301s. `astro.config.mjs` holds the settings and the reasons in its comments (`build.format: 'preserve'` since Astro 7, `compressHTML: true` pinned)
 - `@astrojs/sitemap` autogenerates the sitemap at build time (filters out `/404` and `/case-studies*`)
-- Self-hosted webfonts: **Geist Sans + Geist Mono** in `public/fonts/` (Session 13 rebrand; Inter/DM Mono removed)
+- Self-hosted webfonts: **Young Serif** (headlines) + **Schibsted Grotesk** (text, variable) in `public/fonts/` with their OFL licence texts (op #1818 revamp; Geist removed). Design rules: header comment of `src/styles/global.css`
 - Netlify hosting + GitHub Actions deploy (`npm ci && npm run build && netlify deploy --dir=dist`); `NODE_VERSION="24"` pinned in `netlify.toml`
 - GA4 + Microsoft Clarity, lazily loaded on first interaction or idle (PR #6); conversion events documented in `ANALYTICS.md`
 - IndexNow auto-ping on every prod deploy; weekly curl-based link-check workflow

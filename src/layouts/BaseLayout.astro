@@ -50,16 +50,10 @@ const {
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Fonts (self-hosted). Preloads cover the above-the-fold faces: body 400,
-       headlines 700, nav links 500, CTA buttons 600. Mono 500 is homepage-only
-       (hero metrics card), so it preloads there and nowhere else. -->
-  <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/Geist-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  {Astro.url.pathname === '/' && (
-    <link rel="preload" href="/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  )}
+  <!-- Fonts (self-hosted, two files). Both are above the fold on every page:
+       Schibsted Grotesk (one variable file) for text and UI, Young Serif for headlines. -->
+  <link rel="preload" href="/fonts/schibsted-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
 
   <!-- Analytics: deferred. analytics.js registers interaction/idle triggers and
@@ -88,6 +82,12 @@ const {
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Shared icons, referenced with <use href="#i-..."> -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-down" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  </svg>
 
   {!bareNav && <Nav />}
 

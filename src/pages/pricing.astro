@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 
 const title = 'Pricing & Engagement Models | Homegrown Growth Co.';
 const description = 'Four ways to engage a fractional growth partner: retainer, fixed-scope project, outcome-based, or one-time assessment. Pricing scoped on the free ROI call.';
@@ -44,10 +43,10 @@ const schema = {
 
 const packages = [
   {
+    id: 'retainer',
     name: 'Retainer',
     type: 'Ongoing engagement',
-    tag: 'Most common',
-    featured: true,
+    tag: 'The most common',
     hook: 'Embedded senior ownership across your full operations stack.',
     bestFor: 'Teams that need a consistent senior ops partner, not a one-time fix.',
     includes: [
@@ -56,13 +55,13 @@ const packages = [
       'Scope flexes across any HGC service',
       'Monthly or quarterly billing, month-to-month after a 3-month minimum',
     ],
-    howStarts: 'Free ROI call → structured discovery → scoped retainer proposal.',
+    howStarts: 'A free ROI call, then structured discovery, then a scoped retainer proposal.',
   },
   {
+    id: 'project',
     name: 'Project-Based',
     type: 'Fixed scope',
-    tag: 'Defined deliverable',
-    featured: false,
+    tag: 'A defined deliverable',
     hook: 'A scoped initiative with a clear deliverable and exit.',
     bestFor: 'A single defined initiative: CRM migration, comp plan design, demand gen audit, SEO migration, dashboard buildout, automation rollout.',
     includes: [
@@ -71,13 +70,13 @@ const packages = [
       'Documented handoff so your team owns it after',
       'Typical duration 2-12 weeks',
     ],
-    howStarts: 'Free ROI call → scoping conversation → fixed-scope proposal.',
+    howStarts: 'A free ROI call, then a scoping conversation, then a fixed-scope proposal.',
   },
   {
+    id: 'outcome',
     name: 'Outcome-Based',
     type: 'Performance-tied',
     tag: 'Skin in the game',
-    featured: false,
     hook: 'Compensation tied to a measurable business outcome.',
     bestFor: 'Engagements where the metric is clean and the levers are agreed on: CPL targets, MQL volume, pipeline lift, comp accuracy, attribution clarity.',
     includes: [
@@ -86,13 +85,13 @@ const packages = [
       'Lower base + outcome-tied upside',
       'Quarterly review and recalibration',
     ],
-    howStarts: 'Free ROI call → baseline assessment → outcome contract.',
+    howStarts: 'A free ROI call, then a baseline assessment, then an outcome contract.',
   },
   {
+    id: 'assessment',
     name: 'Assessment',
     type: 'One-time audit',
-    tag: 'Diagnostic',
-    featured: false,
+    tag: 'A diagnostic first',
     hook: 'A senior diagnostic before you commit to the larger work.',
     bestFor: 'Teams who aren\'t sure what they need or want a structured outside read before signing on for an ongoing engagement.',
     includes: [
@@ -101,7 +100,7 @@ const packages = [
       'Prioritized recommendations with sizing and sequencing',
       'Findings doc you keep regardless of next step',
     ],
-    howStarts: 'Free ROI call → scoped audit proposal.',
+    howStarts: 'A free ROI call, then a scoped audit proposal.',
   },
 ];
 ---
@@ -112,129 +111,93 @@ const packages = [
   canonical={canonical}
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
-    <PageHero
-      tag="Pricing & Engagement Models"
-      headline="Four ways to engage. Scope first, price second."
-      subtitle="Pricing depends on what actually needs to move in your business. The structure follows the work, not the other way around. The free ROI call is where we figure out which model fits."
-      headlineMaxWidth="820px"
-      heroImage="/images/hero-strategy.jpg"
-      heroImageAlt="Engagement model planning"
-    />
-
-    <section class="section section--surface" aria-labelledby="packages-heading">
+    <section class="page-head" aria-labelledby="pricing-title">
       <div class="container">
-        <div class="section-header section-header--center fade-up">
-          <span class="section-eyebrow">Engagement Models</span>
-          <h2 class="display-md section-title" id="packages-heading">Choose the model that fits the work.</h2>
-          <p class="section-subtitle mx-auto">Retainer for ongoing ownership. Project for a defined deliverable. Outcome-based when the metric is clean. Assessment for a senior diagnostic before committing.</p>
+        <h1 id="pricing-title" class="page-head__title">Four ways to engage. Scope first, price second.</h1>
+        <p class="page-head__lead">Pricing depends on what actually needs to move in your business. The structure follows the work, not the other way around. The free ROI call is where we work out which model fits.</p>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="intro">
+          <h2 class="h2" id="packages-heading">Choose the model that fits the work.</h2>
+          <p class="lead">A retainer for ongoing ownership. A project for a defined deliverable. Outcome-based when the metric is clean. An assessment for a senior diagnostic before you commit.</p>
         </div>
 
-        <div class="packages-grid fade-up">
+        <div class="models">
           {packages.map((p) => (
-            <div class:list={['package-card', { 'package-card--featured': p.featured }]}>
-              {p.tag && <div class="package-card__tag">{p.tag}</div>}
-              <div class="package-card__header">
-                <p class="package-card__type">{p.type}</p>
-                <h3 class="package-card__name">{p.name}</h3>
-                <p class="package-card__hook">{p.hook}</p>
+            <article class="model" id={p.id}>
+              <div class="model__head">
+                <h3 class="model__name">{p.name}</h3>
+                <p class="model__type">{p.type}. {p.tag}.</p>
+                <p class="model__hook">{p.hook}</p>
               </div>
-              <div class="package-card__section">
-                <p class="package-card__section-title">Best for</p>
-                <p class="package-card__body">{p.bestFor}</p>
-              </div>
-              <div class="package-card__section">
-                <p class="package-card__section-title">What's included</p>
-                <ul class="package-card__list">
+              <div class="model__body">
+                <p class="model__best"><strong>Best for:</strong> {p.bestFor}</p>
+                <h4 class="model__sub">What's included</h4>
+                <ul class="plain-list">
                   {p.includes.map((item) => <li>{item}</li>)}
                 </ul>
+                <p class="model__starts"><strong>How it starts:</strong> {p.howStarts}</p>
+                <a href="/roi-call" class="link link--go">Book a call<span class="visually-hidden"> about {p.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
               </div>
-              <div class="package-card__section">
-                <p class="package-card__section-title">How it starts</p>
-                <p class="package-card__body">{p.howStarts}</p>
-              </div>
-              <a href="/roi-call" class:list={['btn', p.featured ? 'btn--primary' : 'btn--outline', 'package-card__cta']}>Book a Call</a>
-            </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="section section--bg" aria-labelledby="included-heading">
-      <div class="container container--narrow">
-        <div class="fade-up">
-          <span class="section-eyebrow">Every Engagement</span>
-          <h2 class="display-md section-title mb-36" id="included-heading">What's always included</h2>
+    <section class="section band" aria-labelledby="included-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="included-heading">What every engagement includes.</h2>
         </div>
-        <div class="pricing-includes-grid fade-up">
-          <div class="pricing-include-item">
-            <div class="pricing-include-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-            </div>
-            <div>
-              <p class="pricing-include-title">Direct access to Ian</p>
-              <p class="pricing-include-desc">No account managers, no hand-offs. You work directly with the founder on every engagement.</p>
-            </div>
+        <dl class="includes">
+          <div class="includes__item">
+            <dt>Direct access to Ian</dt>
+            <dd>No account managers, no hand-offs. You work directly with the founder on every engagement.</dd>
           </div>
-          <div class="pricing-include-item">
-            <div class="pricing-include-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <div>
-              <p class="pricing-include-title">Full service catalog</p>
-              <p class="pricing-include-desc">Scope flexes across all HGC services: GTM strategy, RevOps, CRM, reporting, automation, demand gen, SEO, comp, and audits.</p>
-            </div>
+          <div class="includes__item">
+            <dt>The full service catalogue</dt>
+            <dd>Scope flexes across every HGC service: GTM strategy, RevOps, CRM, reporting, automation, demand gen, SEO, comp and audits.</dd>
           </div>
-          <div class="pricing-include-item">
-            <div class="pricing-include-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <div>
-              <p class="pricing-include-title">Roadmap & ROI reporting</p>
-              <p class="pricing-include-desc">A living roadmap plus regular updates on what's moving, what's next, and what the ROI looks like.</p>
-            </div>
+          <div class="includes__item">
+            <dt>A roadmap and ROI reporting</dt>
+            <dd>A living roadmap, plus regular updates on what's moving, what's next and what the return looks like.</dd>
           </div>
-          <div class="pricing-include-item">
-            <div class="pricing-include-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-            </div>
-            <div>
-              <p class="pricing-include-title">Async Slack & email support</p>
-              <p class="pricing-include-desc">Questions and blockers don't wait for scheduled meetings. Async access is included in every engagement.</p>
-            </div>
+          <div class="includes__item">
+            <dt>Async Slack and email support</dt>
+            <dd>Questions and blockers don't wait for scheduled meetings. Async access is part of every engagement.</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="faq-heading">
-      <div class="container container--narrow">
-        <div class="fade-up">
-          <span class="section-eyebrow">FAQ</span>
-          <h2 class="display-md section-title mb-40" id="faq-heading">Common questions</h2>
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="faq-heading">Common questions.</h2>
+          <p class="body">Something else on your mind? Ask it on the call.</p>
         </div>
-        <div class="faq-stack fade-up">
+        <div class="faq">
           {faqs.map((f) => (
-            <details class="faq-item">
-              <summary class="faq-item__q">
-                <span>{f.q}</span>
-                <svg class="faq-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </summary>
-              <p class="faq-item__a">{f.a}</p>
+            <details>
+              <summary>{f.q}<span class="faq__icon" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
             </details>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Not sure where to start?<br />Book a free ROI call.</h2>
-          <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and which engagement model would actually fit.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
-        </div>
+    <section class="cta-section" aria-labelledby="pricing-cta-title">
+      <div class="container cta-section__inner">
+        <h2 id="pricing-cta-title" class="h2">Not sure which model fits? Book a free ROI call.</h2>
+        <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and which engagement model would actually fit.</p>
+        <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
       </div>
     </section>
 

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 
 const title = 'Services | Homegrown Growth Co.';
 const description = 'A fractional growth partner across twelve capabilities in three outcomes: more customers, more revenue, and more time back. Scoped projects to embedded support.';
@@ -10,8 +9,7 @@ const provider = { '@type': 'Organization', name: 'Homegrown Growth Co.', url: '
 
 const pillars = [
   {
-    name: 'More Customers',
-    eyebrow: 'Pillar 01',
+    name: 'More customers',
     intro: 'Get found, bring the right people in, and turn them into customers.',
     services: [
       {
@@ -85,8 +83,7 @@ const pillars = [
     ],
   },
   {
-    name: 'More Revenue',
-    eyebrow: 'Pillar 02',
+    name: 'More revenue',
     intro: 'Work every lead and grow the customers you already have.',
     services: [
       {
@@ -160,8 +157,7 @@ const pillars = [
     ],
   },
   {
-    name: 'More Time Back',
-    eyebrow: 'Pillar 03',
+    name: 'More time back',
     intro: 'Put the busywork on autopilot and get senior ownership without the bottleneck.',
     services: [
       {
@@ -236,9 +232,7 @@ const pillars = [
   },
 ];
 
-// Alternate row backgrounds across the flattened service list
 const allServices = pillars.flatMap((p) => p.services);
-const bgFor = (idx: number) => (idx % 2 === 0 ? 'var(--color-surface)' : 'var(--color-bg)');
 
 // ItemList is built from the same array that renders the rows, so schema
 // names/descriptions/urls can't drift from the visible content.
@@ -275,74 +269,68 @@ const schema = {
   canonical={canonical}
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
-    <PageHero
-      tag="Services"
-      headline="Everything you need to grow, or just the piece you're missing."
-      subtitle="Twelve capabilities across three outcomes: more customers, more revenue, more time back. From scoped projects to ongoing embedded support, owned end-to-end. I'll meet you where you are."
-      heroImage="/images/hero-strategy.jpg"
-      heroImageAlt="Strategy planning workspace"
-    />
-
-    {pillars.map((pillar, pillarIdx) => (
-      <div class="services-pillar-section">
-        <div class="container">
-          <div class="services-pillar-header fade-up">
-            <span class="services-pillar-eyebrow">{pillar.eyebrow}</span>
-            <h2 class="services-pillar-title">{pillar.name}</h2>
-            <p class="services-pillar-intro">{pillar.intro}</p>
-          </div>
-        </div>
-        {pillar.services.map((row, rowIdxInPillar) => {
-          const flatIdx = pillars.slice(0, pillarIdx).reduce((acc, p) => acc + p.services.length, 0) + rowIdxInPillar;
-          const isLastOverall = flatIdx === allServices.length - 1;
-          return (
-            <div id={row.id} style={`background: ${bgFor(flatIdx)};`}>
-              <div class="container">
-                <div class="service-row fade-up" style={isLastOverall ? 'border-bottom: none;' : undefined}>
-                  <div class="service-row__left">
-                    <h3 class="service-row__name"><a href={row.href} class="service-row__name-link">{row.name}</a></h3>
-                    <p class="service-row__hook">{row.hook}</p>
-                    <ul class="service-row__bullets" aria-label="What's included">
-                      {row.bullets.map((b) => <li class="service-row__bullet">{b}</li>)}
-                    </ul>
-                    <a href={row.href} class="link-teal service-row__details">Full details: {row.name} →</a>
-                  </div>
-                  <div class="service-row__fit">
-                    <p class="service-row__fit-title">Good fit if...</p>
-                    {row.fit.map((f) => (
-                      <div class="service-row__fit-item">
-                        <span class="fit-check" aria-hidden="true"></span>
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    ))}
-
-    <section class="section section--surface" aria-labelledby="engagement-heading">
+    <section class="page-head" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-header section-header--center fade-up">
-          <span class="section-eyebrow">How We Work</span>
-          <h2 class="display-lg section-title" id="engagement-heading">Four ways to engage.</h2>
-          <p class="section-subtitle mx-auto">Retainer for ongoing ownership. Project for a defined deliverable. Outcome-based when the metric is clean. Assessment for a senior diagnostic. <a href="/pricing" class="link-teal">See engagement models →</a></p>
+        <h1 id="services-title" class="page-head__title">Everything you need to grow, or just the piece you're missing.</h1>
+        <p class="page-head__lead">Twelve services across three outcomes: more customers, more revenue and more time back. Scoped projects or ongoing embedded support, owned end to end. I'll meet you where you are.</p>
+        <p class="page-head__jump">Jump to <a href="#more-customers">More customers</a>, <a href="#more-revenue">More revenue</a> or <a href="#more-time-back">More time back</a>.</p>
+      </div>
+    </section>
+
+    {pillars.map((pillar) => {
+      const pid = pillar.name.toLowerCase().replace(/\s+/g, '-');
+      return (
+        <section class="section section--rule svc-pillar" id={pid} aria-labelledby={`${pid}-title`}>
+          <div class="container">
+            <div class="svc-pillar__head">
+              <h2 id={`${pid}-title`} class="h2">{pillar.name}</h2>
+              <p class="lead">{pillar.intro}</p>
+            </div>
+            <div class="svc-pillar__list">
+              {pillar.services.map((row) => (
+                <article class="svc-entry" id={row.id}>
+                  <div class="svc-entry__main">
+                    <h3 class="svc-entry__name"><a href={row.href}>{row.name}</a></h3>
+                    <p class="svc-entry__hook">{row.hook}</p>
+                    <a href={row.href} class="link link--go">Full details<span class="visually-hidden">: {row.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                  </div>
+                  <div class="svc-entry__detail">
+                    <h4 class="svc-entry__sub">What's included</h4>
+                    <ul class="plain-list">
+                      {row.bullets.map((b) => <li>{b}</li>)}
+                    </ul>
+                    <h4 class="svc-entry__sub">A good fit if</h4>
+                    <ul class="plain-list plain-list--quiet">
+                      {row.fit.map((f) => <li>{f}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="section band" aria-labelledby="engagement-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="engagement-heading">Four ways to engage.</h2>
+        </div>
+        <div>
+          <p class="lead">A retainer for ongoing ownership. A project for a defined deliverable. Outcome-based when the metric is clean. An assessment for a senior diagnostic before you commit.</p>
+          <p class="space-top"><a href="/pricing" class="link link--go">See the engagement models <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
         </div>
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Not sure where to start?<br />Book a free ROI call.</h2>
-          <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and what would actually move the needle.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
-        </div>
+    <section class="cta-section" aria-labelledby="services-cta-title">
+      <div class="container cta-section__inner">
+        <h2 id="services-cta-title" class="h2">Not sure where to start? Book a free ROI call.</h2>
+        <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and what would actually move the needle.</p>
+        <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
       </div>
     </section>
 
