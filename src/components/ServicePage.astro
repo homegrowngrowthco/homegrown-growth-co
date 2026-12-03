@@ -25,7 +25,8 @@ interface Props {
   title: string;
   description: string;
   serviceName: string;
-  serviceTag: string;
+  /** Short label the pages still pass; no longer rendered (no labels above headlines, op #1818). */
+  serviceTag?: string;
   serviceSchemaDescription: string;
   headlineParts: string[];
   subtitle: string;
@@ -44,7 +45,6 @@ const {
   title,
   description,
   serviceName,
-  serviceTag,
   serviceSchemaDescription,
   headlineParts,
   subtitle,
@@ -100,7 +100,7 @@ const schema = {
   canonical={canonical}
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
     <section class="page-hero page-hero--compact page-hero--split">
       <div class="container">
@@ -113,7 +113,6 @@ const schema = {
         </nav>
         <div class="page-hero__inner page-hero__inner--split">
           <div class="page-hero__content">
-            <span class="page-hero__tag fade-up">{serviceTag}</span>
             <h1 class="page-hero__headline fade-up fade-up-delay-1">
               {headlineParts.map((part, i) => (
                 <>
@@ -129,7 +128,6 @@ const schema = {
           </div>
           <div class="page-hero__visual fade-up fade-up-delay-1" aria-hidden="true">
             <img src={heroImage} alt="" class="page-hero__image" loading="eager" fetchpriority="high" decoding="async" width="972" height="778" />
-            <div class="page-hero__visual-overlay"></div>
           </div>
         </div>
       </div>
@@ -138,7 +136,7 @@ const schema = {
     <section class="good-fit-strip fade-up" aria-label="Good fit if">
       <div class="container">
         <div class="good-fit-strip__inner">
-          <p class="good-fit-strip__title">Good fit if</p>
+          <p class="good-fit-strip__title">A good fit if:</p>
           <ul class="good-fit-strip__items">
             {goodFitIf.map((item) => (
               <li class="good-fit-strip__item">
@@ -157,25 +155,13 @@ const schema = {
       <div class="container">
         <div class="included-row fade-up">
           <div class="included-row__intro">
-            <span class="included-row__eyebrow">The approach</span>
             <p class="service-hook">{hook}</p>
           </div>
           <div class="included-row__list">
-            <div class="included-block__header">
-              <span class="included-block__title">What's included</span>
-              <span class="included-block__count">{whatsIncluded.length} deliverables</span>
-            </div>
-            <div class="included-stack" aria-label="What's included">
-              {whatsIncluded.map((item, i) => (
-                <div class="included-card included-card--full">
-                  <span class="included-card__num">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="included-card__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  </span>
-                  <span class="included-card__body">{item}</span>
-                </div>
-              ))}
-            </div>
+            <h2 class="included-row__title">What's included</h2>
+            <ul class="plain-list plain-list--lg">
+              {whatsIncluded.map((item) => <li>{item}</li>)}
+            </ul>
           </div>
         </div>
       </div>
@@ -184,7 +170,6 @@ const schema = {
     <section class="section section--bg" aria-labelledby="faq-heading">
       <div class="container container--narrow">
         <div class="section-header fade-up mb-48">
-          <span class="section-eyebrow">Common Questions</span>
           <h2 class="display-md section-title" id="faq-heading">Frequently asked.</h2>
         </div>
         <div class="faq-stack">
@@ -204,7 +189,6 @@ const schema = {
     <section class="section section--surface" aria-labelledby="related-heading">
       <div class="container">
         <div class="section-header section-header--center fade-up mb-40">
-          <span class="section-eyebrow">Related Services</span>
           <h2 class="display-md section-title" id="related-heading">Often paired with this.</h2>
         </div>
         <div class="related-grid">
@@ -223,7 +207,7 @@ const schema = {
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">{ctaHeadline}</h2>
           <p class="cta-body">{ctaBody}</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
         </div>
       </div>
     </section>

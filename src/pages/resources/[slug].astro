@@ -71,7 +71,7 @@ const schema = {
   ogType="article"
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
     <article class="post">
       <div class="container container--narrow">
@@ -85,9 +85,6 @@ const schema = {
         </nav>
 
         <header class="post__header fade-up">
-          {post.data.tags.length > 0 && (
-            <span class="post__tag">{post.data.tags[0]}</span>
-          )}
           <h1 class="post__title">{post.data.title}</h1>
           <p class="post__meta">
             By {post.data.author}
@@ -133,7 +130,7 @@ const schema = {
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">Ready to put this to work?</h2>
           <p class="cta-body">Book a free ROI call. We diagnose where revenue is leaking and what would actually move the needle.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
         </div>
       </div>
     </section>
