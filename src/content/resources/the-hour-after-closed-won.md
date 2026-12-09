@@ -15,7 +15,7 @@ This is one of the first automations I build for clients with a sales team and a
 
 <figure class="pic">
 <div class="pic__dg">
-<svg class="dg" viewBox="0 0 520 396" role="img" aria-label="When a deal moves to closed won, onboarding gets a message with the deal details, a kickoff task is created, a note is logged on the deal, and a reminder goes out if nobody has contacted the customer within a day.">
+<svg class="dg dg--post" viewBox="-2 0 374 398" role="img" aria-label="When a deal moves to closed won, onboarding gets a message with the deal details, a kickoff task is created, a note is logged on the deal, and a reminder goes out if nobody has contacted the customer within a day.">
 <defs><marker id="ah-post-handoff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
 <rect class="b" x="0" y="4" width="370" height="64" rx="4" /><text class="t" x="18" y="32">Deal moves to closed won</text><text class="s" x="18" y="56">the workflow runs once</text>
 <path class="ln" d="M185 68 L185 83" marker-end="url(#ah-post-handoff)" />

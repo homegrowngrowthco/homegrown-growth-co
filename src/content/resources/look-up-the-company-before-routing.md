@@ -15,7 +15,7 @@ The change I make for clients is one extra step: look the company up before any 
 
 <figure class="pic">
 <div class="pic__dg">
-<svg class="dg" viewBox="0 0 520 396" role="img" aria-label="A form submission is enriched by its domain, checked against the CRM, run through the routing rules, and assigned to an owner who is told in Slack.">
+<svg class="dg dg--post" viewBox="-2 0 374 398" role="img" aria-label="A form submission is enriched by its domain, checked against the CRM, run through the routing rules, and assigned to an owner who is told in Slack.">
 <defs><marker id="ah-post-route" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
 <rect class="b" x="0" y="4" width="370" height="64" rx="4" /><text class="t" x="18" y="32">Form submitted</text><text class="s" x="18" y="56">name, email, a few answers</text>
 <path class="ln" d="M185 68 L185 83" marker-end="url(#ah-post-route)" />

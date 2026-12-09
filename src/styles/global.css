@@ -1439,3 +1439,8 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
   .note-row__link { grid-template-columns: minmax(0, 1fr); }
   .note-row__go { display: none; }
 }
+/* post diagrams: the boxes fill the picture, the tinted panel hugs it */
+.post__body .pic__dg:has(.dg--post) { width: fit-content; max-width: 100%; }
+.post__body .pic__dg .dg--post { width: 400px; max-width: 100%; }
+.post__body .callout--steps p { margin-bottom: 6px; }
+@media (max-width: 599px) { .post__body .pic__dg .dg--post { width: 100%; } }

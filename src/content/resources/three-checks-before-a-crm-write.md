@@ -25,11 +25,11 @@ Every write checks the field first. If the field already holds a value and the n
 
 In a HubSpot workflow that is an if/then branch in front of the set action:
 
-```text
-Trigger: form submitted
-If "Lead source" is unknown: set it to "Inbound form"
-Otherwise: leave it alone
-```
+<div class="callout callout--steps">
+<p><strong>Trigger:</strong> a form is submitted</p>
+<p><strong>If</strong> "Lead source" is unknown: set it to "Inbound form"</p>
+<p><strong>Otherwise:</strong> leave it alone</p>
+</div>
 
 ## 3. Give re-enrollment a way out
 

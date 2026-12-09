@@ -15,7 +15,7 @@ Reviews count toward how you show up in local search, and they are what a new cu
 
 <figure class="pic">
 <div class="pic__dg">
-<svg class="dg" viewBox="0 0 520 396" role="img" aria-label="When a job is marked done, the system waits a short time, sends a message with the review link, sends one reminder if no review has come in, and the review lands on the Google profile.">
+<svg class="dg dg--post" viewBox="-2 0 374 398" role="img" aria-label="When a job is marked done, the system waits a short time, sends a message with the review link, sends one reminder if no review has come in, and the review lands on the Google profile.">
 <defs><marker id="ah-post-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
 <rect class="b" x="0" y="4" width="370" height="64" rx="4" /><text class="t" x="18" y="32">Job marked done</text><text class="s" x="18" y="56">in your booking or job system</text>
 <path class="ln" d="M185 68 L185 83" marker-end="url(#ah-post-review)" />
