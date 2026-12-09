@@ -1319,3 +1319,13 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
   .operator__photo img { max-width: 200px; }
   .jump__name { font-size: 22px; }
 }
+
+/* op #1893 third pass, screenshot fixes: "Built for" as a clean two-column list, pricing labels at their old size, tighter steps band */
+.builtfor__list { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 2px 32px; }
+.builtfor__list li + li::before { content: none; }
+.builtfor__list li { position: relative; padding-left: 16px; }
+.builtfor__list li::before { content: ""; position: absolute; left: 0; top: 13px; width: 8px; height: 2px; background: #9AA8A9; }
+.shape text { font-size: 11px; }
+.steps-band { padding-bottom: clamp(40px, 4vw, 64px); }
+.steps-band + .section { padding-top: clamp(40px, 4vw, 64px); }
+@media (max-width: 599px) { .builtfor__list { grid-template-columns: minmax(0, 1fr); } }
