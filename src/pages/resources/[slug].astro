@@ -1,19 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaClose from '../../components/CtaClose.astro';
 import { getCollection, render } from 'astro:content';
 
 // LIVE (2026-06-15): indexable + in the sitemap. Only non-draft posts generate
 // a route, so draft:true is still the staging switch for an individual post.
+// Layout since op #1893: one reading column at a fixed measure, a side column with the author and
+// up to four other posts on the same topic, then the site's closing call to action.
 export async function getStaticPaths() {
   const posts = await getCollection('resources', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, all: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, all } = Astro.props;
 const { Content } = await render(post);
+
+const related = all
+  .filter((p) => p.id !== post.id && post.data.topic && p.data.topic === post.data.topic)
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || (a.id < b.id ? -1 : 1))
+  .slice(0, 4);
 
 const canonical = `https://homegrowngrowth.co/resources/${post.id}`;
 const title = `${post.data.title} | Homegrown Growth Co.`;
@@ -74,66 +82,80 @@ const schema = {
   <main id="main">
 
     <article class="post">
-      <div class="container container--narrow">
+      <div class="container">
 
-        <nav class="breadcrumb fade-up" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/" class="breadcrumb__link">Home</a>
           <span class="breadcrumb__sep" aria-hidden="true">/</span>
           <a href="/resources" class="breadcrumb__link">Resources</a>
-          <span class="breadcrumb__sep" aria-hidden="true">/</span>
-          <span class="breadcrumb__current">{post.data.title}</span>
+          {post.data.topic && (
+            <>
+              <span class="breadcrumb__sep" aria-hidden="true">/</span>
+              <span class="breadcrumb__current">{post.data.topic}</span>
+            </>
+          )}
         </nav>
 
-        <header class="post__header fade-up">
+        <header class="post__header">
           <h1 class="post__title">{post.data.title}</h1>
-          <p class="post__meta">
-            By {post.data.author}
-            <span class="post__meta-sep" aria-hidden="true">&middot;</span>
-            <time datetime={post.data.publishDate.toISOString()}>{dateFmt.format(post.data.publishDate)}</time>
-          </p>
+          <p class="post__dek">{post.data.excerpt}</p>
         </header>
 
-        {post.data.heroImage && (
-          <img src={post.data.heroImage} alt={post.data.heroImageAlt || ''} class="post__hero fade-up" width="972" height="546" loading="eager" decoding="async" />
-        )}
+        <div class="post__grid">
+          <div class="post__main">
+            {post.data.heroImage && (
+              <img src={post.data.heroImage} alt={post.data.heroImageAlt || ''} class="post__hero" width="972" height="546" loading="eager" decoding="async" />
+            )}
 
-        <div class="post__body legal-prose fade-up">
-          <Content />
-        </div>
-
-        {post.data.faqs && post.data.faqs.length > 0 && (
-          <section class="post-faq fade-up" aria-labelledby="post-faq-heading">
-            <h2 class="post-faq__heading" id="post-faq-heading">Frequently asked</h2>
-            <div class="faq-stack">
-              {post.data.faqs.map((f) => (
-                <details class="faq-item">
-                  <summary class="faq-item__q">
-                    <span>{f.q}</span>
-                    <svg class="faq-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </summary>
-                  <p class="faq-item__a" set:html={f.a}></p>
-                </details>
-              ))}
+            <div class="post__body">
+              <Content />
             </div>
-          </section>
-        )}
 
-        <div class="post__back fade-up">
-          <a href="/resources" class="link-teal">&larr; All resources</a>
+            {post.data.faqs && post.data.faqs.length > 0 && (
+              <section class="post-faq" aria-labelledby="post-faq-heading">
+                <h2 class="post-faq__heading" id="post-faq-heading">Frequently asked</h2>
+                <div class="faq-stack">
+                  {post.data.faqs.map((f) => (
+                    <details class="faq-item">
+                      <summary class="faq-item__q">
+                        <span>{f.q}</span>
+                        <svg class="faq-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </summary>
+                      <p class="faq-item__a" set:html={f.a}></p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+
+          <aside class="post__side" aria-label="About this post">
+            <p class="human post__by">
+              <img src="/images/ian-headshot.jpg" alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <span><strong>{post.data.author}</strong><br /><time datetime={post.data.publishDate.toISOString()}>{dateFmt.format(post.data.publishDate)}</time></span>
+            </p>
+            {related.length > 0 && (
+              <div class="post__more">
+                <h2 class="post__more-title">More on {post.data.topic?.toLowerCase()}</h2>
+                <ul>
+                  {related.map((r) => (
+                    <li><a href={`/resources/${r.id}`}>{r.data.title}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <a href="/resources" class="link link--go post__all">All notes <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </aside>
         </div>
 
       </div>
     </article>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Ready to put this to work?</h2>
-          <p class="cta-body">Book a free ROI call. We diagnose where revenue is leaking and what would actually move the needle.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose
+      id="post-cta"
+      title="Want me to look at yours?"
+      body="Book a free ROI call and bring the part of this that applies to you. I'll tell you what I would fix first."
+    />
 
   </main>
 </BaseLayout>

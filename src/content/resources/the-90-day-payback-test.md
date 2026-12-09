@@ -14,6 +14,7 @@ faqs:
     a: "One primary number the business actually feels: win rate, speed to first touch, revenue per rep, churn, or qualified pipeline. Pick the one the work is aimed at, not a vanity metric like activity volume. See <a href=\"/reporting-analytics\">Reporting and Analytics</a>."
   - q: "Can every growth project be measured this way?"
     a: "Almost. If you genuinely cannot draw a line from the work to a number the business cares about, that is a signal the work may be busy rather than valuable, which is worth knowing before you fund it."
+topic: "Strategy and measurement"
 draft: false
 ---
 

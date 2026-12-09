@@ -14,6 +14,7 @@ faqs:
     a: "Deals that are stuck, not lost. It is common to find that 15-30% of \"open\" pipeline has had no activity in weeks. A meaningful share of those are still alive and were simply dropped, which is recoverable revenue sitting in plain sight."
   - q: "Do we need to switch CRMs to fix this?"
     a: "Usually no. Most of what a cleanup finds is process and data, not the platform. Switching tools on top of messy data just moves the mess. Fix the data and the rules first. See <a href=\"/data-enrichment-hygiene\">Data Enrichment and Hygiene</a>."
+topic: "CRM and data"
 draft: false
 ---
 

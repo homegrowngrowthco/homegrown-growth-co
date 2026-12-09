@@ -14,6 +14,7 @@ faqs:
     a: "Ask the assistants the exact questions your buyers ask, on a fixed schedule, and write down whether your company gets named. Track your own appearances over time, and make sure your intake form asks how new leads found you so an AI referral actually gets recorded."
   - q: "Does GEO replace SEO?"
     a: "No. GEO sits on top of SEO. The structured, well-written, consistently-cited pages that rank well are the same ones an AI model trusts enough to quote. You are not choosing between them, you are extending one into the other."
+topic: "Strategy and measurement"
 draft: false
 ---
 
