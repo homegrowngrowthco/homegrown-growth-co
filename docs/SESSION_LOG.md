@@ -15,7 +15,8 @@ Archived text below is preserved as originally written.
 - Home figures ($1M+, $30K+) left as they are: Ian's call on ops issue 297.
 - Second commit `aa3a813`: the 90-day post title shortened so it no longer leaves one word on a line; About's "Tools & Expertise" in sentence case.
 - Second pass after a cold read (`b2c0144`, `3ce39b1`): crm-cleanup, geo and 90-day posts rewritten in plain first person (unsourced figures cut, the worked example marked as made up, "we" closers now "I"); post questions shown open, not as an accordion, FAQ schema kept for the questions that stay; deks no longer repeat the opening; sidebar topic keeps its capitals; list marker a dot; tables at body size, scrolling on phones; one headshot per page (post byline and Pricing header lose theirs); About card in the hero, skills as the bio side column, Community block removed.
-- Revert all of op #1904: `git revert 3ce39b1 b2c0144 aa3a813 d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
+- Third pass (`5a51b19`, `ed171ed`, `56fd154`): phone tables stack one block per row (the three post tables are HTML with `data-label`; a rehype plugin was tried first and failed the build because Astro 7 no longer installs `@astrojs/markdown-remark`); hyphenated words in titles, deks and excerpts never break at the hyphen (`src/lib/nowrap-compounds.ts`); three-checks' fourth section is "A note on two-way syncs" and says it is not a check; callout quotes curly; /resources rows keep their arrow on phones. The Home funnel label was checked at 390 wide and fits; the earlier "venue credited back" was a screenshot cut, so nothing changed on `op1818-revamp`.
+- Revert all of op #1904: `git revert 56fd154 ed171ed 5a51b19 3ce39b1 b2c0144 aa3a813 d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
 
 ### Op #1818, 2026-12-02 (SMS opt-in form fixes live; revamp audit and three home page drafts, ops issue 297)
 
