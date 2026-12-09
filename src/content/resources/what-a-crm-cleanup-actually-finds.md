@@ -28,13 +28,16 @@ I treat it as more than tidying, because the CRM is where a team's deals, follow
 
 ## What each one costs, and what fixing it gets back
 
-| What the cleanup finds | What it costs you | What fixing it gets back |
-| --- | --- | --- |
-| Live deals that were dropped | Deals that age out with no follow-up | Deals re-opened, largest first |
-| Duplicate and split accounts | No view of the whole customer | One record per customer, with its real spend |
-| Warning signs nobody sees | Renewals lost without notice | A short at-risk report that reaches a person in time |
-| Steps in one person's head | Deals dropped the week they are out | Rules and reminders the CRM runs |
-| Fields used inconsistently | Decisions made on numbers nobody trusts | Reports the team trusts enough to use |
+<table class="table-stack">
+<thead><tr><th>What the cleanup finds</th><th>What it costs you</th><th>What fixing it gets back</th></tr></thead>
+<tbody>
+<tr><td data-label="What the cleanup finds">Live deals that were dropped</td><td data-label="What it costs you">Deals that age out with no follow-up</td><td data-label="What fixing it gets back">Deals re-opened, largest first</td></tr>
+<tr><td data-label="What the cleanup finds">Duplicate and split accounts</td><td data-label="What it costs you">No view of the whole customer</td><td data-label="What fixing it gets back">One record per customer, with its real spend</td></tr>
+<tr><td data-label="What the cleanup finds">Warning signs nobody sees</td><td data-label="What it costs you">Renewals lost without notice</td><td data-label="What fixing it gets back">A short at-risk report that reaches a person in time</td></tr>
+<tr><td data-label="What the cleanup finds">Steps in one person’s head</td><td data-label="What it costs you">Deals dropped the week they are out</td><td data-label="What fixing it gets back">Rules and reminders the CRM runs</td></tr>
+<tr><td data-label="What the cleanup finds">Fields used inconsistently</td><td data-label="What it costs you">Decisions made on numbers nobody trusts</td><td data-label="What fixing it gets back">Reports the team trusts enough to use</td></tr>
+</tbody>
+</table>
 
 ## Turning the findings into work
 

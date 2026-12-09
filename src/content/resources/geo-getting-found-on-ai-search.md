@@ -22,12 +22,15 @@ Generative engine optimization, or GEO, is the work of getting named in those an
 
 Buyers type full questions into an assistant, not fragments. These are the kind of questions I want a client named in:
 
-| What a buyer asks | What they are deciding |
-| --- | --- |
-| "Who are the best fractional RevOps consultants for a B2B SaaS company?" | Which providers to consider at all |
-| "How do I know if my CRM data is costing me deals?" | Whether they have a problem worth paying to fix |
-| "What should a CRM cleanup include?" | Whether a provider sounds like they know the work |
-| "Fractional growth ops or a full-time VP of RevOps?" | How to explain the purchase inside the company |
+<table class="table-stack">
+<thead><tr><th>What a buyer asks</th><th>What they are deciding</th></tr></thead>
+<tbody>
+<tr><td data-label="What a buyer asks">“Who are the best fractional RevOps consultants for a B2B SaaS company?”</td><td data-label="What they are deciding">Which providers to consider at all</td></tr>
+<tr><td data-label="What a buyer asks">“How do I know if my CRM data is costing me deals?”</td><td data-label="What they are deciding">Whether they have a problem worth paying to fix</td></tr>
+<tr><td data-label="What a buyer asks">“What should a CRM cleanup include?”</td><td data-label="What they are deciding">Whether a provider sounds like they know the work</td></tr>
+<tr><td data-label="What a buyer asks">“Fractional growth ops or a full-time VP of RevOps?”</td><td data-label="What they are deciding">How to explain the purchase inside the company</td></tr>
+</tbody>
+</table>
 
 If the answer names companies, the buyer has a shortlist before visiting a single site. GEO is the work of getting onto that list.
 

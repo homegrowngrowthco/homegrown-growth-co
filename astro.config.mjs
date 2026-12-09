@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import rehypeTableLabels from './src/lib/rehype-table-labels.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,8 +11,6 @@ export default defineConfig({
   // whitespace between inline elements and can alter rendered text spacing.
   // Pin the Astro 5/6 behavior so the upgrade is output-preserving.
   compressHTML: true,
-  // Post tables: each body cell carries its column name, so phones can stack the rows (op #1904).
-  markdown: { rehypePlugins: [rehypeTableLabels] },
   build: {
     // Flat dist/<slug>.html (not dist/<slug>/index.html), so Netlify serves
     // /<slug> directly without a trailing-slash 301. Matches the URL shape the

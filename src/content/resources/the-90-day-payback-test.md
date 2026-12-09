@@ -53,11 +53,14 @@ A good test leans on one of these. The others are supporting evidence.
 
 Day 90 gives you a decision whichever way it goes:
 
-| At day 90 | What it means | What I do next |
-| --- | --- | --- |
-| Cleared the bar | The work does what we said it would | Keep going, and raise the bar |
-| Moved, but short of the bar | Right direction, not enough of it | Adjust the work and run another 90 days |
-| Did not move | The idea was wrong, or the data is hiding the effect | Stop and find out why before spending more |
+<table class="table-stack">
+<thead><tr><th>At day 90</th><th>What it means</th><th>What I do next</th></tr></thead>
+<tbody>
+<tr><td data-label="At day 90">Cleared the bar</td><td data-label="What it means">The work does what we said it would</td><td data-label="What I do next">Keep going, and raise the bar</td></tr>
+<tr><td data-label="At day 90">Moved, but short of the bar</td><td data-label="What it means">Right direction, not enough of it</td><td data-label="What I do next">Adjust the work and run another 90 days</td></tr>
+<tr><td data-label="At day 90">Did not move</td><td data-label="What it means">The idea was wrong, or the data is hiding the effect</td><td data-label="What I do next">Stop and find out why before spending more</td></tr>
+</tbody>
+</table>
 
 The bad outcome is not a weak result. It is having no number to read at all, because then the spending carries on with nothing to check it against.
 
