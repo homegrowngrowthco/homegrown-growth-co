@@ -8,7 +8,12 @@ Archived text below is preserved as originally written.
 
 ---
 
-### Op #1904, 2026-12-09 (PR #16 cold-read fixes, nothing merged)
+### Op #1904, 2026-12-09 (revamp and 12 posts live; offer named "free growth audit")
+
+- Live on Ian's go in chat, 2026-12-09: PR #16 merged into `op1818-revamp` (`d7503ede`), then PR #15 squashed to main as `8f199cb8` (main was `ceb60630`); production deploy run 48368495269 succeeded. All 12 posts are live, and the Home figures keep "Representative outcomes from recent engagements." without the in-progress note. Revert: `git revert 8f199cb8` on main and push (the push redeploys).
+- Follow-up PR from `op1904-offer-name`: the offer is "free growth audit" everywhere (Home hero line, form button and its reset text, success heading, About link), Ian in chat: "Free growth audit (Recommended)", and the About link stays ("Keep it"). The deploy workflow's preview branch list is back to `[main]`. Revert: `git revert <merge commit>` on main and push.
+
+### Op #1904, 2026-12-09 (PR #16 cold-read fixes, merged later the same day)
 
 - Commit `d2077ce` on `op1893-hgc-posts` (PR #16): three live post titles out of Title Case (slugs unchanged), the closed-won post's reminder heading matches its paragraph, the three-checks post loses its section numbers, About's opening paragraphs and the Salute line rewritten, reading text on About and posts a step larger and darker (`--text-read`).
 - The "empty photo" in op #1893's screenshots was lazy loading in a full-page capture: on the preview the headshot loads (naturalWidth 640) at 1440 and 390 once scrolled to. No change made for it.
