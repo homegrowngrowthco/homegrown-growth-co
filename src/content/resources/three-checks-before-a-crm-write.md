@@ -1,9 +1,9 @@
 ---
 title: "Three checks I put in front of every automated CRM write"
-description: "Most duplicate and overwritten CRM records come from automation. Three checks before any workflow writes to the CRM stop most of them."
+description: "A lot of duplicate and overwritten CRM records come from automation. Three checks before any workflow writes to the CRM stop them at the source."
 publishDate: 2026-12-08
 author: "Ian Chamberland"
-excerpt: "Most duplicate and overwritten records in a CRM were made by automation. Three checks before a workflow writes anything stop most of them."
+excerpt: "A lot of the duplicate and overwritten records in a CRM were made by automation. Three checks before a workflow writes anything stop them at the source."
 tags: ["CRM", "HubSpot", "Data Hygiene"]
 topic: "CRM and data"
 draft: false
