@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, op1818-revamp]
 
 jobs:
   deploy:
@@ -66,6 +66,18 @@ jobs:
                 "https://homegrowngrowth.co/resources",
                 "https://homegrowngrowth.co/resources/geo-getting-found-on-ai-search",
                 "https://homegrowngrowth.co/resources/the-90-day-payback-test",
-                "https://homegrowngrowth.co/resources/what-a-crm-cleanup-actually-finds"
+                "https://homegrowngrowth.co/resources/what-a-crm-cleanup-actually-finds",
+                "https://homegrowngrowth.co/resources/automations-that-fail-quietly",
+                "https://homegrowngrowth.co/resources/booked-calls-create-their-own-crm-records",
+                "https://homegrowngrowth.co/resources/closed-lost-deals-on-a-schedule",
+                "https://homegrowngrowth.co/resources/count-where-your-data-changes-hands",
+                "https://homegrowngrowth.co/resources/crm-problem-or-process-problem",
+                "https://homegrowngrowth.co/resources/find-leads-your-workflows-dropped",
+                "https://homegrowngrowth.co/resources/first-month-of-fractional-revops",
+                "https://homegrowngrowth.co/resources/follow-up-sequences-that-stop-early",
+                "https://homegrowngrowth.co/resources/look-up-the-company-before-routing",
+                "https://homegrowngrowth.co/resources/review-requests-that-send-themselves",
+                "https://homegrowngrowth.co/resources/the-hour-after-closed-won",
+                "https://homegrowngrowth.co/resources/three-checks-before-a-crm-write"
               ]
             }'

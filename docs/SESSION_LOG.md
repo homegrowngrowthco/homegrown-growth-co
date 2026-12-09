@@ -8,6 +8,17 @@ Archived text below is preserved as originally written.
 
 ---
 
+### Op #1904, 2026-12-09 (PR #16 cold-read fixes, nothing merged)
+
+- Commit `d2077ce` on `op1893-hgc-posts` (PR #16): three live post titles out of Title Case (slugs unchanged), the closed-won post's reminder heading matches its paragraph, the three-checks post loses its section numbers, About's opening paragraphs and the Salute line rewritten, reading text on About and posts a step larger and darker (`--text-read`).
+- The "empty photo" in op #1893's screenshots was lazy loading in a full-page capture: on the preview the headshot loads (naturalWidth 640) at 1440 and 390 once scrolled to. No change made for it.
+- Home figures ($1M+, $30K+) left as they are: Ian's call on ops issue 297.
+- Second commit `aa3a813`: the 90-day post title shortened so it no longer leaves one word on a line; About's "Tools & Expertise" in sentence case.
+- Second pass after a cold read (`b2c0144`, `3ce39b1`): crm-cleanup, geo and 90-day posts rewritten in plain first person (unsourced figures cut, the worked example marked as made up, "we" closers now "I"); post questions shown open, not as an accordion, FAQ schema kept for the questions that stay; deks no longer repeat the opening; sidebar topic keeps its capitals; list marker a dot; tables at body size, scrolling on phones; one headshot per page (post byline and Pricing header lose theirs); About card in the hero, skills as the bio side column, Community block removed.
+- Third pass (`5a51b19`, `ed171ed`, `56fd154`): phone tables stack one block per row (the three post tables are HTML with `data-label`; a rehype plugin was tried first and failed the build because Astro 7 no longer installs `@astrojs/markdown-remark`); hyphenated words in titles, deks and excerpts never break at the hyphen (`src/lib/nowrap-compounds.ts`); three-checks' fourth section is "A note on two-way syncs" and says it is not a check; callout quotes curly; /resources rows keep their arrow on phones. The Home funnel label was checked at 390 wide and fits; the earlier "venue credited back" was a screenshot cut, so nothing changed on `op1818-revamp`.
+- Ian in chat, 2026-12-09, on the Home figures: "Keep figures, drop the note". Commits `35c1441` and `3ca4318` on `op1818-revamp` (PR #15): the proof block keeps $1M+ and $30K+ and ends on "Representative outcomes from recent engagements." (balanced so no word sits alone on a phone); the in-progress sentence and the case-studies link are gone. Merged into `op1893-hgc-posts` so PR #16 stays stacked. Revert: `git revert 3ca4318 35c1441` on `op1818-revamp`, push, and merge into `op1893-hgc-posts` again.
+- Revert all of op #1904 on `op1893-hgc-posts`: `git revert 56fd154 ed171ed 5a51b19 3ce39b1 b2c0144 aa3a813 d2077ce` and push (the Home edit reverts as above).
+
 ### Op #1818, 2026-12-02 (SMS opt-in form fixes live; revamp audit and three home page drafts, ops issue 297)
 
 - Shipped to production, Ian's go in chat: PR #14, merge `ceb6063`, `src/styles/global.css` only. A global `[hidden] { display: none !important; }` (the SMS form stayed visible after a successful submit because `.sms-form { display: flex }` beat the browser's `[hidden]` rule) and `.form-field input:user-invalid` in place of `:invalid:not(:placeholder-shown)` (Name and Email have no placeholder, so an untouched form showed red borders). The consent wording, fields, Netlify stubs, fetch and analytics are untouched: the built `/sms-opt-in` HTML is byte-identical apart from asset hashes.

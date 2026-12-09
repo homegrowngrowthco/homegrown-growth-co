@@ -1,13 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import CtaClose from '../components/CtaClose.astro';
 import { getCollection } from 'astro:content';
+import { nowrapCompounds } from '../lib/nowrap-compounds';
 
 // LIVE (2026-06-15): indexable, linked in nav/footer, and in the sitemap.
-// Went live with the first three posts. See SITE_STATUS.md.
+// Since op #1893 the posts are listed by topic as hairline rows (no cards), newest first inside a topic.
 const title = 'Resources | Homegrown Growth Co.';
-const description = 'Practical notes on growth operations, RevOps, demand generation, and the systems that make revenue compound.';
+const description = 'Practical notes on lead follow-up, CRM data, automation and growth measurement, from the work Ian Chamberland does for clients.';
 const canonical = 'https://homegrowngrowth.co/resources';
+
+const TOPICS = ['Lead follow-up', 'CRM and data', 'Automation', 'Strategy and measurement'] as const;
+const TOPIC_NOTES: Record<string, string> = {
+  'Lead follow-up': 'What happens between a lead raising a hand and a person getting back to them.',
+  'CRM and data': 'Keeping the records your team works from true enough to trust.',
+  'Automation': 'Workflows that keep running when nobody is watching them.',
+  'Strategy and measurement': 'How the work is planned, and how you tell whether it paid off.',
+};
 
 // Newest first. Same-date posts fall back to id (slug) ascending, so their order
 // is stable between builds instead of following the content store's load order.
@@ -17,7 +27,11 @@ const posts = (await getCollection('resources', ({ data }) => !data.draft)).sort
     (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 );
 
-const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const groups = [
+  ...TOPICS.map((t) => ({ name: t as string, note: TOPIC_NOTES[t], posts: posts.filter((p) => p.data.topic === t) })),
+  { name: 'More', note: '', posts: posts.filter((p) => !p.data.topic) },
+].filter((g) => g.posts.length > 0);
+
 ---
 
 <BaseLayout
@@ -28,56 +42,42 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
   <main id="main">
 
     <PageHero
-      headline="Notes on building revenue engines."
-      subtitle="Practical writing on growth operations, RevOps, demand generation, and the systems that make revenue compound."
+      headline="Notes from the work."
+      subtitle="How I set up lead follow-up, CRM data, automation and reporting for clients, written so you can fix some of it yourself."
       headlineMaxWidth="820px"
     />
 
-    <section class="section section--surface" aria-label="Articles">
+    <section class="section notes" aria-label="Articles">
       <div class="container">
-
-        {posts.length > 0 ? (
-          <div class="resource-grid">
-            {posts.map((post, i) => (
-              <a href={`/resources/${post.id}`} class:list={['resource-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-                <h2 class="resource-card__title">{post.data.title}</h2>
-                <p class="resource-card__excerpt">{post.data.excerpt}</p>
-                <span class="resource-card__meta">
-                  <time datetime={post.data.publishDate.toISOString()}>{dateFmt.format(post.data.publishDate)}</time>
-                  <span class="resource-card__readmore">Read &rarr;</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div class="placeholder-grid">
-            <article class="placeholder-card fade-up fade-up-delay-1">
-              <h2 class="placeholder-card__title">First article in progress...</h2>
-              <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
-            </article>
-            <article class="placeholder-card fade-up fade-up-delay-2">
-              <h2 class="placeholder-card__title">First article in progress...</h2>
-              <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
-            </article>
-            <article class="placeholder-card fade-up fade-up-delay-3">
-              <h2 class="placeholder-card__title">First article in progress...</h2>
-              <p class="placeholder-card__body">Practical growth ops writing is on the way. Check back soon.</p>
-            </article>
-          </div>
+        {groups.length > 0 ? groups.map((g, gi) => (
+          <section class="notes__group" aria-labelledby={`topic-${gi}`}>
+            <div class="notes__head">
+              <h2 class="notes__topic" id={`topic-${gi}`}>{g.name}</h2>
+              {g.note && <p class="notes__note">{g.note}</p>}
+            </div>
+            <ul class="notes__list">
+              {g.posts.map((post) => (
+                <li class="note-row">
+                  <a href={`/resources/${post.id}`} class="note-row__link">
+                    <span class="note-row__title" set:html={nowrapCompounds(post.data.title)}></span>
+                    <span class="note-row__excerpt" set:html={nowrapCompounds(post.data.excerpt)}></span>
+                    <span class="note-row__go" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow" /></svg></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )) : (
+          <p class="lead">The first notes are on the way.</p>
         )}
-
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Want the short version,<br />tailored to you?</h2>
-          <p class="cta-body">Book a free ROI call. We diagnose where revenue is leaking and what would actually move the needle, no pitch required.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose
+      id="resources-cta"
+      title="Rather talk it through?"
+      body="Bring the workflow, report or CRM problem you are stuck on. I'll tell you what I would fix first."
+    />
 
   </main>
 </BaseLayout>
