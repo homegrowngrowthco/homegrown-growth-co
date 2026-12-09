@@ -49,7 +49,7 @@ const painPoints = [
   { title: 'Multi-location consistency is theoretical', body: 'Two locations, three Google Business profiles with different hours, conflicting review responses, separate quote forms. Brand consistency exists in the brand book, not in reality.' },
 ];
 
-const hrefs: Record<string, string> = {"Local SEO & GEO":"/website-seo-geo","Demand Generation":"/demand-generation","Workflows & Automation":"/process-automation","Reporting & Analytics":"/reporting-analytics","CRM Implementation":"/crm-implementation","Multi-Location Operations Audit":"/services"};
+const hrefs: Record<string, string> = {"Local SEO & GEO":"/website-seo-geo","Demand Generation":"/demand-generation","Workflows & Automation":"/process-automation","Reporting & Analytics":"/reporting-analytics","CRM Implementation":"/crm-implementation"};
 
 const localServices = [
   { tag: 'Project / Ongoing', title: 'Local SEO & GEO', body: 'Local pack visibility, Google Business Profile optimization, citations, and AI search (ChatGPT, Perplexity, Google AI Overviews) so buyers find you on every surface they search.', bullets: ['Local pack, citations, and GBP optimization per location', 'Technical SEO: schema, indexation, Core Web Vitals', 'GEO: entity structuring for AI search visibility', 'Multi-location SEO architecture and content templates'] },
@@ -57,7 +57,6 @@ const localServices = [
   { tag: 'Project', title: 'Workflows & Automation', body: 'Booking flow, lead routing, review collection, follow-up sequences. The systems that catch leads before they go cold and bring reviews in without anyone remembering.', bullets: ['Lead routing across phone, web, DMs into one inbox', 'Automated booking confirmations, reminders, follow-ups', 'Review request automation triggered after every visit', 'No-show reduction sequences and recovery flows'] },
   { tag: 'Project / Ongoing', title: 'Reporting & Analytics', body: 'Dashboards that connect ad spend to walk-ins, calls to closed jobs, and visits to repeat customers. Real attribution, not channel-level estimates.', bullets: ['Call tracking with full source attribution', 'Customer lifecycle from first touch to repeat visit', 'Per-location and per-service-line performance', 'Spend efficiency by channel, ad set, and campaign'] },
   { tag: 'Project', title: 'CRM Implementation', body: 'A CRM that fits a service business. Customer history, visit notes, recurring service intervals, marketing segmentation, and clean handoff between front-of-house and follow-up.', bullets: ['HubSpot or simpler stack scoped to how you actually operate', 'Customer history, visit notes, and service intervals', 'Marketing list segmentation by behavior, not just contact info', 'Documented for the next person who picks it up'] },
-  { tag: 'Assessment', title: 'Multi-Location Operations Audit', body: "A structured look at how each location operates, where standards are drifting, and what needs to be centralized vs left to local autonomy. Sequenced fix list.", bullets: ['Per-location ops, marketing, and customer-experience baseline', 'Brand and operational consistency gap analysis', 'Centralization vs autonomy framework per function', 'Prioritized fix list with rollout sequencing across locations'] },
 ];
 
 const steps = [
@@ -174,7 +173,7 @@ const fitBad = [
       <div class="container steps-band__grid">
         <div>
           <h2 class="h2" id="process-heading">From first call to first measurable win in weeks.</h2>
-          <p class="lead">No 90-day "strategy phase" before anything ships. We move fast on the highest-leverage fix and build from there.</p>
+          <p class="lead">No 90-day "strategy phase" before anything ships. I move fast on the highest-leverage fix and build from there.</p>
         </div>
         <ol class="msteps" aria-label="How it works">
           {steps.map((s, i) => (
@@ -217,10 +216,11 @@ const fitBad = [
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="local-faq-heading">
-      <div class="container container--narrow">
-        <div class="section-header fade-up mb-40">
-          <h2 class="display-md section-title" id="local-faq-heading">Common questions.</h2>
+    <section class="section band" aria-labelledby="local-faq-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="local-faq-heading">Common questions.</h2>
+          <p class="body">Something else on your mind? Ask it on the call.</p>
         </div>
         <div class="faq-stack">
           {faqs.map((f) => (
@@ -239,7 +239,7 @@ const fitBad = [
     <CtaClose
       id="local-cta-title"
       title="Ready to be found, booked, and reviewed?"
-      body="A free ROI call to find out exactly where customers are leaking out of your funnel, and whether this is the right fit. No pitch, no proposal. An honest conversation."
+      body="A free call to find exactly where customers are leaking out of your funnel. If I'm not the right fit, I'll say so."
     />
 
   </main>

@@ -94,10 +94,15 @@ const schema = {
     },
   ],
 };
-// The hero carries the first sentence of the hook as its lede; the rest of the hook goes under "Why it matters".
-const cut = hook.search(/[.!?](\s|$)/);
-const lede = cut > 0 ? hook.slice(0, cut + 1) : hook;
-const hookRest = cut > 0 ? hook.slice(cut + 1).trim() : '';
+// The hero carries the opening of the hook as its lede; the rest of the hook goes under "Why it matters".
+// A short first sentence keeps its answer with it ("Most CRM problems aren't CRM problems. They're implementation
+// problems."), so a thought is never split across the two places. A long second sentence stays below.
+const sentences = hook.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? [hook];
+let take = 1;
+const answers = sentences.length > 1 && /^(They're|It's|That's|This is)\b/.test(sentences[1].trim());
+if (sentences.length > 1 && sentences[1].trim().length <= 120 && (sentences[0].trim().length < 45 || answers)) take = 2;
+const lede = sentences.slice(0, take).join('').trim();
+const hookRest = sentences.slice(take).join('').trim();
 ---
 
 <BaseLayout
@@ -161,9 +166,10 @@ const hookRest = cut > 0 ? hook.slice(cut + 1).trim() : '';
     </section>
 
     <section class="section section--bg svc-faq" aria-labelledby="faq-heading">
-      <div class="container container--narrow">
-        <div class="section-header fade-up mb-48">
-          <h2 class="display-md section-title" id="faq-heading">Frequently asked.</h2>
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="faq-heading">Common questions.</h2>
+          <p class="body">Something else on your mind? Ask it on the call.</p>
         </div>
         <div class="faq-stack">
           {faqs.map((f) => (

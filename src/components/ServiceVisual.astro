@@ -10,7 +10,7 @@
 // To fill a slot: put the file in public/images/slots/ and set its `src` below. The diagram stays as the fallback.
 interface Props {
   kind: string;
-  /** 'branch' shows only the check and its two outcomes (used on the Services index, so it reads as a different picture). */
+  /** 'branch' swaps the n8n canvas for the hand-drawn 'workflow-rule' diagram (Services index; the canvas stays on home and /process-automation). */
   crop?: 'branch';
   caption?: boolean;
   class?: string;
@@ -36,17 +36,16 @@ const CAPTIONS: Record<string, string> = {
   'tech-stack-audit': 'Every tool you pay for gets one of three answers.',
   'fractional-revops': 'The monthly rhythm of a retainer: weekly syncs, async in between, a review at the end of the month.',
   'process-automation': 'A real workflow on the n8n canvas: a website form comes in and the lead lands in the CRM, with nobody copying it by hand.',
-  'local-loop': 'The loop a local business runs on: every lead answered, every job followed by a review request.',
+  'workflow-rule': 'Every workflow comes down to rules like this one: something happens, one check runs, and each answer has its own next step.',
+  'local-loop':'The loop a local business runs on: every lead answered, every job followed by a review request.',
 };
-const k = kind === 'sales-comp-enablement' ? 'sales-comp' : kind;
-const cap = k === 'process-automation' && crop === 'branch' ? 'The decision step of a real n8n workflow: a contact already in the CRM alerts the owner in Slack, a new one is created in HubSpot.' : CAPTIONS[k];
+const k = kind === 'sales-comp-enablement' ? 'sales-comp' : (kind === 'process-automation' && crop === 'branch' ? 'workflow-rule' : kind);
+const cap = CAPTIONS[k];
 const mid = `ah-${k}`;
 ---
 
 <figure class:list={['pic', k === 'process-automation' && 'pic--shot', slot && 'pic--slot', cls]} data-image-slot={slot ? slot.name : undefined}>
-  {k === 'process-automation' && crop === 'branch' ? (
-    <img src="/images/n8n-lead-branch.png" width="820" height="732" loading="lazy" decoding="async" alt="Part of an n8n workflow: Already in the CRM?. If true, Tell the owner in Slack. If false, Create the contact in HubSpot." />
-  ) : k === 'process-automation' ? (
+  {k === 'process-automation' ? (
     <picture>
       <source media="(max-width: 599px)" srcset="/images/n8n-lead-path-phone.png" width="868" height="358" />
       <img src="/images/n8n-lead-routing-v2.png" width="1380" height="752" loading="lazy" decoding="async" alt="An n8n workflow: Website form sent, then Already in the CRM?. If true, Tell the owner in Slack. If false, Create the contact in HubSpot." />
@@ -272,6 +271,30 @@ const mid = `ah-${k}`;
           <path class="ln" d="M300 246 L224 246" marker-end={`url(#${mid})`} />
           <path class="ln ln--dash" d="M110 204 L110 88" marker-end={`url(#${mid})`} />
           <text class="s s--strong" x="260" y="136" text-anchor="middle">each review brings</text><text class="s s--strong" x="260" y="160" text-anchor="middle">the next lead</text>
+        </svg>
+      )}
+
+      {k === 'workflow-rule' && (
+        <svg class="dg" viewBox="0 0 520 356" role="img" aria-label="A workflow rule: a website form comes in, the workflow checks whether the contact is already in the CRM. If yes, the owner gets an alert. If no, the contact is created with an owner and follow-up starts.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          <rect class="b b--slate" x="100" y="4" width="320" height="58" rx="4" />
+          <text class="t t--on" x="260" y="40" text-anchor="middle">A website form comes in</text>
+          <path class="ln" d="M260 62 L260 98" marker-end={`url(#${mid})`} />
+          <rect class="b" x="100" y="102" width="320" height="76" rx="4" />
+          <text class="t" x="260" y="134" text-anchor="middle">Already in the CRM?</text>
+          <text class="s" x="260" y="161" text-anchor="middle">checked by email and company</text>
+          <path class="ln" d="M190 178 L115 244" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M330 178 L405 244" marker-end={`url(#${mid})`} />
+          <text class="s s--strong" x="130" y="212" text-anchor="middle">Yes</text>
+          <text class="s s--strong" x="390" y="212" text-anchor="middle">No</text>
+          <rect class="b" x="0" y="248" width="236" height="100" rx="4" />
+          <text class="t t--sm" x="118" y="284" text-anchor="middle">Alert the owner</text>
+          <text class="s" x="118" y="312" text-anchor="middle">in Slack, with a link</text>
+          <text class="s" x="118" y="334" text-anchor="middle">to the record</text>
+          <rect class="b b--sun" x="284" y="248" width="236" height="100" rx="4" />
+          <text class="t t--sm" x="402" y="284" text-anchor="middle">Create the contact</text>
+          <text class="s s--strong" x="402" y="312" text-anchor="middle">owner set,</text>
+          <text class="s s--strong" x="402" y="334" text-anchor="middle">follow-up starts</text>
         </svg>
       )}
 

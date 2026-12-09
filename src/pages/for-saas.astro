@@ -56,7 +56,7 @@ const saasServices = [
   { tag: 'Project / Ongoing', title: 'GTM Strategy', body: 'ICP, positioning, channel mix, and motion design. The thinking that has to happen before pipeline and ops can pay off.', bullets: ['Ideal Customer Profile definition and tiering, based on real customer data', 'Positioning and messaging frameworks for each persona and channel', 'Channel mix and motion design: PLG, SLG, hybrid, or partner-led', 'Operating cadence and metrics that connect strategy to weekly execution'] },
   { tag: 'Embedded / Ongoing', title: 'Fractional RevOps', body: 'Your part-time VP of RevOps. Owning the roadmap and executing across your full revenue stack month to month.', bullets: ['Dedicated ops roadmap tied to your revenue goals and quarterly priorities', 'Weekly standup attendance and async availability throughout the month', 'Cross-functional coordination across sales, marketing, and finance ops', 'Ongoing CRM health, reporting, and process iteration'] },
   { tag: 'Assessment', title: 'Tech Stack Audit', body: "A full-system look at what you're running, what it's costing, and whether it's returning anything close to what you're paying.", bullets: ['Complete inventory of GTM tools: usage, cost, overlap, integration health', 'Gap analysis against your actual stage and motion', 'Consolidation recommendations with estimated cost savings', 'Prioritized roadmap for tooling changes with rollout sequencing'] },
-  { tag: 'Project', title: 'CRM Implementation & Cleanup', body: 'HubSpot or Salesforce, built right the first time, or rescued from accumulated tech debt before it gets worse.', bullets: ['Full audit: data model, field logic, automation conflicts, adoption gaps', 'Implementation scoped to how your team actually sells', 'Data cleaning, deduplication, and migration with zero data loss protocols', 'Handoff docs and team training included'] },
+  { tag: 'Project', title: 'CRM Implementation & Cleanup', body: 'HubSpot or Salesforce, built right the first time, or rescued from accumulated tech debt before it gets worse.', bullets: ['Full audit: data model, field logic, automation conflicts, adoption gaps', 'Implementation scoped to how your team actually sells', 'Data cleanup, deduplication, and a migration that keeps every record', 'Handoff docs and team training included'] },
   { tag: 'Project / Ongoing', title: 'Reporting & Analytics', body: 'Dashboards that support real decisions: stage velocity, attribution, forecast confidence, and board-ready reporting.', bullets: ['Pipeline analytics: velocity, conversion, deal quality scoring', 'Revenue attribution across channels, campaigns, and sourcing motions', 'Forecast modeling with variance tracking and rep-level visibility', 'Delivered in Salesforce, HubSpot, or your BI tool of choice'] },
   { tag: 'Project', title: 'Workflows & Automation', body: 'Manual handoffs and tribal knowledge replaced with documented systems using n8n, Zapier, and Clay.', bullets: ['Lead routing and assignment logic in a system, not Slack', 'Cross-tool data sync between CRM, MAP, billing, and finance', 'Monitoring, error handling, and maintenance documentation included', 'AI-augmented workflows where they actually add value'] },
   { tag: 'Project / Ongoing', title: 'Demand Generation', body: 'Paid and organic acquisition tied to closed-won revenue. Demand that compounds because the measurement and the motion are connected.', bullets: ['Channel strategy across paid search, paid social, organic content, lifecycle', 'Campaign briefing, launch, and iteration with clear CPL and pipeline targets', 'Attribution from spend through to closed-won revenue', 'Lifecycle nurture, reactivation, and customer marketing motions'] },
@@ -86,7 +86,7 @@ const fitBad = [
   'Looking for someone to manage a fully-built system with no improvement scope',
   'Need a full-time, in-office ops resource',
   'No internal champion or decision-maker to work with',
-  'Timeline requires faster delivery than a quality engagement allows',
+  'You need it done faster than it can be done well',
 ];
 ---
 
@@ -193,11 +193,11 @@ const fitBad = [
     </section>
 
 
-    <section class="section section--bg" aria-labelledby="fit-heading">
-      <div class="container container--narrow">
-        <div class="section-header section-header--center fade-up mb-48">
+    <section class="section" aria-labelledby="fit-heading">
+      <div class="container fit-split">
+        <div class="fit-split__head">
           <h2 class="display-md section-title" id="fit-heading">Good fit vs. not.</h2>
-          <p class="section-subtitle mx-auto">This works best in specific conditions. If you're not in that zone, I'll tell you on the first call.</p>
+          <p class="section-subtitle">This works best in specific conditions. If you're not in that zone, I'll tell you on the first call.</p>
         </div>
 
         <div class="fit-cols">
@@ -221,10 +221,11 @@ const fitBad = [
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="saas-faq-heading">
-      <div class="container container--narrow">
-        <div class="section-header fade-up mb-40">
-          <h2 class="display-md section-title" id="saas-faq-heading">Common questions.</h2>
+    <section class="section band" aria-labelledby="saas-faq-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="saas-faq-heading">Common questions.</h2>
+          <p class="body">Something else on your mind? Ask it on the call.</p>
         </div>
         <div class="faq-stack">
           {faqs.map((f) => (
@@ -243,7 +244,7 @@ const fitBad = [
     <CtaClose
       id="saas-cta-title"
       title="Ready to own growth operations end-to-end?"
-      body="A free thirty-minute call to map where your GTM is leaking, what's possible if it's rebuilt, and whether this is a fit. No pitch, no proposal. An honest conversation."
+      body="A free thirty-minute call to map where your GTM is leaking and whether I'm the right person to fix it."
     />
 
   </main>
