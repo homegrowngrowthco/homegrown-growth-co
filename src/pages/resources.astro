@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaClose from '../components/CtaClose.astro';
 import { getCollection } from 'astro:content';
+import { nowrapCompounds } from '../lib/nowrap-compounds';
 
 // LIVE (2026-06-15): indexable, linked in nav/footer, and in the sitemap.
 // Since op #1893 the posts are listed by topic as hairline rows (no cards), newest first inside a topic.
@@ -58,7 +59,7 @@ const groups = [
               {g.posts.map((post) => (
                 <li class="note-row">
                   <a href={`/resources/${post.id}`} class="note-row__link">
-                    <span class="note-row__title">{post.data.title}</span>
+                    <span class="note-row__title" set:html={nowrapCompounds(post.data.title)}></span>
                     <span class="note-row__excerpt">{post.data.excerpt}</span>
                     <span class="note-row__go" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow" /></svg></span>
                   </a>

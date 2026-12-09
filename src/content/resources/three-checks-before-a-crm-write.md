@@ -27,7 +27,7 @@ In a HubSpot workflow that is an if/then branch in front of the set action:
 
 <div class="callout callout--steps">
 <p><strong>Trigger:</strong> a form is submitted</p>
-<p><strong>If</strong> "Lead source" is unknown: set it to "Inbound form"</p>
+<p><strong>If</strong> “Lead source” is unknown: set it to “Inbound form”</p>
 <p><strong>Otherwise:</strong> leave it alone</p>
 </div>
 
@@ -37,9 +37,9 @@ Re-enrollment lets a contact who changes job title go back through lead scoring.
 
 I pair every re-enrolling workflow with a property that marks it complete and a filter that keeps completed contacts out. Before a workflow enrolls anyone in a sales sequence, it checks they are not already active in one. If they are, it creates a task for the rep instead.
 
-## When two systems write the same field
+## A note on two-way syncs
 
-If HubSpot syncs with Salesforce or a sequencing tool in both directions, decide which system owns each field before the sync goes on. Where a field syncs both ways, whichever side changed last wins, so a rep's small edit at 9:01 can undo enrichment that ran at 9:00.
+This is not a fourth check, but it causes the same overwrites. If HubSpot syncs with Salesforce or a sequencing tool in both directions, decide which system owns each field before the sync goes on. Where a field syncs both ways, whichever side changed last wins, so a rep's small edit at 9:01 can undo enrichment that ran at 9:00.
 
 I keep a one-page table for this with four columns: the field, the system that owns it, the direction it syncs, and the date it joined the sync. A new field gets its row before it is added to the sync.
 

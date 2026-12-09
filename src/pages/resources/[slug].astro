@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaClose from '../../components/CtaClose.astro';
 import { getCollection, render } from 'astro:content';
+import { nowrapCompounds } from '../../lib/nowrap-compounds';
 
 // LIVE (2026-06-15): indexable + in the sitemap. Only non-draft posts generate
 // a route, so draft:true is still the staging switch for an individual post.
@@ -101,7 +102,7 @@ const schema = {
         </nav>
 
         <header class="post__header">
-          <h1 class="post__title">{post.data.title}</h1>
+          <h1 class="post__title" set:html={nowrapCompounds(post.data.title)}></h1>
           <p class="post__dek">{post.data.excerpt}</p>
         </header>
 
@@ -137,7 +138,7 @@ const schema = {
                 <h2 class="post__more-title">More on {topicInLine}</h2>
                 <ul>
                   {related.map((r) => (
-                    <li><a href={`/resources/${r.id}`}>{r.data.title}</a></li>
+                    <li><a href={`/resources/${r.id}`} set:html={nowrapCompounds(r.data.title)}></a></li>
                   ))}
                 </ul>
               </div>

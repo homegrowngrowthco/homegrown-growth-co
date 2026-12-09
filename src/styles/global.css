@@ -1492,3 +1492,19 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 .page-hero__inner--split:has(.about-side) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; }
 @media (max-width: 899px) { .page-hero__inner--split:has(.about-side) { grid-template-columns: minmax(0, 1fr); } }
 [aria-labelledby="why-heading"] .legal-prose { font-size: 19px; color: var(--text-read); }
+/* op #1904 third pass */
+.nowrap { white-space: nowrap; }
+/* phone: a post table becomes one block per row; the first cell is the row's bold line, the others carry their column name */
+@media (max-width: 599px) {
+  .post__body table.table-stack { display: block; overflow: visible; border-top: 2px solid var(--text); }
+  .post__body table.table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .post__body table.table-stack tbody, .post__body table.table-stack tr, .post__body table.table-stack td { display: block; }
+  .post__body table.table-stack tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .post__body table.table-stack td { min-width: 0; padding: 0; border: 0; }
+  .post__body table.table-stack td:first-child { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .post__body table.table-stack td + td { margin-top: 4px; }
+  .post__body table.table-stack td + td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--text); }
+  /* /resources rows keep their arrow on a phone */
+  .note-row__link { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 14px; }
+  .note-row__go { display: block; }
+}
