@@ -14,7 +14,8 @@ Archived text below is preserved as originally written.
 - The "empty photo" in op #1893's screenshots was lazy loading in a full-page capture: on the preview the headshot loads (naturalWidth 640) at 1440 and 390 once scrolled to. No change made for it.
 - Home figures ($1M+, $30K+) left as they are: Ian's call on ops issue 297.
 - Second commit `aa3a813`: the 90-day post title shortened so it no longer leaves one word on a line; About's "Tools & Expertise" in sentence case.
-- Revert: `git revert aa3a813 d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
+- Second pass after a cold read (`b2c0144`, `3ce39b1`): crm-cleanup, geo and 90-day posts rewritten in plain first person (unsourced figures cut, the worked example marked as made up, "we" closers now "I"); post questions shown open, not as an accordion, FAQ schema kept for the questions that stay; deks no longer repeat the opening; sidebar topic keeps its capitals; list marker a dot; tables at body size, scrolling on phones; one headshot per page (post byline and Pricing header lose theirs); About card in the hero, skills as the bio side column, Community block removed.
+- Revert all of op #1904: `git revert 3ce39b1 b2c0144 aa3a813 d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
 
 ### Op #1818, 2026-12-02 (SMS opt-in form fixes live; revamp audit and three home page drafts, ops issue 297)
 
