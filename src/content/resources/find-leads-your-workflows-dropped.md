@@ -3,7 +3,7 @@ title: "Finding the leads your HubSpot workflows dropped"
 description: "HubSpot does not tell you when contacts leave a workflow early. The enrollment history does. Here is the check I run in the first week with a new client."
 publishDate: 2026-12-08
 author: "Ian Chamberland"
-excerpt: "HubSpot never tells you when contacts leave a workflow before the last step. The enrollment history does, and the check takes an afternoon."
+excerpt: "Where to look in a workflow's enrollment history, the usual reasons contacts drop out, and how to match the dropouts to deals."
 tags: ["HubSpot", "Workflows", "Automation"]
 topic: "Automation"
 draft: false

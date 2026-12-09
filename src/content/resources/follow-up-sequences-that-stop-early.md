@@ -3,7 +3,7 @@ title: "Why your follow-up sequence stops after the second email"
 description: "A sequence can look busy while it quietly drops people after step two. Here is the step-by-step audit I run before anyone rewrites the copy or buys a new tool."
 publishDate: 2026-12-08
 author: "Ian Chamberland"
-excerpt: "The sequence says it is running, yet replies have dried up. The cause is usually how the sequence exits, and you can find it in an afternoon."
+excerpt: "Where sequences lose people, the audit I run on the exit rules, and what to fix before you buy a new tool."
 tags: ["Sequences", "Follow-up", "HubSpot"]
 topic: "Lead follow-up"
 draft: false

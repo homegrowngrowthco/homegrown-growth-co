@@ -3,7 +3,7 @@ title: "Three checks I put in front of every automated CRM write"
 description: "A lot of duplicate and overwritten CRM records come from automation. Three checks before any workflow writes to the CRM stop them at the source."
 publishDate: 2026-12-08
 author: "Ian Chamberland"
-excerpt: "A lot of the duplicate and overwritten records in a CRM were made by automation. Three checks before a workflow writes anything stop them at the source."
+excerpt: "Look before you create, never write a blank over a value, and give re-enrollment a way out. How I set up each check in HubSpot, n8n or Make, and what to do when two systems write the same field."
 tags: ["CRM", "HubSpot", "Data Hygiene"]
 topic: "CRM and data"
 draft: false

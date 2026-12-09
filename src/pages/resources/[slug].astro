@@ -23,6 +23,10 @@ const related = all
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf() || (a.id < b.id ? -1 : 1))
   .slice(0, 4);
 
+// The topic inside a sentence: "CRM and data" stays as written, "Strategy and measurement" starts lower case.
+const topic = post.data.topic ?? '';
+const topicInLine = /^[A-Z][a-z]/.test(topic) ? topic.charAt(0).toLowerCase() + topic.slice(1) : topic;
+
 const canonical = `https://homegrowngrowth.co/resources/${post.id}`;
 const title = `${post.data.title} | Homegrown Growth Co.`;
 const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -53,7 +57,7 @@ const graph: Record<string, unknown>[] = [
 ];
 
 // FAQPage schema derived from the same `faqs` array that renders the visible
-// accordion below, so the two can't drift. Strip any inline HTML from answers
+// questions below (open headings, not an accordion, since op #1904), so the two can't drift. Strip any inline HTML from answers
 // for the structured-data text.
 if (post.data.faqs && post.data.faqs.length > 0) {
   graph.push({
@@ -113,30 +117,24 @@ const schema = {
 
             {post.data.faqs && post.data.faqs.length > 0 && (
               <section class="post-faq" aria-labelledby="post-faq-heading">
-                <h2 class="post-faq__heading" id="post-faq-heading">Frequently asked</h2>
-                <div class="faq-stack">
-                  {post.data.faqs.map((f) => (
-                    <details class="faq-item">
-                      <summary class="faq-item__q">
-                        <span>{f.q}</span>
-                        <svg class="faq-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      </summary>
-                      <p class="faq-item__a" set:html={f.a}></p>
-                    </details>
-                  ))}
-                </div>
+                <h2 class="post-faq__heading" id="post-faq-heading">Common questions</h2>
+                {post.data.faqs.map((f) => (
+                  <div class="post-faq__item">
+                    <h3 class="post-faq__q">{f.q}</h3>
+                    <p class="post-faq__a" set:html={f.a}></p>
+                  </div>
+                ))}
               </section>
             )}
           </div>
 
           <aside class="post__side" aria-label="About this post">
             <p class="human post__by">
-              <img src="/images/ian-headshot.jpg" alt="" width="44" height="44" loading="lazy" decoding="async" />
               <span><strong>{post.data.author}</strong><br /><time datetime={post.data.publishDate.toISOString()}>{dateFmt.format(post.data.publishDate)}</time></span>
             </p>
             {related.length > 0 && (
               <div class="post__more">
-                <h2 class="post__more-title">More on {post.data.topic?.toLowerCase()}</h2>
+                <h2 class="post__more-title">More on {topicInLine}</h2>
                 <ul>
                   {related.map((r) => (
                     <li><a href={`/resources/${r.id}`}>{r.data.title}</a></li>

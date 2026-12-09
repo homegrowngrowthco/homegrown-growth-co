@@ -1458,3 +1458,33 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
   .post__body > p:first-child { font-size: 19.5px; }
   .about-bio__text p { font-size: 18px; }
 }
+/* op #1904 second pass */
+/* About: the talk-to-Ian card sits in the hero beside the headline; the skills list is the bio's side column */
+.page-hero .about-side { position: static; max-width: 380px; justify-self: end; width: 100%; }
+.about-skills { position: sticky; top: calc(var(--nav-h) + 24px); padding-top: 24px; border-top: 2px solid var(--text); }
+.about-skills .skills-pills { font-size: 19px; line-height: 1.6; color: var(--text-read); }
+@media (max-width: 899px) {
+  .page-hero .about-side { justify-self: start; }
+  .about-skills { position: static; }
+}
+/* titles: no single word left on the last line */
+.note-row__title, .post__title, .post__more a, .page-hero__headline, .post__body h2, .post-faq__q { text-wrap: balance; }
+.note-row__excerpt, .post__dek, .post__body p { text-wrap: pretty; }
+.note-row__excerpt { font-size: 18px; color: var(--text-read); }
+/* post lists: a small round marker, not a dash */
+.post__body ul > li::before { width: 6px; height: 6px; border-radius: 50%; top: .7em; background: var(--link); }
+/* post tables: body-size text; on a phone the table scrolls sideways inside its own box */
+.post__body table { font-size: 18px; }
+.post__body td { color: var(--text-read); }
+@media (max-width: 599px) {
+  .post__body table { font-size: 17px; }
+  .post__body th, .post__body td { min-width: 12em; }
+}
+/* post questions: open headings and paragraphs, no accordion */
+.post-faq { padding-top: 28px; border-top: 2px solid var(--text); }
+.post-faq__heading { margin-bottom: 8px; }
+.post-faq__item { margin-top: 24px; }
+.post-faq__q { font-family: var(--font-text); font-weight: 800; font-size: 20px; line-height: 1.35; letter-spacing: 0; color: var(--text); margin-bottom: 8px; }
+.post-faq__a { font-size: 19px; line-height: 1.65; color: var(--text-read); }
+.post-faq__a a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 599px) { .post-faq__a { font-size: 18px; } }
