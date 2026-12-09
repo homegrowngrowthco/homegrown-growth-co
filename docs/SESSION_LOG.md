@@ -8,6 +8,13 @@ Archived text below is preserved as originally written.
 
 ---
 
+### Op #1904, 2026-12-09 (PR #16 cold-read fixes, nothing merged)
+
+- Commit `d2077ce` on `op1893-hgc-posts` (PR #16): three live post titles out of Title Case (slugs unchanged), the closed-won post's reminder heading matches its paragraph, the three-checks post loses its section numbers, About's opening paragraphs and the Salute line rewritten, reading text on About and posts a step larger and darker (`--text-read`).
+- The "empty photo" in op #1893's screenshots was lazy loading in a full-page capture: on the preview the headshot loads (naturalWidth 640) at 1440 and 390 once scrolled to. No change made for it.
+- Home figures ($1M+, $30K+) left as they are: Ian's call on ops issue 297.
+- Revert: `git revert d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
+
 ### Op #1818, 2026-12-02 (SMS opt-in form fixes live; revamp audit and three home page drafts, ops issue 297)
 
 - Shipped to production, Ian's go in chat: PR #14, merge `ceb6063`, `src/styles/global.css` only. A global `[hidden] { display: none !important; }` (the SMS form stayed visible after a successful submit because `.sms-form { display: flex }` beat the browser's `[hidden]` rule) and `.form-field input:user-invalid` in place of `:invalid:not(:placeholder-shown)` (Name and Email have no placeholder, so an untouched form showed red borders). The consent wording, fields, Netlify stubs, fetch and analytics are untouched: the built `/sms-opt-in` HTML is byte-identical apart from asset hashes.
