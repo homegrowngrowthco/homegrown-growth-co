@@ -10,10 +10,12 @@
 // To fill a slot: put the file in public/images/slots/ and set its `src` below. The diagram stays as the fallback.
 interface Props {
   kind: string;
+  /** 'branch' shows only the check and its two outcomes (used on the Services index, so it reads as a different picture). */
+  crop?: 'branch';
   caption?: boolean;
   class?: string;
 }
-const { kind, caption = true, class: cls } = Astro.props;
+const { kind, crop, caption = true, class: cls } = Astro.props;
 
 const SLOTS: Record<string, { name: string; src: string | null; alt: string }> = {
   'crm-implementation': { name: 'crm-record', src: null, alt: 'A company record in the CRM with its contacts, deals and activity' },
@@ -34,14 +36,17 @@ const CAPTIONS: Record<string, string> = {
   'tech-stack-audit': 'Every tool you pay for gets one of three answers.',
   'fractional-revops': 'The monthly rhythm of a retainer: weekly syncs, async in between, a review at the end of the month.',
   'process-automation': 'A real workflow on the n8n canvas: a website form comes in and the lead lands in the CRM, with nobody copying it by hand.',
+  'local-loop': 'The loop a local business runs on: every lead answered, every job followed by a review request.',
 };
 const k = kind === 'sales-comp-enablement' ? 'sales-comp' : kind;
-const cap = CAPTIONS[k];
+const cap = k === 'process-automation' && crop === 'branch' ? 'The decision step of a real n8n workflow: a contact already in the CRM alerts the owner in Slack, a new one is created in HubSpot.' : CAPTIONS[k];
 const mid = `ah-${k}`;
 ---
 
 <figure class:list={['pic', k === 'process-automation' && 'pic--shot', slot && 'pic--slot', cls]} data-image-slot={slot ? slot.name : undefined}>
-  {k === 'process-automation' ? (
+  {k === 'process-automation' && crop === 'branch' ? (
+    <img src="/images/n8n-lead-branch.png" width="820" height="732" loading="lazy" decoding="async" alt="Part of an n8n workflow: Already in the CRM?. If true, Tell the owner in Slack. If false, Create the contact in HubSpot." />
+  ) : k === 'process-automation' ? (
     <picture>
       <source media="(max-width: 599px)" srcset="/images/n8n-lead-path-phone.png" width="868" height="358" />
       <img src="/images/n8n-lead-routing-v2.png" width="1380" height="752" loading="lazy" decoding="async" alt="An n8n workflow: Website form sent, then Already in the CRM?. If true, Tell the owner in Slack. If false, Create the contact in HubSpot." />
@@ -58,7 +63,7 @@ const mid = `ah-${k}`;
           <path class="ln" d="M210 62 L88 124" marker-end={`url(#${mid})`} />
           <path class="ln" d="M260 62 L260 124" marker-end={`url(#${mid})`} />
           <path class="ln" d="M310 62 L432 124" marker-end={`url(#${mid})`} />
-          {[['Google search', 'Technical and', 'on-page SEO'], ['Google Maps', 'Google Business', 'Profile'], ['AI answers', 'Schema and', 'entity work']].map(([t, a, b], i) => (
+          {[['Google search', 'Technical and', 'on-page SEO'], ['Google Maps', 'Your Google', 'profile'], ['AI answers', 'Schema and', 'entity work']].map(([t, a, b], i) => (
             <g>
               <rect class="b" x={i * 177} y="128" width="166" height="100" rx="4" />
               <text class="t t--sm" x={i * 177 + 83} y="160" text-anchor="middle">{t}</text>
@@ -92,7 +97,7 @@ const mid = `ah-${k}`;
             </g>
           ))}
           <path class="ln ln--dash" d="M370 364 L440 364 L440 36 L375 36" marker-end={`url(#${mid})`} />
-          <text class="s s--strong" x="0" y="0" text-anchor="middle" transform="translate(472 200) rotate(-90)">revenue credited to the channel</text>
+          <text class="s s--strong" x="0" y="0" text-anchor="middle" transform="translate(472 200) rotate(-90)">revenue credited back</text>
         </svg>
       )}
 
@@ -107,7 +112,7 @@ const mid = `ah-${k}`;
           <rect class="b" x="40" y="130" width="160" height="50" rx="4" /><text class="t t--sm" x="120" y="161" text-anchor="middle">Homepage</text>
           <path class="ln ln--quiet" d="M120 180 L40 250" /><path class="ln ln--quiet" d="M120 180 L120 250" /><path class="ln ln--quiet" d="M120 180 L200 250" />
           <text class="s" x="36" y="274" text-anchor="middle">About</text><text class="s" x="120" y="274" text-anchor="middle">Blog</text><text class="s" x="204" y="274" text-anchor="middle">Careers</text>
-          <text class="s s--strong" x="120" y="330" text-anchor="middle">Many ways out,</text><text class="s s--strong" x="120" y="354" text-anchor="middle">none of them a booking</text>
+          <text class="s s--strong" x="120" y="330" text-anchor="middle">Many exits,</text><text class="s s--strong" x="120" y="354" text-anchor="middle">no booking</text>
           <rect class="b" x="320" y="48" width="160" height="50" rx="4" /><text class="t t--sm" x="400" y="79" text-anchor="middle">Ad click</text>
           <path class="ln" d="M400 98 L400 127" marker-end={`url(#${mid})`} />
           <rect class="b" x="288" y="130" width="224" height="50" rx="4" /><text class="t t--sm" x="400" y="161" text-anchor="middle">Page for one offer</text>
@@ -164,7 +169,7 @@ const mid = `ah-${k}`;
               <rect class:list={['b', i === 3 && 'b--slate']} x="0" y={i * 74} width="200" height="50" rx="4" />
               <text class:list={['t', 't--sm', i === 3 && 't--on']} x="18" y={i * 74 + 32}>{t}</text>
               {i < 3 && <path class="ln" d={`M40 ${i * 74 + 50} L40 ${(i + 1) * 74 - 3}`} marker-end={`url(#${mid})`} />}
-              {i < 3 && <text class="s" x="54" y={i * 74 + 68}>share moving on</text>}
+              {i < 3 && <text class="s" x="54" y={i * 74 + 68}>moves on</text>}
             </g>
           ))}
           <path class="ln" d="M216 6 L232 6 L232 266 L216 266" />
@@ -210,7 +215,7 @@ const mid = `ah-${k}`;
           <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
           {[
             ['Acme Inc', 'owner: set', 'industry: none'],
-            ['ACME', 'owner: none', 'industry: logistics'],
+            ['ACME', 'owner: none', 'industry: retail'],
             ['acme.com', 'owner: none', 'phone only'],
           ].map(([t, a, b], i) => (
             <g>
@@ -225,7 +230,7 @@ const mid = `ah-${k}`;
           <rect class="b" x="284" y="44" width="236" height="208" rx="4" />
           <rect class="b--sun" x="284" y="44" width="236" height="8" />
           <text class="t" x="300" y="88">Acme Inc</text>
-          {['domain: acme.com', 'owner: set', 'industry: logistics', 'full history kept'].map((r, j) => (
+          {['domain: acme.com', 'owner: set', 'industry: retail', 'full history kept'].map((r, j) => (
             <g>
               <path class="tick" d={`M300 ${118 + j * 32} l5 5 l9 -10`} />
               <text class="s s--strong" x="322" y={123 + j * 32}>{r}</text>
@@ -246,8 +251,27 @@ const mid = `ah-${k}`;
             </g>
           ))}
           <rect class="b" x="320" y="18" width="200" height="72" rx="4" /><text class="t t--sm" x="336" y="46">Keep</text><text class="s" x="336" y="72">used, pays back</text>
-          <rect class="b b--sun" x="320" y="128" width="200" height="72" rx="4" /><text class="t t--sm" x="336" y="156">Combine</text><text class="s s--strong" x="336" y="182">two tools, one job</text>
+          <rect class="b b--sun" x="320" y="128" width="200" height="72" rx="4" /><text class="t t--sm" x="336" y="156">Combine</text><text class="s s--strong" x="336" y="182">merge the two</text>
           <rect class="b b--quiet" x="320" y="238" width="200" height="72" rx="4" /><text class="t t--sm" x="336" y="266">Cancel</text><text class="s" x="336" y="292">nobody logs in</text>
+        </svg>
+      )}
+
+      {k === 'local-loop' && (
+        <svg class="dg" viewBox="0 0 520 292" role="img" aria-label="A loop: a lead comes in by call, form or DM, gets a fast reply, becomes a booked job, gets a review request after the visit, and the review brings the next lead.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          <rect class="b b--slate" x="0" y="0" width="220" height="84" rx="4" />
+          <text class="t t--on" x="18" y="36">A lead comes in</text><text class="s s--on" x="18" y="64">call, form or DM</text>
+          <rect class="b" x="300" y="0" width="220" height="84" rx="4" />
+          <text class="t" x="318" y="36">Fast reply</text><text class="s" x="318" y="64">one inbox for all</text>
+          <rect class="b b--sun" x="300" y="204" width="220" height="84" rx="4" />
+          <text class="t" x="318" y="240">Booked job</text><text class="s s--strong" x="318" y="268">reminders sent</text>
+          <rect class="b" x="0" y="204" width="220" height="84" rx="4" />
+          <text class="t" x="18" y="240">Review request</text><text class="s" x="18" y="268">after every visit</text>
+          <path class="ln" d="M220 42 L296 42" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M410 84 L410 200" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M300 246 L224 246" marker-end={`url(#${mid})`} />
+          <path class="ln ln--dash" d="M110 204 L110 88" marker-end={`url(#${mid})`} />
+          <text class="s s--strong" x="260" y="136" text-anchor="middle">each review brings</text><text class="s s--strong" x="260" y="160" text-anchor="middle">the next lead</text>
         </svg>
       )}
 

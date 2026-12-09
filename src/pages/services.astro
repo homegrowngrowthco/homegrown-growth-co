@@ -303,7 +303,7 @@ const schema = {
 
     <section class="page-head" aria-labelledby="services-title">
       <div class="container">
-        <h1 id="services-title" class="page-head__title">Everything you need to grow, or just the piece you're missing.</h1>
+        <h1 id="services-title" class="page-head__title page-head__title--sm">Everything you need to grow, or just the piece you're missing.</h1>
         <p class="page-head__lead">Twelve services, grouped by what they get you. Take one as a project, or several as ongoing support. Each one below shows what you get at the end.</p>
         <nav class="jump" aria-label="Jump to a group">
           {pillars.map((p) => {
@@ -311,7 +311,7 @@ const schema = {
             return (
               <a class="jump__group" href={`#${pid}`}>
                 <span class="jump__name">{p.name}</span>
-                <span class="jump__list">{p.services.map((s) => s.name).join(', ')}</span>
+                <svg class="jump__arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
             );
           })}
@@ -342,7 +342,7 @@ const schema = {
                 </ul>
                 <a href={lead.href} class="link link--go">Full details<span class="visually-hidden">: {lead.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
               </div>
-              <ServiceVisual kind={lead.visual} class="svc-lead__pic" />
+              <ServiceVisual kind={lead.visual} crop={lead.visual === 'process-automation' ? 'branch' : undefined} class="svc-lead__pic" />
             </article>
 
             <div class="svc-minis">
@@ -363,8 +363,8 @@ const schema = {
             </div>
 
             <div class="svc-group__act">
-              <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
               <p class="svc-group__note">{pillar.ask}</p>
+              <a href="/roi-call" class="link link--go">Book a free ROI call <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </div>
           </div>
         </section>

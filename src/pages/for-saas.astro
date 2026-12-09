@@ -64,19 +64,13 @@ const saasServices = [
   { tag: 'Project', title: 'Sales Comp & Enablement', body: 'Commission plans that incentivize the right behaviors, with the modeling to stress-test before you roll out.', bullets: ['Comp plan design: quota-setting, OTE structure, accelerators, SPIFFs', 'Scenario modeling and commission analysis to stress-test plan economics', 'Rep onboarding frameworks and ramp structure with certification milestones', 'Templates and documentation for ongoing administration'] },
 ];
 
-const processSteps = [
-  { num: '01', title: 'Free ROI Call', body: '30 minutes. Honest conversation about where your ops are costing you time and money. No pitch until there\'s a real problem to solve.' },
-  { num: '02', title: 'Structured Discovery', body: 'We document your current motion, stack, data model, and friction points before anything gets built. This shapes the scope and the sequencing.' },
-  { num: '03', title: 'Scoped Proposal', body: 'Clear deliverables, timeline, and pricing, either as a monthly retainer or a fixed-scope project. No open-ended retainers with vague outputs.' },
-  { num: '04', title: 'Embedded Execution', body: 'Work happens inside your tools. Async updates, weekly standups, and full documentation so nothing is a black box when the engagement ends.' },
+const steps = [
+  { title: 'Free ROI call', when: 'Day one' },
+  { title: 'Scoped proposal', when: 'The same week' },
+  { title: 'The work, in your tools', when: 'Every week' },
+  { title: 'ROI review', when: 'Every month' },
 ];
 
-const stats = [
-  { number: '20-30%', label: 'Typical cost vs. a full-time senior growth ops hire at equivalent seniority' },
-  { number: '2-4 wks', label: 'From first call to active roadmap and first deliverable in production' },
-  { number: '10+ hrs', label: 'Per week reclaimed once automation and routing are live' },
-  { number: '8+ yrs', label: 'Senior growth ops experience across SaaS, healthcare, and high-growth teams' },
-];
 
 const fitGood = [
   'Seed to Series B SaaS, $500K-$5M ARR',
@@ -113,22 +107,17 @@ const fitBad = [
         <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
         <a href="/services" class="link link--go">See what's included <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
       </div>
+      <div class="builtfor">
+        <p class="builtfor__label">Built for teams that are:</p>
+        <ul class="builtfor__list">
+          <li>Post-product, pre-scale</li>
+          <li>HubSpot or Salesforce shops</li>
+          <li>Hiring their first reps</li>
+          <li>Raising or just raised</li>
+        </ul>
+      </div>
       <ServiceVisual slot="visual" kind="gtm-strategy" />
     </PageHero>
-
-    <section class="proof-strip-section" aria-label="Who this is for">
-      <div class="container">
-        <div class="proof-strip fade-up">
-          <span class="proof-strip__label">Built for teams that are</span>
-          <div class="proof-strip__items">
-            <span class="proof-strip__item">Post-product, pre-scale</span>
-            <span class="proof-strip__item">HubSpot or Salesforce shops</span>
-            <span class="proof-strip__item">Hiring their first reps</span>
-            <span class="proof-strip__item">Raising or just raised</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section section--bg" aria-labelledby="pain-heading">
       <div class="container">
@@ -185,42 +174,24 @@ const fitBad = [
       </div>
     </section>
 
-    <section class="dark-section" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-header fade-up">
-          <h2 class="display-lg section-title title--on-dark" id="process-heading">From first call to live systems in weeks.</h2>
+    <section class="section steps-band" aria-labelledby="process-heading">
+      <div class="container steps-band__grid">
+        <div>
+          <h2 class="h2" id="process-heading">From first call to live systems in weeks.</h2>
+          <p class="lead">No discovery that drags on for months. No deliverables that sit in a Google Drive folder.</p>
         </div>
-        <p style="color: rgba(255,255,255,0.7); max-width: 640px; margin: -16px 0 40px; font-size: 1.0625rem; line-height: 1.7;" class="fade-up">No discovery that drags on for months. No deliverables that sit in a Google Drive folder.</p>
-
-        <div class="scenario-grid">
-          {processSteps.map((s, i) => (
-            <div class:list={['scenario-card', 'fade-up', `fade-up-delay-${i + 1}`]}>
-              <span class="scenario-card__num">{s.num}</span>
-              <h3 class="scenario-card__title">{s.title}</h3>
-              <p class="scenario-card__desc">{s.body}</p>
-            </div>
+        <ol class="msteps" aria-label="How it works">
+          {steps.map((s, i) => (
+            <li class="mstep">
+              <span class="mstep__num" aria-hidden="true">{i + 1}</span>
+              <span class="mstep__title">{s.title}</span>
+              <span class="mstep__when">{s.when}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
-    <section class="section section--surface" aria-labelledby="stats-heading">
-      <div class="container">
-        <div class="section-header section-header--center fade-up mb-48">
-          <h2 class="display-md section-title" id="stats-heading">Outcomes, not activity.</h2>
-          <p class="section-subtitle mx-auto">Every engagement ties deliverables to measurable improvements. These are the benchmarks we track.</p>
-        </div>
-
-        <div class="stat-grid">
-          {stats.map((s, i) => (
-            <div class:list={['stat-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <div class="stat-card__number">{s.number}</div>
-              <div class="stat-card__label">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
 
     <section class="section section--bg" aria-labelledby="fit-heading">
       <div class="container container--narrow">

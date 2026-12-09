@@ -191,7 +191,7 @@ const routes = [
                 <div class="pmodel__field"><dt>The first step</dt><dd>{m.first}</dd></div>
               </dl>
                 <div class="pmodel__act">
-                  <a href="/roi-call" class="btn btn--primary">Book a free ROI call<span class="visually-hidden"> about the {m.name} model</span></a>
+                  <a href="/roi-call" class="link link--go">Book a free ROI call<span class="visually-hidden"> about the {m.name} model</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
                   <span class="pmodel__aside">30 minutes with Ian</span>
                 </div>
               </div>
@@ -270,11 +270,14 @@ const routes = [
           <h2 class="h2" id="faq-heading">Common questions.</h2>
           <p class="body">Something else on your mind? Ask it on the call.</p>
         </div>
-        <div class="faq">
+        <div class="faq-stack">
           {faqs.map((f) => (
-            <details>
-              <summary>{f.q}<span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>{f.a}</p>
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>{f.q}</span>
+                <svg class="faq-item__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="faq-item__a">{f.a}</p>
             </details>
           ))}
         </div>

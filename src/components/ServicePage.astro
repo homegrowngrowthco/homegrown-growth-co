@@ -94,6 +94,10 @@ const schema = {
     },
   ],
 };
+// The hero carries the first sentence of the hook as its lede; the rest of the hook goes under "Why it matters".
+const cut = hook.search(/[.!?](\s|$)/);
+const lede = cut > 0 ? hook.slice(0, cut + 1) : hook;
+const hookRest = cut > 0 ? hook.slice(cut + 1).trim() : '';
 ---
 
 <BaseLayout
@@ -122,9 +126,10 @@ const schema = {
                 </>
               ))}
             </h1>
-            <div class="included-row__list included svc-hero__included fade-up fade-up-delay-2">
-              <h2 class="included__title included__title--lg">What's included</h2>
-              <ul class="ticks ticks--lg">
+            <p class="svc-hero__lede fade-up fade-up-delay-1">{lede}</p>
+            <div class="svc-hero__included fade-up fade-up-delay-2">
+              <h2 class="svc-hero__inc-title">What's included</h2>
+              <ul class="ticks">
                 {whatsIncluded.map((item) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{item}</span></li>)}
               </ul>
             </div>
@@ -144,7 +149,7 @@ const schema = {
       <div class="container svc-why__grid">
         <div>
           <h2 class="h3 svc-why__title" id="why-title">Why it matters</h2>
-          <p class="svc-why__hook">{hook}</p>
+          <p class="svc-why__hook">{hookRest || hook}</p>
         </div>
         <div class="svc-why__fit">
           <h2 class="h3 svc-why__title">A good fit if</h2>
