@@ -1112,7 +1112,7 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 .hstat { display: flex; flex-direction: column; gap: 8px; padding: 18px 0; border-top: 1px solid var(--slate-line); }
 .hstat__num { font-family: var(--font-display); font-variant-numeric: lining-nums; font-size: clamp(56px, 4vw + 20px, 96px); line-height: .95; color: var(--sun); }
 .hstat__label { font-size: 19px; line-height: 1.45; color: #fff; max-width: 20em; }
-.hero__proof-note { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--on-slate-2); }
+.hero__proof-note { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--on-slate-2); text-wrap: balance; }
 .hero__proof-note a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--sun); text-underline-offset: 4px; }
 .hero__sig { margin-top: clamp(32px, 4vw, 56px); }
 
