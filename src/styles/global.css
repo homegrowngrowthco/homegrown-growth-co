@@ -1342,3 +1342,21 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 .builtfor__list li { position: relative; padding: 0 0 0 16px; }
 /* closing band: the footer's own slate, with a hairline where the footer starts */
 .cta-close, .cta-section { background: var(--slate); border-bottom: 1px solid var(--slate-line); }
+
+/* op #1893: the large founder photo is gone ("Keep it, small only"); the small photo stays beside the calls to action */
+/* home, "You work with me": heading and bio on the left, the four steps on the right */
+.operator-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.operator-text__head .h2 { max-width: 12em; }
+.operator-text__head .lead { margin-bottom: 24px; max-width: 30em; }
+.operator-text__label { font-family: var(--font-text); font-size: 18px; font-weight: 800; letter-spacing: 0; color: var(--text); margin-bottom: 4px; }
+.operator-text .msteps { margin: 12px 0 0; }
+/* about: the side column holds the small photo, the call and LinkedIn */
+.about-side { position: sticky; top: calc(var(--nav-h) + 24px); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 24px; border-top: 2px solid var(--text); }
+.about-side .human img { width: 56px; height: 56px; }
+.about-side .human strong { color: var(--text); }
+.about-side__note { font-size: 17px; line-height: 1.5; color: var(--text-2); }
+.about-side .about-bio__linkedin { margin-top: 0; }
+@media (max-width: 899px) {
+  .operator-text { grid-template-columns: minmax(0, 1fr); }
+  .about-side { position: static; }
+}

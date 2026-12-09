@@ -185,13 +185,14 @@ const steps = [
     </section>
 
     <section class="section band" aria-labelledby="op-title">
-      <div class="container operator">
-        <div class="operator__photo">
-          <img src="/images/ian-headshot.jpg" alt="Ian Chamberland, founder of Homegrown Growth Co." width="360" height="450" loading="lazy" decoding="async" />
-        </div>
-        <div class="operator__body">
+      <div class="container operator-text">
+        <div class="operator-text__head">
           <h2 id="op-title" class="h2">You work with me, not a junior team.</h2>
           <p class="lead">I'm Ian Chamberland. I spent 8+ years in growth and revenue operations, most recently as Head of Global Revenue Operations, and I'm HubSpot Revenue Operations certified.</p>
+          <a href="/about" class="link link--go">More about how I work <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        </div>
+        <div class="operator-text__steps">
+          <h3 class="operator-text__label">How it works</h3>
           <ol class="msteps" aria-label="How it works">
             {steps.map((s, i) => (
               <li class="mstep">
@@ -201,7 +202,6 @@ const steps = [
               </li>
             ))}
           </ol>
-          <a href="/about" class="link link--go">More about how I work <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
       </div>
     </section>
