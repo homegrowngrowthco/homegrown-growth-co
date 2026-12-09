@@ -5,13 +5,11 @@
 import { testimonials as defaultTestimonials, type Testimonial } from '../data/testimonials';
 
 interface Props {
-  eyebrow?: string;
   heading?: string;
   testimonials?: Testimonial[];
 }
 
 const {
-  eyebrow = 'In their words',
   heading = 'What clients say.',
   testimonials = defaultTestimonials,
 } = Astro.props;
@@ -35,7 +33,6 @@ const initials = (name: string) =>
   <section class="section section--bg testimonials" aria-labelledby="testimonials-heading">
     <div class="container">
       <div class="section-header section-header--center fade-up mb-40">
-        <span class="section-eyebrow">{eyebrow}</span>
         <h2 class="display-md section-title" id="testimonials-heading">{heading}</h2>
       </div>
       <div class="testimonials-grid">

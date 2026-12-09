@@ -16,6 +16,9 @@ const resources = defineCollection({
     author: z.string().default('Ian Chamberland'),
     excerpt: z.string(),
     tags: z.array(z.string()).default([]),
+    // The group a post is listed under on /resources (op #1893). The order of the groups is
+    // set in src/pages/resources.astro; a post with no topic is listed last.
+    topic: z.enum(['Lead follow-up', 'CRM and data', 'Automation', 'Strategy and measurement']).optional(),
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
     // Optional FAQ block. Rendered as a visible accordion AND used to emit

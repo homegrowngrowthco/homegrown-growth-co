@@ -1,6 +1,7 @@
 ---
+// Inner-page header: a serif headline, an optional lead and an optional picture on the right.
+// No label above the headline (op #1818 design rules).
 interface Props {
-  tag: string;
   headline: string;
   subtitle?: string | undefined;
   headlineMaxWidth?: string | undefined;
@@ -8,29 +9,30 @@ interface Props {
   heroImageAlt?: string | undefined;
 }
 
-const { tag, headline, subtitle, headlineMaxWidth, heroImage, heroImageAlt } = Astro.props;
-const hasImage = Boolean(heroImage);
+const { headline, subtitle, headlineMaxWidth, heroImage, heroImageAlt } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+const hasImage = Boolean(heroImage) && !hasVisual;
+const split = hasImage || hasVisual;
 ---
-<section class:list={['page-hero', { 'page-hero--split': hasImage }]}>
+<section class:list={['page-hero', { 'page-hero--split': split }]}>
   <div class="container">
-    <div class:list={['page-hero__inner', { 'page-hero__inner--split': hasImage }]}>
+    <div class:list={['page-hero__inner', { 'page-hero__inner--split': split }]}>
       <div class="page-hero__content">
-        <span class="page-hero__tag fade-up">{tag}</span>
         <h1
-          class="page-hero__headline fade-up fade-up-delay-1"
+          class="page-hero__headline"
           style={headlineMaxWidth ? `max-width: ${headlineMaxWidth};` : undefined}
         >
           {headline}
         </h1>
         {subtitle && (
-          <p class="page-hero__sub fade-up fade-up-delay-2" set:html={subtitle}></p>
+          <p class="page-hero__sub" set:html={subtitle}></p>
         )}
         <slot />
       </div>
+      {hasVisual && <div class="page-hero__pic"><slot name="visual" /></div>}
       {hasImage && (
-        <div class="page-hero__visual fade-up fade-up-delay-1" aria-hidden="true">
+        <div class="page-hero__visual" aria-hidden="true">
           <img src={heroImage} alt={heroImageAlt || ''} class="page-hero__image" loading="eager" fetchpriority="high" decoding="async" width="972" height="778" />
-          <div class="page-hero__visual-overlay"></div>
         </div>
       )}
     </div>

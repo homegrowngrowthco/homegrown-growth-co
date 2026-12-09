@@ -1,65 +1,53 @@
 ---
-// Global footer, used on every page that uses BaseLayout.
-// (roi-call previously had a minimal footer — under Astro that page
-// can opt out of BaseLayout's footer via a prop if needed.)
+// Global footer, used on every page that uses BaseLayout (the /roi-call page opts out with bareFooter).
 ---
-<footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <a href="/" class="footer__logo">
-          <span class="logo-mark"><span class="hg">HG</span><span class="c">C</span></span>
-          <span class="logo-name">Homegrown Growth Co.</span>
-        </a>
-        <p class="footer__descriptor">Growth operations, owned end-to-end.</p>
-      </div>
-      <div>
-        <p class="footer__col-title">Services</p>
-        <nav class="footer__links" aria-label="Services links">
-          <a href="/website-seo-geo" class="footer__link">Website SEO &amp; GEO</a>
-          <a href="/demand-generation" class="footer__link">Demand Generation</a>
-          <a href="/conversion-landing-pages" class="footer__link">Conversion &amp; Landing Pages</a>
-          <a href="/gtm-strategy" class="footer__link">GTM Strategy</a>
-          <a href="/crm-implementation" class="footer__link">CRM Implementation</a>
-          <a href="/retention-expansion" class="footer__link">Retention &amp; Expansion</a>
-          <a href="/reporting-analytics" class="footer__link">Reporting &amp; Analytics</a>
-          <a href="/sales-comp-enablement" class="footer__link">Sales Comp &amp; Enablement</a>
-          <a href="/process-automation" class="footer__link">Workflows &amp; Automation</a>
-          <a href="/data-enrichment-hygiene" class="footer__link">Data Enrichment &amp; Hygiene</a>
-          <a href="/fractional-revops" class="footer__link">Fractional RevOps</a>
-          <a href="/tech-stack-audit" class="footer__link">Tech Stack Audit</a>
-        </nav>
-      </div>
-      <div>
-        <p class="footer__col-title">Industries</p>
-        <nav class="footer__links" aria-label="Industries links">
-          <a href="/for-saas" class="footer__link">For SaaS Teams</a>
-          <a href="/for-local-businesses" class="footer__link">For Local &amp; Multi-Location</a>
-        </nav>
-        <p class="footer__col-title" style="margin-top:24px;">Company</p>
-        <nav class="footer__links" aria-label="Company links">
-          <a href="/case-studies" class="footer__link">Case Studies</a>
-          <a href="/resources" class="footer__link">Resources</a>
-          <a href="/pricing" class="footer__link">Pricing</a>
-          <a href="/about" class="footer__link">About</a>
-          <a class="footer__link" data-obf-email data-eu="ian" data-ed="homegrowngrowth.co">Contact</a>
-          <a href="https://www.linkedin.com/company/homegrown-growth-co" class="footer__link" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://theautomationsguide.com" class="footer__link" target="_blank" rel="noopener">The Automations Guide</a>
-          <a href="/sms-opt-in" class="footer__link">SMS Notifications</a>
-          <a href="/privacy-policy" class="footer__link">Privacy Policy</a>
-          <a href="/terms" class="footer__link">Terms &amp; Conditions</a>
-        </nav>
-      </div>
-      <div>
-        <p class="footer__col-title">Book a Call</p>
-        <p class="footer__descriptor" style="margin-bottom:20px;">Thirty focused minutes. We diagnose where revenue is leaking, what's possible if it's rebuilt, and whether there's a fit.</p>
-        <a href="/roi-call" class="btn btn--primary">Book Your Free ROI Call</a>
-      </div>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="logo" aria-label="Homegrown Growth Co. home">
+        <span class="logo__mark" aria-hidden="true"><span class="logo__hg">HG</span><span class="logo__c">C</span></span>
+        <span class="logo__name">Homegrown Growth Co.</span>
+      </a>
+      <p>Growth operations, owned end to end.</p>
     </div>
-    <div class="footer__bar">
-      <p class="footer__copy">© 2026 Homegrown Growth Co. All rights reserved.</p>
-      <a class="footer__email" data-obf-email data-eu="ian" data-ed="homegrowngrowth.co">ian [at] homegrowngrowth [dot] co</a>
-    </div>
+    <nav aria-label="Services" class="footer__col">
+      <p class="footer__title">Services</p>
+      <a href="/website-seo-geo">Website SEO &amp; GEO</a>
+      <a href="/demand-generation">Demand Generation</a>
+      <a href="/conversion-landing-pages">Conversion &amp; Landing Pages</a>
+      <a href="/gtm-strategy">GTM Strategy</a>
+      <a href="/crm-implementation">CRM Implementation</a>
+      <a href="/retention-expansion">Retention &amp; Expansion</a>
+      <a href="/reporting-analytics">Reporting &amp; Analytics</a>
+      <a href="/sales-comp-enablement">Sales Comp &amp; Enablement</a>
+      <a href="/process-automation">Workflows &amp; Automation</a>
+      <a href="/data-enrichment-hygiene">Data Enrichment &amp; Hygiene</a>
+      <a href="/fractional-revops">Fractional RevOps</a>
+      <a href="/tech-stack-audit">Tech Stack Audit</a>
+    </nav>
+    <nav aria-label="Industries and resources" class="footer__col">
+      <p class="footer__title">Industries</p>
+      <a href="/for-saas">For SaaS teams</a>
+      <a href="/for-local-businesses">For local &amp; multi-location</a>
+      <p class="footer__title footer__title--gap">Resources</p>
+      <a href="/resources">Guides</a>
+      <a href="/case-studies">Case Studies</a>
+      <a href="https://theautomationsguide.com" target="_blank" rel="noopener">The Automations Guide</a>
+    </nav>
+    <nav aria-label="Company" class="footer__col">
+      <p class="footer__title">Company</p>
+      <a href="/about">About</a>
+      <a href="/pricing">Pricing</a>
+      <a data-obf-email data-eu="ian" data-ed="homegrowngrowth.co">Contact</a>
+      <a href="https://www.linkedin.com/company/homegrown-growth-co" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/sms-opt-in">SMS Notifications</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+    </nav>
+  </div>
+  <div class="container footer__bar">
+    <p>&copy; 2026 Homegrown Growth Co. All rights reserved.</p>
+    <a data-obf-email data-eu="ian" data-ed="homegrowngrowth.co">ian [at] homegrowngrowth [dot] co</a>
   </div>
 </footer>
 

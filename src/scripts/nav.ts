@@ -15,111 +15,94 @@ declare global {
 }
 
 (() => {
-  // Sticky nav
-  const nav = document.querySelector<HTMLElement>('.nav');
-  if (nav) {
-    const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 8);
+  // Services menu. With a mouse, hover opens it; the click that usually follows a hover
+  // must not close it again (the bug in the first drafts). Keyboard activation
+  // (click event with detail 0) and touch still toggle it.
+  const ddBtn = document.querySelector<HTMLButtonElement>('.hdr__dd-btn');
+  const mega = document.getElementById('svc-menu');
+  const ddItem = document.querySelector<HTMLElement>('.hdr__item--dd');
+
+  if (ddBtn && mega && ddItem) {
+    let hoverTimer: number | undefined;
+    const setMega = (open: boolean) => {
+      ddBtn.setAttribute('aria-expanded', String(open));
+      mega.hidden = !open;
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Mobile menu
-  const hamburger = document.querySelector<HTMLButtonElement>('.nav__hamburger');
-  const mobileNav = document.querySelector<HTMLElement>('.nav__mobile');
-  const mobileLinks = document.querySelectorAll<HTMLElement>('.nav__mobile-link, .nav__mobile-cta');
-
-  if (hamburger && mobileNav) {
-    const openMenu = () => {
-      hamburger.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-      mobileNav.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    };
-    const closeMenu = () => {
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      document.body.style.overflow = '';
-    };
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.contains('open') ? closeMenu() : openMenu();
-    });
-    mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-  }
-
-  // Services dropdown
-  const dropdownWrap = document.querySelector<HTMLElement>('.nav__dropdown-wrap');
-  const dropdownTrigger = dropdownWrap?.querySelector<HTMLButtonElement>('.nav__link--has-dropdown') ?? null;
-  const dropdownMenu = dropdownWrap?.querySelector<HTMLElement>('.nav__dropdown') ?? null;
-
-  if (dropdownWrap && dropdownTrigger && dropdownMenu) {
-    const openDrop = () => {
-      dropdownWrap.classList.add('open');
-      dropdownTrigger.setAttribute('aria-expanded', 'true');
-    };
-    const closeDrop = () => {
-      dropdownWrap.classList.remove('open');
-      dropdownTrigger.setAttribute('aria-expanded', 'false');
-    };
-
-    // CSS :hover opens the menu without JS; keep aria-expanded in sync on that path
-    dropdownWrap.addEventListener('mouseenter', () => {
-      dropdownTrigger.setAttribute('aria-expanded', 'true');
-    });
-    dropdownWrap.addEventListener('mouseleave', () => {
-      if (!dropdownWrap.classList.contains('open')) {
-        dropdownTrigger.setAttribute('aria-expanded', 'false');
+    ddBtn.addEventListener('click', (e) => {
+      if (finePointer && e.detail > 0) {
+        window.clearTimeout(hoverTimer);
+        setMega(true);
+        return;
       }
+      setMega(ddBtn.getAttribute('aria-expanded') !== 'true');
     });
-
-    dropdownTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openDrop();
-        dropdownMenu.querySelector<HTMLElement>('a')?.focus();
-      }
-    });
+    if (finePointer) {
+      [ddItem, mega].forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          window.clearTimeout(hoverTimer);
+          setMega(true);
+        });
+        el.addEventListener('mouseleave', () => {
+          hoverTimer = window.setTimeout(() => setMega(false), 160);
+        });
+      });
+    }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrop();
+      if (e.key === 'Escape' && ddBtn.getAttribute('aria-expanded') === 'true') {
+        setMega(false);
+        ddBtn.focus();
+      }
     });
     document.addEventListener('click', (e) => {
-      const target = e.target;
-      if (target instanceof Node && !dropdownWrap.contains(target)) closeDrop();
+      const t = e.target;
+      if (t instanceof Node && !ddItem.contains(t) && !mega.contains(t)) setMega(false);
     });
-    dropdownMenu.addEventListener('keydown', (e) => {
-      const items = Array.from(dropdownMenu.querySelectorAll<HTMLElement>('a, button'));
-      const active = document.activeElement;
-      const idx = active instanceof HTMLElement ? items.indexOf(active) : -1;
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        items[Math.min(idx + 1, items.length - 1)]?.focus();
-      }
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        items[Math.max(idx - 1, 0)]?.focus();
-      }
+    mega.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget;
+      if (next instanceof Node && !mega.contains(next) && next !== ddBtn) setMega(false);
     });
   }
 
-  // Mobile services accordion
-  const mobileGroupToggle = document.querySelector<HTMLButtonElement>('.nav__mobile-group-toggle');
-  const mobileSub = document.querySelector<HTMLElement>('.nav__mobile-sub');
-  if (mobileGroupToggle && mobileSub) {
-    mobileGroupToggle.addEventListener('click', () => {
-      const isOpen = mobileGroupToggle.getAttribute('aria-expanded') === 'true';
-      mobileGroupToggle.setAttribute('aria-expanded', String(!isOpen));
-      if (isOpen) mobileSub.setAttribute('hidden', '');
-      else mobileSub.removeAttribute('hidden');
+  // Mobile menu (below 900px)
+  const burger = document.querySelector<HTMLButtonElement>('.burger');
+  const mobile = document.getElementById('mobile-menu');
+  if (burger && mobile) {
+    const setMobile = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobile.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    burger.addEventListener('click', () => setMobile(burger.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobile.hidden) {
+        setMobile(false);
+        burger.focus();
+      }
+    });
+    mobile.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t instanceof Element && t.closest('a')) setMobile(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 899 && !mobile.hidden) setMobile(false);
     });
   }
 
-  // Active nav link is rendered server-side in Nav.astro; no client-side logic needed.
+  // Mobile services group
+  const groupBtn = document.querySelector<HTMLButtonElement>('.mobile__group-btn');
+  const groupSub = document.getElementById('mobile-svc');
+  if (groupBtn && groupSub) {
+    groupBtn.addEventListener('click', () => {
+      const open = groupBtn.getAttribute('aria-expanded') !== 'true';
+      groupBtn.setAttribute('aria-expanded', String(open));
+      groupSub.hidden = !open;
+    });
+  }
+
+  // The current page is marked server-side in Nav.astro; no client-side logic needed.
 
   // Scroll fade-up animations
   const fadeEls = document.querySelectorAll<HTMLElement>('.fade-up');

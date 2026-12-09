@@ -27,125 +27,65 @@ const schema = {
   <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async is:inline></script>
 
-  <!-- Simplified nav, logo only -->
-  <header class="roi-nav" role="banner">
-    <a href="/" class="nav__logo" aria-label="HGC Homegrown Growth Co. home">
-      <span class="logo-mark" style="font-size:1.5rem;"><span class="hg" style="color:var(--color-dark);">HG</span><span class="c" style="color:var(--color-teal);">C</span></span>
-      <span class="logo-name" style="color:var(--color-dark);">Homegrown Growth Co.</span>
-    </a>
+  <!-- Simplified header: logo only, so nothing competes with the booking -->
+  <header class="site-header roi-header">
+    <div class="container hdr">
+      <a href="/" class="logo" aria-label="Homegrown Growth Co. home">
+        <span class="logo__mark" aria-hidden="true"><span class="logo__hg">HG</span><span class="logo__c">C</span></span>
+        <span class="logo__name">Homegrown Growth Co.</span>
+      </a>
+    </div>
   </header>
 
   <main id="main">
 
-    <section class="roi-page" aria-label="Book your free ROI call">
+    <section class="roi" aria-labelledby="roi-title">
+      <div class="container roi__grid">
+
+        <div class="roi__copy">
+          <h1 id="roi-title" class="roi__title">Find out where revenue is leaking, and the upside if it's rebuilt.</h1>
+          <p class="lead">This isn't a sales call. It's thirty structured minutes on where your operations are costing you, what's possible if they're rebuilt, and whether there's a fit to work together. You leave with one concrete thing you can act on, however the conversation ends.</p>
+
+          <h2 class="roi__sub">What we'll cover</h2>
+          <ul class="roi__list">
+            <li>Where strategy, systems or acquisition gaps are creating revenue leakage</li>
+            <li>Whether your CRM, reporting and systems are set up for how you actually grow</li>
+            <li>What working together would look like for your situation</li>
+            <li>An honest view of whether it makes sense to work together</li>
+          </ul>
+
+          <p class="roi__note"><strong>No pressure, and no proposal on the call.</strong> If there's a fit, a clear scope follows. If not, you'll hear that directly.</p>
+        </div>
+
+        <div class="roi__book">
+          <div class="calendly-wrapper" aria-label="Schedule a call">
+            <div
+              id="calendly-embed"
+              class="calendly-inline-widget"
+              data-url="https://calendly.com/homegrown-growth-co/homegrown-growth-ian"
+              style="min-width:280px; height:660px;"
+            ></div>
+          </div>
+        </div>
+
+      </div>
+
       <div class="container">
-
-        <div class="roi-layout">
-
-          <div class="roi-left">
-            <div class="roi-left__tag fade-up">
-              <svg width="6" height="6" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
-              Free ROI Call
-            </div>
-
-            <h1 class="roi-left__headline fade-up fade-up-delay-1">
-              Find out where revenue is leaking, and the upside if it's rebuilt.
-            </h1>
-
-            <p class="roi-left__body fade-up fade-up-delay-2">
-              This isn't a sales call. It's thirty structured minutes to diagnose where your operations are costing you, what's possible if they're rebuilt, and whether there's a fit to work together. You leave with one concrete thing you can act on, regardless of how the conversation ends.
-            </p>
-
-            <div class="roi-left__covers fade-up fade-up-delay-3" aria-label="What we'll cover">
-              <p class="roi-left__covers-title">What we'll cover</p>
-              <div class="roi-left__cover-item">
-                <span class="roi-left__cover-dot" aria-hidden="true"></span>
-                <span>Where strategy, systems, or acquisition gaps are creating revenue leakage</span>
-              </div>
-              <div class="roi-left__cover-item">
-                <span class="roi-left__cover-dot" aria-hidden="true"></span>
-                <span>Whether your CRM, reporting, and systems are set up to support how you actually grow</span>
-              </div>
-              <div class="roi-left__cover-item">
-                <span class="roi-left__cover-dot" aria-hidden="true"></span>
-                <span>What working together would look like for your specific situation</span>
-              </div>
-              <div class="roi-left__cover-item">
-                <span class="roi-left__cover-dot" aria-hidden="true"></span>
-                <span>Honest assessment of whether it makes sense to work together</span>
-              </div>
-            </div>
-
-            <div class="roi-left__note fade-up fade-up-delay-4">
-              <strong>No pressure, no proposal on the call.</strong> If there's a fit, a clear scope follows. If not, you'll hear that directly.
-            </div>
-          </div>
-
-          <div class="fade-up fade-up-delay-2">
-            <div class="calendly-wrapper" aria-label="Schedule a call">
-              <div
-                id="calendly-embed"
-                class="calendly-inline-widget"
-                data-url="https://calendly.com/homegrown-growth-co/homegrown-growth-ian"
-                style="min-width:280px; height:660px;"
-              ></div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="roi-trust fade-up">
-          <div class="roi-trust__grid">
-
-            <div class="roi-trust__item">
-              <div class="roi-trust__icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="10" cy="7" r="3"/>
-                  <path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
-                </svg>
-              </div>
-              <p class="roi-trust__text">Solo operator. You'll always talk to me, not a coordinator</p>
-            </div>
-
-            <div class="roi-trust__item">
-              <div class="roi-trust__icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="5" width="16" height="12" rx="2"/>
-                  <path d="M7 5V4a3 3 0 016 0v1"/>
-                  <path d="M10 10v3M8.5 11.5l1.5-1.5 1.5 1.5"/>
-                </svg>
-              </div>
-              <p class="roi-trust__text">No retainer required to start. Project work available.</p>
-            </div>
-
-            <div class="roi-trust__item">
-              <div class="roi-trust__icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="7" height="7" rx="1.5"/>
-                  <rect x="11" y="2" width="7" height="7" rx="1.5"/>
-                  <rect x="2" y="11" width="7" height="7" rx="1.5"/>
-                  <rect x="11" y="11" width="7" height="7" rx="1.5"/>
-                </svg>
-              </div>
-              <p class="roi-trust__text">Salesforce, HubSpot, n8n, Zapier, Clay, plus demand gen and SEO. One partner instead of multiple specialists.</p>
-            </div>
-
-          </div>
-        </div>
-
+        <ul class="roi__trust">
+          <li><strong>One person.</strong> You'll always talk to me, not a coordinator.</li>
+          <li><strong>No retainer needed to start.</strong> Project work is available.</li>
+          <li><strong>One partner, not several specialists.</strong> Salesforce, HubSpot, n8n, Zapier and Clay, plus demand gen and SEO.</li>
+        </ul>
       </div>
     </section>
 
   </main>
 
-  <footer class="roi-footer" role="contentinfo">
-    <div class="container">
-      <a href="/" class="roi-footer__back">← Back to home</a>
-      <span style="margin-left: 18px; font-size: 0.875rem; color: var(--color-muted);">
-        <a href="/privacy-policy" style="color: inherit; text-decoration: none;">Privacy</a>
-        <span aria-hidden="true" style="margin: 0 8px;">·</span>
-        <a href="/terms" style="color: inherit; text-decoration: none;">Terms</a>
-      </span>
+  <footer class="roi-footer">
+    <div class="container roi-footer__inner">
+      <a href="/">Back to home</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
     </div>
   </footer>
 </BaseLayout>

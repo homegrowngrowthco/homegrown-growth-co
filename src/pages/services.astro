@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import CtaClose from '../components/CtaClose.astro';
 
 const title = 'Services | Homegrown Growth Co.';
 const description = 'A fractional growth partner across twelve capabilities in three outcomes: more customers, more revenue, and more time back. Scoped projects to embedded support.';
@@ -8,22 +9,26 @@ const canonical = 'https://homegrowngrowth.co/services';
 
 const provider = { '@type': 'Organization', name: 'Homegrown Growth Co.', url: 'https://homegrowngrowth.co' };
 
-const pillars = [
+// Each "included" item is [the named output, what it covers].
+type Svc = { id: string; href: string; visual: string; name: string; hook: string; line?: string; included: [string, string][]; fit: string[] };
+
+const pillars: { name: string; intro: string; ask: string; services: Svc[] }[] = [
   {
-    name: 'More Customers',
-    eyebrow: 'Pillar 01',
+    name: 'More customers',
     intro: 'Get found, bring the right people in, and turn them into customers.',
+    ask: 'We work out which of these four moves first for you.',
     services: [
       {
         id: 'website-seo-geo',
         href: '/website-seo-geo',
+        visual: 'website-seo-geo',
         name: 'Website SEO & GEO',
         hook: 'Technical and content SEO, plus Generative Engine Optimization for AI search. Visibility on the surfaces buyers actually use.',
-        bullets: [
-          'Technical SEO audit: site architecture, indexation, schema, Core Web Vitals',
-          'Content strategy and on-page optimization for the queries your buyers run',
-          'GEO: schema, content patterns, and entity structuring for ChatGPT, Perplexity, and Google AI Overviews',
-          'Local SEO and multi-location optimization where applicable',
+        included: [
+          ['Technical SEO audit', 'site architecture, indexation, schema and Core Web Vitals'],
+          ['Content plan', 'on-page fixes and new pages for the queries your buyers run'],
+          ['GEO setup', 'schema, content patterns and entity work for ChatGPT, Perplexity and Google AI Overviews'],
+          ['Local SEO', 'Google Business Profile and multi-location pages, where they apply'],
         ],
         fit: [
           'You\'re investing in content but it doesn\'t rank',
@@ -34,13 +39,15 @@ const pillars = [
       {
         id: 'demand-generation',
         href: '/demand-generation',
+        visual: 'demand-generation',
         name: 'Demand Generation',
         hook: 'Paid and organic acquisition that compounds because the measurement and motion are connected.',
-        bullets: [
-          'Channel strategy across paid social, paid search, organic content, and lifecycle',
-          'Campaign briefing, launch, and iteration with clear CPL and pipeline targets',
-          'Attribution and reporting that ties spend to closed-won revenue',
-          'Lifecycle marketing: nurture, reactivation, and customer marketing motions',
+        line: 'Paid and organic acquisition, measured against closed revenue.',
+        included: [
+          ['Channel plan', 'paid social, paid search, organic content and lifecycle, in one plan'],
+          ['Campaigns', 'briefed, launched and iterated against clear cost-per-lead and pipeline targets'],
+          ['Attribution', 'reporting that ties spend to closed-won revenue'],
+          ['Lifecycle programs', 'nurture, reactivation and customer marketing'],
         ],
         fit: [
           'You\'re spending on demand gen but can\'t tell what\'s working',
@@ -51,13 +58,15 @@ const pillars = [
       {
         id: 'conversion-landing-pages',
         href: '/conversion-landing-pages',
+        visual: 'conversion-landing-pages',
         name: 'Conversion & Landing Pages',
         hook: 'Turn the traffic you already have into customers and bookings, not bounces.',
-        bullets: [
-          'High-intent landing pages built for a single action: book, buy, or request a quote',
-          'Conversion review of your key pages: offer, headline, proof, and call to action',
-          'A clear path to action, with the booking or lead form that actually gets completed',
-          'Conversion tracking wired in, so you can see what is working instead of guessing',
+        line: 'Turn the traffic you already have into bookings.',
+        included: [
+          ['Landing pages', 'built for a single action: book, buy or request a quote'],
+          ['Conversion review', 'of your key pages: offer, headline, proof and call to action'],
+          ['Booking or lead form', 'a short path to action that people finish'],
+          ['Conversion tracking', 'wired in, so you can see which page and source is working'],
         ],
         fit: [
           'You have traffic but very few of those visitors turn into customers',
@@ -68,13 +77,15 @@ const pillars = [
       {
         id: 'gtm-strategy',
         href: '/gtm-strategy',
+        visual: 'gtm-strategy',
         name: 'GTM Strategy',
         hook: 'ICP, positioning, channel mix, and sales motion design. The thinking that has to happen before the systems and the campaigns.',
-        bullets: [
-          'Ideal Customer Profile definition and tiering, based on real customer data',
-          'Positioning and messaging frameworks across personas and channels',
-          'Channel mix and sales motion design: PLG, SLG, hybrid, or partner-led',
-          'Operating cadence and metrics that connect strategy to execution',
+        line: 'Decide who you sell to and how you reach them, before building anything.',
+        included: [
+          ['Ideal customer profile', 'defined and tiered from your real customer data'],
+          ['Positioning and messaging', 'by persona and by channel'],
+          ['Channel and motion design', 'product-led, sales-led, hybrid or partner-led'],
+          ['Operating cadence', 'the weekly metrics that connect the strategy to the work'],
         ],
         fit: [
           'You\'re acquiring customers, but the pattern isn\'t clear or repeatable',
@@ -85,20 +96,21 @@ const pillars = [
     ],
   },
   {
-    name: 'More Revenue',
-    eyebrow: 'Pillar 02',
+    name: 'More revenue',
     intro: 'Work every lead and grow the customers you already have.',
+    ask: 'Bring a CRM question and we look at your setup together.',
     services: [
       {
         id: 'crm-implementation',
         href: '/crm-implementation',
+        visual: 'crm-implementation',
         name: 'CRM Implementation & Cleanup',
         hook: 'Salesforce or HubSpot built right the first time, or rescued from years of accumulated tech debt.',
-        bullets: [
-          'Full audit of existing setup: data model, field logic, automation conflicts, and user adoption gaps',
-          'Structured implementation scoped to how your team actually sells, not a template',
-          'Data cleaning, deduplication, and migration with zero data loss protocols',
-          'Handoff documentation and team training so adoption sticks after the engagement closes',
+        included: [
+          ['Setup audit', 'data model, field logic, automation conflicts and adoption gaps'],
+          ['Build or rebuild', 'scoped to how your team actually sells'],
+          ['Clean migration', 'cleaning, deduplication and a migration that keeps every record'],
+          ['Docs and training', 'so adoption sticks after the engagement closes'],
         ],
         fit: [
           'Your CRM is a graveyard: reps log minimally, data is stale, reports are useless',
@@ -109,13 +121,15 @@ const pillars = [
       {
         id: 'retention-expansion',
         href: '/retention-expansion',
+        visual: 'retention-expansion',
         name: 'Retention & Expansion',
         hook: 'The cheapest revenue you will ever earn comes from customers you already have. Keep them and grow them.',
-        bullets: [
-          'Lifecycle and follow-up campaigns that bring customers back without manual effort',
-          'For SaaS: health scoring and churn signals so at-risk accounts surface before they cancel',
-          'For local: repeat-business, review, and win-back flows that drive return visits and referrals',
-          'Expansion and renewal playbooks so growing an account is a process, not a hope',
+        line: 'Keep the customers you have and grow what they spend.',
+        included: [
+          ['Lifecycle campaigns', 'follow-up that brings customers back without manual effort'],
+          ['Health scoring (SaaS)', 'churn signals that surface at-risk accounts before they cancel'],
+          ['Repeat and review flows (local)', 'return visits, reviews, referrals and win-backs'],
+          ['Renewal and expansion playbooks', 'so growing an account is a process your team follows'],
         ],
         fit: [
           'You win customers but too many quietly disappear after the first purchase',
@@ -126,13 +140,15 @@ const pillars = [
       {
         id: 'reporting-analytics',
         href: '/reporting-analytics',
+        visual: 'reporting-analytics',
         name: 'Reporting & Analytics',
         hook: 'Dashboards that support real decisions, not vanity metrics and pipeline snapshots nobody reads.',
-        bullets: [
-          'Pipeline analytics: stage velocity, conversion rates, deal quality scoring',
-          'Revenue attribution across channels, campaigns, and sourcing motions',
-          'Forecast modeling with variance tracking and rep-level visibility',
-          'Exec-ready dashboards in Salesforce, HubSpot, or your BI tool of choice',
+        line: 'Reports your team uses to make real decisions.',
+        included: [
+          ['Pipeline analytics', 'stage velocity, conversion rates and deal quality'],
+          ['Revenue attribution', 'by channel, campaign and sourcing motion'],
+          ['Forecast model', 'with variance tracking and rep-level views'],
+          ['Exec dashboards', 'in Salesforce, HubSpot or your BI tool'],
         ],
         fit: [
           'Your weekly forecast is a gut call, not a data-backed number',
@@ -143,13 +159,15 @@ const pillars = [
       {
         id: 'sales-comp',
         href: '/sales-comp-enablement',
+        visual: 'sales-comp',
         name: 'Sales Comp & Enablement',
         hook: 'Commission plans that drive the right behavior, and onboarding that gets reps productive faster.',
-        bullets: [
-          'Comp plan design: quota-setting, OTE structure, accelerators, and SPIFFs',
-          'Commission modeling and scenario analysis to stress-test plan economics',
-          'Sales onboarding frameworks: ramp structure, enablement content, and certification milestones',
-          'Handoff to your team with templates and documentation for ongoing administration',
+        line: 'Commission plans that pay for the behavior you want.',
+        included: [
+          ['Comp plan', 'quotas, OTE structure, accelerators and SPIFFs'],
+          ['Commission model', 'scenarios that stress-test the plan before it goes out'],
+          ['Onboarding program', 'ramp structure, enablement content and certification milestones'],
+          ['Admin kit', 'templates and docs your team uses to run the plan'],
         ],
         fit: [
           'Your comp plan is a spreadsheet that hasn\'t been revisited since you hired your first rep',
@@ -160,20 +178,21 @@ const pillars = [
     ],
   },
   {
-    name: 'More Time Back',
-    eyebrow: 'Pillar 03',
+    name: 'More time back',
     intro: 'Put the busywork on autopilot and get senior ownership without the bottleneck.',
+    ask: 'Bring the task that eats your week. We map it on the call.',
     services: [
       {
         id: 'process-automation',
         href: '/process-automation',
+        visual: 'process-automation',
         name: 'Workflows & Automation',
         hook: 'Replace manual handoffs and tribal knowledge with workflows that run the same way every time.',
-        bullets: [
-          'End-to-end automation design using n8n, Zapier, and Clay. Scoped, documented, tested.',
-          'Lead routing and assignment logic that lives in a system, not someone\'s head',
-          'Cross-tool data sync between CRM, marketing platform, billing, and finance systems',
-          'Monitoring, error handling, and maintenance documentation included',
+        included: [
+          ['Automation design', 'in n8n, Zapier or Clay, scoped, documented and tested'],
+          ['Lead routing', 'assignment logic that lives in a system, not someone\'s head'],
+          ['Cross-tool sync', 'between CRM, marketing platform, billing and finance'],
+          ['Monitoring and runbook', 'error alerts, plus a document that says what to check'],
         ],
         fit: [
           'Your team is spending hours per week on work that should be automatic',
@@ -184,13 +203,15 @@ const pillars = [
       {
         id: 'data-enrichment-hygiene',
         href: '/data-enrichment-hygiene',
+        visual: 'data-enrichment-hygiene',
         name: 'Data Enrichment & Hygiene',
         hook: 'Clean, deduped, enriched, compliant data, maintained automatically, so nobody loses hours to manual cleanup.',
-        bullets: [
-          'Deduplication: merge rules that collapse split records without losing history',
-          'Enrichment: fill in the firmographic and contact data your team and routing need',
-          'Validation and normalization so filters, reports, and workflows hold',
-          'Automated hygiene plus compliance: ongoing cleanup, consent, and suppression handling',
+        line: 'Clean, deduped records that stay that way.',
+        included: [
+          ['Merge rules', 'that collapse split records without losing history'],
+          ['Enrichment', 'the company and contact data your team and routing need'],
+          ['Validation', 'normalized fields, so filters, reports and workflows hold'],
+          ['Ongoing hygiene', 'automated cleanup, consent and suppression handling'],
         ],
         fit: [
           'Your CRM is full of duplicates and half-empty records nobody trusts',
@@ -201,13 +222,15 @@ const pillars = [
       {
         id: 'fractional-revops',
         href: '/fractional-revops',
+        visual: 'fractional-revops',
         name: 'Fractional RevOps',
         hook: 'Your part-time VP of RevOps. Without the full-time price tag or the six-month hiring process.',
-        bullets: [
-          'Dedicated ops roadmap aligned to your revenue goals and quarterly priorities',
-          'Weekly standup attendance and async availability throughout the month',
-          'Cross-functional coordination between sales, marketing, and finance operations',
-          'Ongoing CRM management, reporting health, and process iteration',
+        line: 'A part-time head of RevOps, without the full-time hire.',
+        included: [
+          ['Ops roadmap', 'tied to your revenue goals and quarterly priorities'],
+          ['Weekly sync', 'plus async access through the month'],
+          ['Cross-team coordination', 'between sales, marketing and finance operations'],
+          ['Ongoing ownership', 'CRM management, reporting health and process changes'],
         ],
         fit: [
           'Ops is becoming a bottleneck, not a tailwind, as you scale',
@@ -218,13 +241,15 @@ const pillars = [
       {
         id: 'tech-stack-audit',
         href: '/tech-stack-audit',
+        visual: 'tech-stack-audit',
         name: 'Tech Stack Audit',
         hook: 'A full-system look at what you\'re running, what it\'s costing you, and whether it\'s actually working.',
-        bullets: [
-          'Complete inventory of GTM tools: usage, cost, overlap, and integration health',
-          'Gap analysis against what your current stage and motion actually requires',
-          'Consolidation recommendations with estimated cost savings',
-          'Prioritized roadmap for tooling changes with rollout sequencing',
+        line: 'What every tool costs you, and whether it earns its place.',
+        included: [
+          ['Tool inventory', 'usage, cost, overlap and integration health for every GTM tool'],
+          ['Gap analysis', 'against what your stage and motion actually need'],
+          ['Consolidation plan', 'what to keep, combine or cancel, with estimated savings'],
+          ['Rollout roadmap', 'the tooling changes in order'],
         ],
         fit: [
           'You\'re paying for tools that nobody\'s sure are being used',
@@ -236,11 +261,9 @@ const pillars = [
   },
 ];
 
-// Alternate row backgrounds across the flattened service list
 const allServices = pillars.flatMap((p) => p.services);
-const bgFor = (idx: number) => (idx % 2 === 0 ? 'var(--color-surface)' : 'var(--color-bg)');
 
-// ItemList is built from the same array that renders the rows, so schema
+// ItemList is built from the same array that renders the blocks, so schema
 // names/descriptions/urls can't drift from the visible content.
 const schema = {
   '@context': 'https://schema.org',
@@ -267,6 +290,7 @@ const schema = {
     })),
   },
 };
+
 ---
 
 <BaseLayout
@@ -275,76 +299,95 @@ const schema = {
   canonical={canonical}
   schema={schema}
 >
-  <main id="main" class="page-content">
+  <main id="main">
 
-    <PageHero
-      tag="Services"
-      headline="Everything you need to grow, or just the piece you're missing."
-      subtitle="Twelve capabilities across three outcomes: more customers, more revenue, more time back. From scoped projects to ongoing embedded support, owned end-to-end. I'll meet you where you are."
-      heroImage="/images/hero-strategy.jpg"
-      heroImageAlt="Strategy planning workspace"
-    />
-
-    {pillars.map((pillar, pillarIdx) => (
-      <div class="services-pillar-section">
-        <div class="container">
-          <div class="services-pillar-header fade-up">
-            <span class="services-pillar-eyebrow">{pillar.eyebrow}</span>
-            <h2 class="services-pillar-title">{pillar.name}</h2>
-            <p class="services-pillar-intro">{pillar.intro}</p>
-          </div>
-        </div>
-        {pillar.services.map((row, rowIdxInPillar) => {
-          const flatIdx = pillars.slice(0, pillarIdx).reduce((acc, p) => acc + p.services.length, 0) + rowIdxInPillar;
-          const isLastOverall = flatIdx === allServices.length - 1;
-          return (
-            <div id={row.id} style={`background: ${bgFor(flatIdx)};`}>
-              <div class="container">
-                <div class="service-row fade-up" style={isLastOverall ? 'border-bottom: none;' : undefined}>
-                  <div class="service-row__left">
-                    <h3 class="service-row__name"><a href={row.href} class="service-row__name-link">{row.name}</a></h3>
-                    <p class="service-row__hook">{row.hook}</p>
-                    <ul class="service-row__bullets" aria-label="What's included">
-                      {row.bullets.map((b) => <li class="service-row__bullet">{b}</li>)}
-                    </ul>
-                    <a href={row.href} class="link-teal service-row__details">Full details: {row.name} →</a>
-                  </div>
-                  <div class="service-row__fit">
-                    <p class="service-row__fit-title">Good fit if...</p>
-                    {row.fit.map((f) => (
-                      <div class="service-row__fit-item">
-                        <span class="fit-check" aria-hidden="true"></span>
-                        <span>{f}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    ))}
-
-    <section class="section section--surface" aria-labelledby="engagement-heading">
+    <section class="page-head" aria-labelledby="services-title">
       <div class="container">
-        <div class="section-header section-header--center fade-up">
-          <span class="section-eyebrow">How We Work</span>
-          <h2 class="display-lg section-title" id="engagement-heading">Four ways to engage.</h2>
-          <p class="section-subtitle mx-auto">Retainer for ongoing ownership. Project for a defined deliverable. Outcome-based when the metric is clean. Assessment for a senior diagnostic. <a href="/pricing" class="link-teal">See engagement models →</a></p>
+        <h1 id="services-title" class="page-head__title page-head__title--sm">Everything you need to grow, or just the piece you're missing.</h1>
+        <p class="page-head__lead">Twelve services, grouped by what they get you. Take one as a project, or several as ongoing support. Each one below shows what you get at the end.</p>
+        <nav class="jump" aria-label="Jump to a group">
+          {pillars.map((p) => {
+            const pid = p.name.toLowerCase().replace(/\s+/g, '-');
+            return (
+              <a class="jump__group" href={`#${pid}`}>
+                <span class="jump__name">{p.name}</span>
+                <svg class="jump__arrow" width="20" height="20" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </section>
+
+    {pillars.map((pillar, gi) => {
+      const pid = pillar.name.toLowerCase().replace(/\s+/g, '-');
+      const [lead, ...rest] = pillar.services;
+      return (
+        <section class="svc-group" id={pid} aria-labelledby={`${pid}-title`}>
+          <div class="svc-group__head">
+            <div class="container">
+              <h2 id={`${pid}-title`} class="h2 svc-group__title">{pillar.name}</h2>
+              <p class="svc-group__intro">{pillar.intro}</p>
+            </div>
+          </div>
+          <div class="container">
+            <article class:list={['svc-lead', gi % 2 === 1 && 'svc-lead--flip']} id={lead.id}>
+              <div class="svc-lead__text">
+                <h3 class="svc-lead__name"><a href={lead.href}>{lead.name}</a></h3>
+                <p class="svc-lead__hook">{lead.hook}</p>
+                <ul class="ticks svc-ticks">
+                  {lead.included.map(([out]) => (
+                    <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{out}</span></li>
+                  ))}
+                </ul>
+                <a href={lead.href} class="link link--go">Full details<span class="visually-hidden">: {lead.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+              <ServiceVisual kind={lead.visual} crop={lead.visual === 'process-automation' ? 'branch' : undefined} class="svc-lead__pic" />
+            </article>
+
+            <div class="svc-minis">
+              {rest.map((row) => (
+                <article class="svc-mini" id={row.id}>
+                  <div class="svc-mini__head">
+                    <h3 class="svc-mini__name"><a href={row.href}>{row.name}</a></h3>
+                    <p class="svc-mini__hook">{row.line ?? row.hook}</p>
+                  </div>
+                  <ul class="ticks svc-ticks svc-ticks--two">
+                    {row.included.map(([out]) => (
+                      <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{out}</span></li>
+                    ))}
+                  </ul>
+                  <a href={row.href} class="link link--go svc-mini__go">Full details<span class="visually-hidden">: {row.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                </article>
+              ))}
+            </div>
+
+            <div class="svc-group__act">
+              <p class="svc-group__note">{pillar.ask}</p>
+              <a href="/roi-call" class="link link--go">Book a free ROI call <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="section band" aria-labelledby="engagement-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="engagement-heading">Four ways to engage.</h2>
+        </div>
+        <div>
+          <p class="lead">A retainer for ongoing ownership. A project for a defined deliverable. Outcome-based when the metric is clean. An assessment for a senior diagnostic before you commit.</p>
+          <p class="space-top"><a href="/pricing" class="link link--go">Compare the four models <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
         </div>
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Not sure where to start?<br />Book a free ROI call.</h2>
-          <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and what would actually move the needle.</p>
-          <a href="/roi-call" class="btn btn--white btn--lg">Book Your Free ROI Call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose
+      id="services-cta-title"
+      title="Not sure which piece you need?"
+      body="Tell me what is slowing growth down. On the call we work out which one or two of these would move it first."
+    />
 
   </main>
 </BaseLayout>
