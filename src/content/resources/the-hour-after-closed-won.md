@@ -50,7 +50,7 @@ The message to onboarding carries what they need for the first call, so they do 
 
 The workflow then creates a task for the onboarding owner to hold the kickoff meeting, due three business days out and linked to the deal. Last, it writes a note on the deal saying the hand-off ran, when it ran, and who was told. If a customer asks why nobody called, the note shows what ran.
 
-## Add the reminder before anything else
+## Then add a reminder at 24 hours
 
 Once the core flow works, the extension I add first is a reminder. Twenty-four hours after the hand-off, the workflow checks whether the onboarding owner has logged a call, an email or a meeting with the customer. If not, it messages them again. It takes a few minutes to build, and it catches the first contact that slips on a busy day.
 

@@ -1,5 +1,5 @@
 ---
-title: "Getting Found on AI Search: GEO for Growing Companies"
+title: "How a growing company gets cited in AI search answers"
 description: "AI assistants now answer the questions your buyers used to type into Google. Here is how growing companies get cited in those answers, without chasing every algorithm."
 publishDate: 2026-06-14
 author: "Ian Chamberland"

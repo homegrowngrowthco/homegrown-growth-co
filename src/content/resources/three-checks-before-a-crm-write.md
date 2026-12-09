@@ -15,11 +15,11 @@ HubSpot makes this easy to miss. It matches contacts on email address, so a pers
 
 Before any workflow writes to a client's CRM, I put three checks in front of it.
 
-## 1. Look before you create
+## Look before you create
 
 Before a workflow creates a contact or a company, it searches for an existing one by email and by website domain. If it finds one, it updates that record. In n8n or Make this is a single lookup step placed before the create step. Of all the fixes here, this one stops the most duplicates.
 
-## 2. Never write a blank over a value
+## Never write a blank over a value
 
 Every write checks the field first. If the field already holds a value and the new value is empty, the write is skipped. For fields that record where a lead came from, I go one step further and only set them when they are empty, so the first source is kept.
 
@@ -31,7 +31,7 @@ In a HubSpot workflow that is an if/then branch in front of the set action:
 <p><strong>Otherwise:</strong> leave it alone</p>
 </div>
 
-## 3. Give re-enrollment a way out
+## Give re-enrollment a way out
 
 Re-enrollment lets a contact who changes job title go back through lead scoring. Without an exit, though, a contact can be halfway through one workflow when a form fill starts another, and they get the same email twice or land in a sequence they already finished.
 

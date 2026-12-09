@@ -1,5 +1,5 @@
 ---
-title: "What a CRM Cleanup Actually Finds (and What It Is Worth)"
+title: "What a CRM cleanup finds, and what it is worth"
 description: "A CRM cleanup sounds like janitorial work. It is usually where the leaks, the stalled deals, and the at-risk revenue have been hiding in plain sight. Here is what turns up."
 publishDate: 2026-06-14
 author: "Ian Chamberland"

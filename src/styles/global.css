@@ -1444,3 +1444,17 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 .post__body .pic__dg .dg--post { width: 400px; max-width: 100%; }
 .post__body .callout--steps p { margin-bottom: 6px; }
 @media (max-width: 599px) { .post__body .pic__dg .dg--post { width: 100%; } }
+/* op #1904: long reading text on About and the post pages, a step larger and darker (cold read: "small, light grey") */
+:root { --text-read: #24363C; }
+.post__body { font-size: 20px; line-height: 1.68; color: var(--text-read); }
+.post__body > p:first-child { font-size: 22px; }
+.post__body figcaption { font-size: 17px; color: var(--text-2); }
+.post__by { font-size: 17px; }
+.post__by, .about-side__note, .about-side .human { color: var(--text-read); }
+.about-bio__text p { font-size: 19px; color: var(--text-read); }
+.community-card__desc { color: var(--text-read); }
+@media (max-width: 599px) {
+  .post__body { font-size: 18px; }
+  .post__body > p:first-child { font-size: 19.5px; }
+  .about-bio__text p { font-size: 18px; }
+}

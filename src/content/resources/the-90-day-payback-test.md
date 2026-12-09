@@ -1,5 +1,5 @@
 ---
-title: "The 90-Day Payback Test: Knowing Growth Ops Actually Paid Off"
+title: "The 90-day test I use to tell whether growth work paid off"
 description: "A simple test for whether your growth operations spend is working: in 90 days, can you point to the revenue it protected, won, or freed up? Here is how to set it up."
 publishDate: 2026-06-14
 author: "Ian Chamberland"
