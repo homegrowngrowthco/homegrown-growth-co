@@ -13,7 +13,8 @@ Archived text below is preserved as originally written.
 - Commit `d2077ce` on `op1893-hgc-posts` (PR #16): three live post titles out of Title Case (slugs unchanged), the closed-won post's reminder heading matches its paragraph, the three-checks post loses its section numbers, About's opening paragraphs and the Salute line rewritten, reading text on About and posts a step larger and darker (`--text-read`).
 - The "empty photo" in op #1893's screenshots was lazy loading in a full-page capture: on the preview the headshot loads (naturalWidth 640) at 1440 and 390 once scrolled to. No change made for it.
 - Home figures ($1M+, $30K+) left as they are: Ian's call on ops issue 297.
-- Revert: `git revert d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
+- Second commit `aa3a813`: the 90-day post title shortened so it no longer leaves one word on a line; About's "Tools & Expertise" in sentence case.
+- Revert: `git revert aa3a813 d2077ce` on `op1893-hgc-posts` and push (preview only; production untouched).
 
 ### Op #1818, 2026-12-02 (SMS opt-in form fixes live; revamp audit and three home page drafts, ops issue 297)
 
