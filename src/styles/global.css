@@ -1360,3 +1360,14 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
   .operator-text { grid-template-columns: minmax(0, 1fr); }
   .about-side { position: static; }
 }
+/* the four steps read down the right column as hairline rows, so the column is as tall as the bio beside it */
+.operator-text .msteps { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+.operator-text .mstep { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: baseline; gap: 0 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.operator-text .mstep__num { margin-bottom: 0; font-size: 36px; }
+.operator-text .mstep__title { font-size: 20px; }
+.operator-text .mstep__when { font-size: 17px; text-align: right; }
+@media (max-width: 599px) {
+  .operator-text .mstep { grid-template-columns: 48px minmax(0, 1fr); padding: 16px 0; }
+  .operator-text .mstep__when { grid-column: 2; text-align: left; }
+  .operator-text .mstep__num { font-size: 30px; }
+}
