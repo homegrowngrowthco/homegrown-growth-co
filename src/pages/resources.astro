@@ -60,7 +60,7 @@ const groups = [
                 <li class="note-row">
                   <a href={`/resources/${post.id}`} class="note-row__link">
                     <span class="note-row__title" set:html={nowrapCompounds(post.data.title)}></span>
-                    <span class="note-row__excerpt">{post.data.excerpt}</span>
+                    <span class="note-row__excerpt" set:html={nowrapCompounds(post.data.excerpt)}></span>
                     <span class="note-row__go" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow" /></svg></span>
                   </a>
                 </li>

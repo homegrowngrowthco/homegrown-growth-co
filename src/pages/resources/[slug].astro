@@ -103,7 +103,7 @@ const schema = {
 
         <header class="post__header">
           <h1 class="post__title" set:html={nowrapCompounds(post.data.title)}></h1>
-          <p class="post__dek">{post.data.excerpt}</p>
+          <p class="post__dek" set:html={nowrapCompounds(post.data.excerpt)}></p>
         </header>
 
         <div class="post__grid">
