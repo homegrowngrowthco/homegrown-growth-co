@@ -104,7 +104,7 @@ const schema = {
 >
   <main id="main">
 
-    <section class="page-hero page-hero--compact page-hero--split">
+    <section class="page-hero page-hero--compact page-hero--split svc-hero">
       <div class="container">
         <nav class="breadcrumb fade-up" aria-label="Breadcrumb">
           <a href="/" class="breadcrumb__link">Home</a>
@@ -113,16 +113,21 @@ const schema = {
           <span class="breadcrumb__sep" aria-hidden="true">/</span>
           <span class="breadcrumb__current">{serviceName}</span>
         </nav>
-        <div class="page-hero__inner page-hero__inner--split">
+        <div class="page-hero__inner page-hero__inner--split svc-hero__inner">
           <div class="page-hero__content">
-            <h1 class="page-hero__headline fade-up fade-up-delay-1">
+            <h1 class="page-hero__headline svc-hero__title fade-up fade-up-delay-1">
               {headlineParts.map((part, i) => (
                 <>
-                  {part}{i < headlineParts.length - 1 && <br />}
+                  {part}{i < headlineParts.length - 1 && ' '}
                 </>
               ))}
             </h1>
-            <p class="page-hero__sub fade-up fade-up-delay-2">{subtitle}</p>
+            <div class="included-row__list included svc-hero__included fade-up fade-up-delay-2">
+              <h2 class="included__title included__title--lg">What's included</h2>
+              <ul class="ticks ticks--lg">
+                {whatsIncluded.map((item) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{item}</span></li>)}
+              </ul>
+            </div>
             <div class="btn-group fade-up fade-up-delay-3">
               <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
               <a href="/services" class="link link--go">All twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
@@ -135,41 +140,22 @@ const schema = {
       </div>
     </section>
 
-    <section class="good-fit-strip fade-up" aria-label="Good fit if">
-      <div class="container">
-        <div class="good-fit-strip__inner">
-          <p class="good-fit-strip__title">A good fit if:</p>
-          <ul class="good-fit-strip__items">
-            {goodFitIf.map((item) => (
-              <li class="good-fit-strip__item">
-                <span class="good-fit-strip__check" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
+    <section class="section svc-why" aria-labelledby="why-title">
+      <div class="container svc-why__grid">
+        <div>
+          <h2 class="h3 svc-why__title" id="why-title">Why it matters</h2>
+          <p class="svc-why__hook">{hook}</p>
+        </div>
+        <div class="svc-why__fit">
+          <h2 class="h3 svc-why__title">A good fit if</h2>
+          <ul class="ticks">
+            {goodFitIf.map((item) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{item}</span></li>)}
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section section--surface section--included" aria-label="What's included">
-      <div class="container">
-        <div class="included-row fade-up">
-          <div class="included-row__intro">
-            <p class="service-hook">{hook}</p>
-          </div>
-          <div class="included-row__list included">
-            <h2 class="included__title included__title--lg">What's included</h2>
-            <ul class="ticks ticks--lg">
-              {whatsIncluded.map((item) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{item}</span></li>)}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--bg" aria-labelledby="faq-heading">
+    <section class="section section--bg svc-faq" aria-labelledby="faq-heading">
       <div class="container container--narrow">
         <div class="section-header fade-up mb-48">
           <h2 class="display-md section-title" id="faq-heading">Frequently asked.</h2>

@@ -10,12 +10,13 @@ const canonical = 'https://homegrowngrowth.co/services';
 const provider = { '@type': 'Organization', name: 'Homegrown Growth Co.', url: 'https://homegrowngrowth.co' };
 
 // Each "included" item is [the named output, what it covers].
-type Svc = { id: string; href: string; visual: string; name: string; hook: string; included: [string, string][]; fit: string[] };
+type Svc = { id: string; href: string; visual: string; name: string; hook: string; line?: string; included: [string, string][]; fit: string[] };
 
-const pillars: { name: string; intro: string; services: Svc[] }[] = [
+const pillars: { name: string; intro: string; ask: string; services: Svc[] }[] = [
   {
     name: 'More customers',
     intro: 'Get found, bring the right people in, and turn them into customers.',
+    ask: 'We work out which of these four moves first for you.',
     services: [
       {
         id: 'website-seo-geo',
@@ -41,6 +42,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'demand-generation',
         name: 'Demand Generation',
         hook: 'Paid and organic acquisition that compounds because the measurement and motion are connected.',
+        line: 'Paid and organic acquisition, measured against closed revenue.',
         included: [
           ['Channel plan', 'paid social, paid search, organic content and lifecycle, in one plan'],
           ['Campaigns', 'briefed, launched and iterated against clear cost-per-lead and pipeline targets'],
@@ -59,6 +61,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'conversion-landing-pages',
         name: 'Conversion & Landing Pages',
         hook: 'Turn the traffic you already have into customers and bookings, not bounces.',
+        line: 'Turn the traffic you already have into bookings.',
         included: [
           ['Landing pages', 'built for a single action: book, buy or request a quote'],
           ['Conversion review', 'of your key pages: offer, headline, proof and call to action'],
@@ -77,6 +80,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'gtm-strategy',
         name: 'GTM Strategy',
         hook: 'ICP, positioning, channel mix, and sales motion design. The thinking that has to happen before the systems and the campaigns.',
+        line: 'Decide who you sell to and how you reach them, before building anything.',
         included: [
           ['Ideal customer profile', 'defined and tiered from your real customer data'],
           ['Positioning and messaging', 'by persona and by channel'],
@@ -94,6 +98,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
   {
     name: 'More revenue',
     intro: 'Work every lead and grow the customers you already have.',
+    ask: 'Bring a CRM question and we look at your setup together.',
     services: [
       {
         id: 'crm-implementation',
@@ -119,6 +124,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'retention-expansion',
         name: 'Retention & Expansion',
         hook: 'The cheapest revenue you will ever earn comes from customers you already have. Keep them and grow them.',
+        line: 'Keep the customers you have and grow what they spend.',
         included: [
           ['Lifecycle campaigns', 'follow-up that brings customers back without manual effort'],
           ['Health scoring (SaaS)', 'churn signals that surface at-risk accounts before they cancel'],
@@ -137,6 +143,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'reporting-analytics',
         name: 'Reporting & Analytics',
         hook: 'Dashboards that support real decisions, not vanity metrics and pipeline snapshots nobody reads.',
+        line: 'Reports your team uses to make real decisions.',
         included: [
           ['Pipeline analytics', 'stage velocity, conversion rates and deal quality'],
           ['Revenue attribution', 'by channel, campaign and sourcing motion'],
@@ -155,6 +162,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'sales-comp',
         name: 'Sales Comp & Enablement',
         hook: 'Commission plans that drive the right behavior, and onboarding that gets reps productive faster.',
+        line: 'Commission plans that pay for the behavior you want.',
         included: [
           ['Comp plan', 'quotas, OTE structure, accelerators and SPIFFs'],
           ['Commission model', 'scenarios that stress-test the plan before it goes out'],
@@ -172,6 +180,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
   {
     name: 'More time back',
     intro: 'Put the busywork on autopilot and get senior ownership without the bottleneck.',
+    ask: 'Bring the task that eats your week. We map it on the call.',
     services: [
       {
         id: 'process-automation',
@@ -197,6 +206,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'data-enrichment-hygiene',
         name: 'Data Enrichment & Hygiene',
         hook: 'Clean, deduped, enriched, compliant data, maintained automatically, so nobody loses hours to manual cleanup.',
+        line: 'Clean, deduped records that stay that way.',
         included: [
           ['Merge rules', 'that collapse split records without losing history'],
           ['Enrichment', 'the company and contact data your team and routing need'],
@@ -215,6 +225,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'fractional-revops',
         name: 'Fractional RevOps',
         hook: 'Your part-time VP of RevOps. Without the full-time price tag or the six-month hiring process.',
+        line: 'A part-time head of RevOps, without the full-time hire.',
         included: [
           ['Ops roadmap', 'tied to your revenue goals and quarterly priorities'],
           ['Weekly sync', 'plus async access through the month'],
@@ -233,6 +244,7 @@ const pillars: { name: string; intro: string; services: Svc[] }[] = [
         visual: 'tech-stack-audit',
         name: 'Tech Stack Audit',
         hook: 'A full-system look at what you\'re running, what it\'s costing you, and whether it\'s actually working.',
+        line: 'What every tool costs you, and whether it earns its place.',
         included: [
           ['Tool inventory', 'usage, cost, overlap and integration health for every GTM tool'],
           ['Gap analysis', 'against what your stage and motion actually need'],
@@ -279,7 +291,6 @@ const schema = {
   },
 };
 
-let n = 0;
 ---
 
 <BaseLayout
@@ -308,8 +319,9 @@ let n = 0;
       </div>
     </section>
 
-    {pillars.map((pillar) => {
+    {pillars.map((pillar, gi) => {
       const pid = pillar.name.toLowerCase().replace(/\s+/g, '-');
+      const [lead, ...rest] = pillar.services;
       return (
         <section class="svc-group" id={pid} aria-labelledby={`${pid}-title`}>
           <div class="svc-group__head">
@@ -319,36 +331,41 @@ let n = 0;
             </div>
           </div>
           <div class="container">
-            {pillar.services.map((row) => {
-              const flip = n++ % 2 === 1;
-              const wide = row.visual === 'process-automation';
-              return (
-                <article class:list={['svc-block', flip && 'svc-block--flip', wide && 'svc-block--wide']} id={row.id}>
-                  <div class="svc-block__head">
-                    <h3 class="svc-block__name"><a href={row.href}>{row.name}</a></h3>
-                    <p class="svc-block__hook">{row.hook}</p>
+            <article class:list={['svc-lead', gi % 2 === 1 && 'svc-lead--flip']} id={lead.id}>
+              <div class="svc-lead__text">
+                <h3 class="svc-lead__name"><a href={lead.href}>{lead.name}</a></h3>
+                <p class="svc-lead__hook">{lead.hook}</p>
+                <ul class="ticks svc-ticks">
+                  {lead.included.map(([out]) => (
+                    <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{out}</span></li>
+                  ))}
+                </ul>
+                <a href={lead.href} class="link link--go">Full details<span class="visually-hidden">: {lead.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+              <ServiceVisual kind={lead.visual} class="svc-lead__pic" />
+            </article>
+
+            <div class="svc-minis">
+              {rest.map((row) => (
+                <article class="svc-mini" id={row.id}>
+                  <div class="svc-mini__head">
+                    <h3 class="svc-mini__name"><a href={row.href}>{row.name}</a></h3>
+                    <p class="svc-mini__hook">{row.line ?? row.hook}</p>
                   </div>
-                  <ServiceVisual kind={row.visual} crop={wide ? 'wide' : 'auto'} class="svc-block__pic" />
-                  <div class="svc-block__body">
-                    <div class="included">
-                      <h4 class="included__title">What's included</h4>
-                      <ul class="ticks">
-                        {row.included.map(([out, detail]) => (
-                          <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span><strong>{out}</strong>: {detail}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div class="fitfor">
-                      <h4 class="fitfor__title">A good fit if</h4>
-                      <ul class="fitfor__list">
-                        {row.fit.map((f) => <li>{f}</li>)}
-                      </ul>
-                      <a href={row.href} class="link link--go fitfor__more">Full details<span class="visually-hidden">: {row.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-                    </div>
-                  </div>
+                  <ul class="ticks svc-ticks svc-ticks--two">
+                    {row.included.map(([out]) => (
+                      <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{out}</span></li>
+                    ))}
+                  </ul>
+                  <a href={row.href} class="link link--go svc-mini__go">Full details<span class="visually-hidden">: {row.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
                 </article>
-              );
-            })}
+              ))}
+            </div>
+
+            <div class="svc-group__act">
+              <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+              <p class="svc-group__note">{pillar.ask}</p>
+            </div>
           </div>
         </section>
       );

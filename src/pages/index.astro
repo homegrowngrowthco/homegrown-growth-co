@@ -80,7 +80,7 @@ const outcomes = [
   },
   {
     name: 'More time back',
-    blurb: 'Put the busywork on autopilot. The picture is a real lead-routing workflow in n8n, the kind of handoff that usually lives in someone\'s inbox.',
+    blurb: 'Put the busywork on autopilot. The picture is a real workflow in n8n: a lead handoff that usually lives in someone\'s inbox.',
     visual: 'process-automation',
     services: [
       { title: 'Workflows & Automation', href: '/process-automation', desc: 'Logic in systems, not in heads.' },
@@ -109,30 +109,29 @@ const steps = [
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
         <h1 id="hero-title" class="hero__title">The growth hire you don't have to make.</h1>
-        <p class="hero__lead">For businesses that have outgrown doing it themselves. I run your search and AI visibility, demand gen, CRM and automation end to end, inside your tools, and I measure it by what it pays back.</p>
-        <div class="hero__actions">
-          <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
-          <p class="hero__alt">30 minutes, no pitch. Or <a href="#free-audit">send me your site for a free audit</a>.</p>
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="hero__lead">For businesses that have outgrown doing it themselves. I run your search and AI visibility, demand gen, CRM and automation end to end, inside your tools, and I measure it by what it pays back.</p>
+            <div class="hero__actions">
+              <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+              <p class="hero__alt">30 minutes, no pitch. Or <a href="#free-audit">send me your site for a free audit</a>.</p>
+            </div>
+            <p class="hero__sig">
+              <img src="/images/ian-headshot.jpg" alt="" width="56" height="56" decoding="async" />
+              <span><strong>Ian Chamberland</strong>, founder. You work with me, not a junior team.</span>
+            </p>
+          </div>
+          <aside class="hero__proof" aria-labelledby="proof-title">
+            <h2 id="proof-title" class="hero__proof-title">What that looked like for recent clients.</h2>
+            <p class="hstat"><span class="hstat__num">$1M+</span><span class="hstat__label">in pipeline added in year one, from a rebuilt go-to-market motion.</span></p>
+            <p class="hstat"><span class="hstat__num">$30K+</span><span class="hstat__label">a year in wasted ad spend cut, once the attribution was real.</span></p>
+            <p class="hero__proof-note">Representative outcomes from recent engagements; the case study write-ups are in progress. <a href="/case-studies">See case studies</a></p>
+          </aside>
         </div>
-        <p class="hero__sig">
-          <img src="/images/ian-headshot.jpg" alt="" width="56" height="56" decoding="async" />
-          <span><strong>Ian Chamberland</strong>, founder. You work with me, not a junior team.</span>
-        </p>
       </div>
     </section>
 
-    <section class="section proof" aria-labelledby="proof-title">
-      <div class="container">
-        <h2 id="proof-title" class="h3 proof__title">What that looked like for recent clients.</h2>
-        <div class="proof__big">
-          <p class="stat"><span class="stat__num">$1M+</span><span class="stat__label">in pipeline added in year one, from a rebuilt go-to-market motion.</span></p>
-          <p class="stat"><span class="stat__num">$30K+</span><span class="stat__label">a year in wasted ad spend cut, once the attribution was real.</span></p>
-        </div>
-        <p class="proof__note proof__note--line">Representative outcomes from recent engagements; the case study write-ups are in progress. <a href="/case-studies" class="link">See case studies</a></p>
-      </div>
-    </section>
-
-    <section class="section section--rule" aria-labelledby="cap-title">
+    <section class="section" aria-labelledby="cap-title">
       <div class="container">
         <div class="intro">
           <h2 id="cap-title" class="h2">Three outcomes. Twelve ways to get there.</h2>
@@ -140,7 +139,7 @@ const steps = [
         </div>
 
         {outcomes.map((o, i) => (
-          <div class:list={['hrow', i % 2 === 1 && 'hrow--flip', o.visual === 'process-automation' && 'hrow--wide']}>
+          <div class:list={['hrow', i % 2 === 1 && 'hrow--flip']}>
             <div class="hrow__text">
               <h3 class="hrow__name">{o.name}</h3>
               <p class="hrow__blurb">{o.blurb}</p>
@@ -150,11 +149,38 @@ const steps = [
                 ))}
               </ul>
             </div>
-            <ServiceVisual kind={o.visual} crop={o.visual === 'process-automation' ? 'wide' : 'auto'} class="hrow__pic" />
+            <ServiceVisual kind={o.visual} class="hrow__pic" />
           </div>
         ))}
 
-        <p class="outcomes__also"><span>Also: <a href="/gtm-strategy">GTM Strategy</a>, <a href="/tech-stack-audit">Tech Stack Audit</a> and <a href="/sales-comp-enablement">Sales Comp &amp; Enablement</a>. Built for <a href="/for-local-businesses">local and multi-location businesses</a> and <a href="/for-saas">B2B and SaaS teams</a>.</span> <a href="/services" class="link link--go">See all twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+        <div class="also">
+          <div class="also__col">
+            <h3 class="also__title">Also</h3>
+            <ul class="also__list">
+              <li><a href="/gtm-strategy">GTM Strategy</a></li>
+              <li><a href="/tech-stack-audit">Tech Stack Audit</a></li>
+              <li><a href="/sales-comp-enablement">Sales Comp &amp; Enablement</a></li>
+            </ul>
+          </div>
+          <div class="also__col">
+            <h3 class="also__title">Built for</h3>
+            <ul class="also__list">
+              <li><a href="/for-local-businesses">Local and multi-location businesses</a></li>
+              <li><a href="/for-saas">B2B and SaaS teams</a></li>
+            </ul>
+          </div>
+          <a href="/services" class="link link--go also__all">See all twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="midcta" aria-labelledby="midcta-title">
+      <div class="container midcta__inner">
+        <h2 id="midcta-title" class="midcta__title">Not sure which of the three you need first?</h2>
+        <div class="midcta__act">
+          <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+          <p class="midcta__note">30 minutes with me. You leave with the first thing to fix.</p>
+        </div>
       </div>
     </section>
 

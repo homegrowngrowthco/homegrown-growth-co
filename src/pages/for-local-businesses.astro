@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import CtaClose from '../components/CtaClose.astro';
 
 const title = 'Local & Multi-Location Growth Operations | Homegrown Growth Co.';
 const description = "A fractional growth partner for local and multi-location service businesses. Local SEO and GEO, demand gen, automation, and CRM from one senior partner.";
@@ -46,6 +48,8 @@ const painPoints = [
   { title: 'Ads work, but you can\'t prove it', body: "You're spending on Google or Meta. Which campaign drove that customer who walked in last Tuesday? Nobody can say. The attribution stops at the form submit." },
   { title: 'Multi-location consistency is theoretical', body: 'Two locations, three Google Business profiles with different hours, conflicting review responses, separate quote forms. Brand consistency exists in the brand book, not in reality.' },
 ];
+
+const hrefs: Record<string, string> = {"Local SEO & GEO":"/website-seo-geo","Demand Generation":"/demand-generation","Workflows & Automation":"/process-automation","Reporting & Analytics":"/reporting-analytics","CRM Implementation":"/crm-implementation","Multi-Location Operations Audit":"/services"};
 
 const localServices = [
   { tag: 'Project / Ongoing', title: 'Local SEO & GEO', body: 'Local pack visibility, Google Business Profile optimization, citations, and AI search (ChatGPT, Perplexity, Google AI Overviews) so buyers find you on every surface they search.', bullets: ['Local pack, citations, and GBP optimization per location', 'Technical SEO: schema, indexation, Core Web Vitals', 'GEO: entity structuring for AI search visibility', 'Multi-location SEO architecture and content templates'] },
@@ -100,13 +104,12 @@ const fitBad = [
       headline="Get found. Get booked. Get repeat business."
       subtitle="A fractional growth partner for local and multi-location service businesses. Local SEO and GEO, demand gen, workflow automation, and CRM, owned end-to-end so leads stop falling through the cracks."
       headlineMaxWidth="820px"
-      heroImage="/images/hero-local.jpg"
-      heroImageAlt="Local business storefront"
     >
-      <div class="btn-group">
+      <div class="hero-act">
         <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
-        <a href="/services" class="btn btn--outline btn--lg">See what's included</a>
+        <a href="/services" class="link link--go">See what's included <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
       </div>
+      <ServiceVisual slot="visual" kind="website-seo-geo" />
     </PageHero>
 
     <section class="proof-strip-section" aria-label="Who this is for">
@@ -130,13 +133,19 @@ const fitBad = [
           <p class="section-subtitle mx-auto">These are the patterns that show up across restaurants, healthcare practices, home services, and multi-location franchises.</p>
         </div>
 
-        <div class="pain-grid">
-          {painPoints.map((p, i) => (
-            <div class:list={['pain-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <h3 class="pain-card__title">{p.title}</h3>
-              <p class="pain-card__body">{p.body}</p>
-            </div>
+        <ol class="leaks">
+          {painPoints.slice(0, 3).map((p) => (
+            <li class="leak">
+              <h3 class="leak__title">{p.title}</h3>
+              <p class="leak__body">{p.body}</p>
+            </li>
           ))}
+        </ol>
+        <div class="leaks-more">
+          <h3 class="leaks-more__title">Also common</h3>
+          <ul class="leaks-more__list">
+            {painPoints.slice(3).map((p) => <li>{p.title}</li>)}
+          </ul>
         </div>
       </div>
     </section>
@@ -148,16 +157,26 @@ const fitBad = [
           <p class="section-subtitle mx-auto">Every engagement starts with a structured discovery. Nothing gets built until there's a clear picture of where customers are coming from and where they're dropping off.</p>
         </div>
 
-        <div class="saas-services-grid">
-          {localServices.map((s, i) => (
-            <div class:list={['saas-service-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <h3 class="saas-service-card__title">{s.title}</h3>
-              <p class="saas-service-card__body">{s.body}</p>
-              <ul class="saas-service-card__bullets">
-                {s.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-            </div>
+        <div class="stack-lead">
+          {localServices.slice(0, 3).map((s) => (
+            <article class="stack-item">
+              <h3 class="stack-item__title"><a href={hrefs[s.title]}>{s.title}</a></h3>
+              <div class="stack-item__body">
+                <p>{s.body}</p>
+                <ul class="ticks ticks--tight">
+                  {s.bullets.slice(0, 2).map((b) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{b}</span></li>)}
+                </ul>
+              </div>
+            </article>
           ))}
+        </div>
+        <div class="stack-more">
+          <h3 class="stack-more__title">The rest of the stack</h3>
+          <ul class="stack-more__list">
+            {localServices.slice(3).map((s) => (
+              <li><a href={hrefs[s.title]}>{s.title} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -246,15 +265,11 @@ const fitBad = [
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Ready to be found, booked, and reviewed?</h2>
-          <p class="cta-body">A free ROI call to find out exactly where customers are leaking out of your funnel, and whether this is the right fit. No pitch, no proposal. An honest conversation.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose
+      id="local-cta-title"
+      title="Ready to be found, booked, and reviewed?"
+      body="A free ROI call to find out exactly where customers are leaking out of your funnel, and whether this is the right fit. No pitch, no proposal. An honest conversation."
+    />
 
   </main>
 </BaseLayout>

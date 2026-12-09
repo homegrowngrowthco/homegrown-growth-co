@@ -126,7 +126,7 @@ const routes = [
       </div>
       <div class="container">
         <ol class="price-head__nav" aria-label="The four models">
-          {models.map((m) => <li><a href={`#${m.id}`}>{m.name}</a></li>)}
+          {models.map((m) => <li><a href={`#${m.id}`}><span>{m.name}</span><svg class="price-head__arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>)}
         </ol>
       </div>
     </section>
@@ -211,7 +211,7 @@ const routes = [
             </thead>
             <tbody>
               {compare.map((r) => (
-                <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>
+                <tr><th scope="row">{r.label}</th>{r.cells.map((c, j) => <td data-label={models[j].name}>{c}</td>)}</tr>
               ))}
             </tbody>
           </table>

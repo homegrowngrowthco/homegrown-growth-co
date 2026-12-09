@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import CtaClose from '../components/CtaClose.astro';
 
 const title = 'Growth Operations for Early-Stage SaaS | Homegrown Growth Co.';
 const description = "A fractional growth partner for seed to Series B SaaS. GTM strategy, RevOps, demand gen, SEO, CRM, and automation without the full-time ops hire.";
@@ -47,6 +49,8 @@ const painPoints = [
   { title: 'Acquisition stalled and AI search is invisible', body: 'Paid channels plateaued. Organic traffic flat. ChatGPT, Perplexity, and Google AI Overviews are starting to send buyers, but you are not on those surfaces. The next dollar of spend is not clearly the right one.' },
   { title: 'Your founder is still doing ops work', body: 'Growth ops fell to the CEO or head of sales because nobody else owned it. The work is getting done, just by the wrong person at the wrong cost.' },
 ];
+
+const hrefs: Record<string, string> = {"GTM Strategy":"/gtm-strategy","Fractional RevOps":"/fractional-revops","Tech Stack Audit":"/tech-stack-audit","CRM Implementation & Cleanup":"/crm-implementation","Reporting & Analytics":"/reporting-analytics","Workflows & Automation":"/process-automation","Demand Generation":"/demand-generation","Website SEO & GEO":"/website-seo-geo","Sales Comp & Enablement":"/sales-comp-enablement"};
 
 const saasServices = [
   { tag: 'Project / Ongoing', title: 'GTM Strategy', body: 'ICP, positioning, channel mix, and motion design. The thinking that has to happen before pipeline and ops can pay off.', bullets: ['Ideal Customer Profile definition and tiering, based on real customer data', 'Positioning and messaging frameworks for each persona and channel', 'Channel mix and motion design: PLG, SLG, hybrid, or partner-led', 'Operating cadence and metrics that connect strategy to weekly execution'] },
@@ -104,13 +108,12 @@ const fitBad = [
       headline="Your GTM is outgrowing your current systems."
       subtitle="A fractional growth partner for seed to Series B teams. GTM strategy, RevOps, demand gen, SEO and GEO, and the systems behind them. Owned end-to-end so your founder isn't."
       headlineMaxWidth="820px"
-      heroImage="/images/hero-saas.jpg"
-      heroImageAlt="Modern SaaS team workspace"
     >
-      <div class="btn-group">
+      <div class="hero-act">
         <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
-        <a href="/services" class="btn btn--outline btn--lg">See what's included</a>
+        <a href="/services" class="link link--go">See what's included <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
       </div>
+      <ServiceVisual slot="visual" kind="gtm-strategy" />
     </PageHero>
 
     <section class="proof-strip-section" aria-label="Who this is for">
@@ -134,13 +137,19 @@ const fitBad = [
           <p class="section-subtitle mx-auto">These patterns show up across every SaaS company between $500K and $5M ARR, regardless of vertical.</p>
         </div>
 
-        <div class="pain-grid">
-          {painPoints.map((p, i) => (
-            <div class:list={['pain-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <h3 class="pain-card__title">{p.title}</h3>
-              <p class="pain-card__body">{p.body}</p>
-            </div>
+        <ol class="leaks">
+          {painPoints.slice(0, 3).map((p) => (
+            <li class="leak">
+              <h3 class="leak__title">{p.title}</h3>
+              <p class="leak__body">{p.body}</p>
+            </li>
           ))}
+        </ol>
+        <div class="leaks-more">
+          <h3 class="leaks-more__title">Also common</h3>
+          <ul class="leaks-more__list">
+            {painPoints.slice(3).map((p) => <li>{p.title}</li>)}
+          </ul>
         </div>
       </div>
     </section>
@@ -152,16 +161,26 @@ const fitBad = [
           <p class="section-subtitle mx-auto">Every engagement starts with a structured discovery. Nothing gets built until there's a clear picture of your motion and where the friction is.</p>
         </div>
 
-        <div class="saas-services-grid">
-          {saasServices.map((s, i) => (
-            <div class:list={['saas-service-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <h3 class="saas-service-card__title">{s.title}</h3>
-              <p class="saas-service-card__body">{s.body}</p>
-              <ul class="saas-service-card__bullets">
-                {s.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-            </div>
+        <div class="stack-lead">
+          {saasServices.slice(0, 3).map((s) => (
+            <article class="stack-item">
+              <h3 class="stack-item__title"><a href={hrefs[s.title]}>{s.title}</a></h3>
+              <div class="stack-item__body">
+                <p>{s.body}</p>
+                <ul class="ticks ticks--tight">
+                  {s.bullets.slice(0, 2).map((b) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{b}</span></li>)}
+                </ul>
+              </div>
+            </article>
           ))}
+        </div>
+        <div class="stack-more">
+          <h3 class="stack-more__title">The rest of the stack</h3>
+          <ul class="stack-more__list">
+            {saasServices.slice(3).map((s) => (
+              <li><a href={hrefs[s.title]}>{s.title} <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -250,15 +269,11 @@ const fitBad = [
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">Ready to own growth operations end-to-end?</h2>
-          <p class="cta-body">A free thirty-minute call to map where your GTM is leaking, what's possible if it's rebuilt, and whether this is a fit. No pitch, no proposal. An honest conversation.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose
+      id="saas-cta-title"
+      title="Ready to own growth operations end-to-end?"
+      body="A free thirty-minute call to map where your GTM is leaking, what's possible if it's rebuilt, and whether this is a fit. No pitch, no proposal. An honest conversation."
+    />
 
   </main>
 </BaseLayout>

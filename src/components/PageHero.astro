@@ -10,11 +10,13 @@ interface Props {
 }
 
 const { headline, subtitle, headlineMaxWidth, heroImage, heroImageAlt } = Astro.props;
-const hasImage = Boolean(heroImage);
+const hasVisual = Astro.slots.has('visual');
+const hasImage = Boolean(heroImage) && !hasVisual;
+const split = hasImage || hasVisual;
 ---
-<section class:list={['page-hero', { 'page-hero--split': hasImage }]}>
+<section class:list={['page-hero', { 'page-hero--split': split }]}>
   <div class="container">
-    <div class:list={['page-hero__inner', { 'page-hero__inner--split': hasImage }]}>
+    <div class:list={['page-hero__inner', { 'page-hero__inner--split': split }]}>
       <div class="page-hero__content">
         <h1
           class="page-hero__headline"
@@ -27,6 +29,7 @@ const hasImage = Boolean(heroImage);
         )}
         <slot />
       </div>
+      {hasVisual && <div class="page-hero__pic"><slot name="visual" /></div>}
       {hasImage && (
         <div class="page-hero__visual" aria-hidden="true">
           <img src={heroImage} alt={heroImageAlt || ''} class="page-hero__image" loading="eager" fetchpriority="high" decoding="async" width="972" height="778" />
