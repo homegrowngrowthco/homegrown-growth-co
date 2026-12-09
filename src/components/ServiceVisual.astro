@@ -1,0 +1,283 @@
+---
+// One picture per service (op #1893, ops issue 297). Workflows & Automation shows a real n8n canvas,
+// captured from a local n8n with an imported workflow. Every other service shows a small diagram that
+// explains how the work runs. Diagrams carry no numbers and no invented results.
+//
+// IMAGE SLOTS waiting for Ian's screenshots (HubSpot or Salesforce, real UI, client data blurred):
+//   crm-record           used on /crm-implementation and the CRM block on /services
+//   reporting-dashboard  used on /reporting-analytics and the Reporting block on /services
+// To fill a slot: put the file in public/images/slots/ and set its `src` below. The diagram stays as the fallback.
+interface Props {
+  kind: string;
+  /** 'branch' shows the tight crop of the n8n canvas; 'wide' the whole workflow. */
+  crop?: 'wide' | 'branch' | 'auto';
+  caption?: boolean;
+  class?: string;
+}
+const { kind, crop = 'auto', caption = true, class: cls } = Astro.props;
+
+const SLOTS: Record<string, { name: string; src: string | null; alt: string }> = {
+  'crm-implementation': { name: 'crm-record', src: null, alt: 'A company record in the CRM with its contacts, deals and activity' },
+  'reporting-analytics': { name: 'reporting-dashboard', src: null, alt: 'A pipeline report in the CRM' },
+};
+const slot = SLOTS[kind];
+
+const CAPTIONS: Record<string, string> = {
+  'website-seo-geo': 'One search can land in three places. The work covers all three.',
+  'demand-generation': 'Every lead is tracked from the first click to the closed deal, so spend goes where revenue comes from.',
+  'conversion-landing-pages': 'Paid traffic sent to a homepage has many ways out. A page built for one offer has one.',
+  'gtm-strategy': 'Each decision rests on the one above it. Most stalled teams skipped a step near the top.',
+  'retention-expansion': 'The customer journey after the first sale, set up so each step leads to the next.',
+  'reporting-analytics': 'A forecast built from how deals really move through your stages.',
+  'sales-comp': 'The plan pays more where you want more effort: past quota, and on the deals you care about.',
+  'sales-comp-enablement': 'The plan pays more where you want more effort: past quota, and on the deals you care about.',
+  'crm-implementation': 'One record per company, with its people, deals and history linked to it.',
+  'data-enrichment-hygiene': 'Three half-records for one company become one complete record, with nothing lost.',
+  'tech-stack-audit': 'Every tool you pay for gets one of three answers.',
+  'fractional-revops': 'The monthly rhythm of a retainer: weekly syncs, async in between, a review at the end of the month.',
+  'process-automation': 'A real lead-routing workflow on the n8n canvas: clean the form, check the CRM, update or create, route to the right owner.',
+};
+const cap = CAPTIONS[kind];
+const k = kind === 'sales-comp-enablement' ? 'sales-comp' : kind;
+const mid = `ah-${k}`;
+---
+
+<figure class:list={['pic', k === 'process-automation' && 'pic--shot', slot && 'pic--slot', cls]} data-image-slot={slot ? slot.name : undefined}>
+  {k === 'process-automation' ? (
+    crop === 'wide' ? (
+      <picture>
+        <source media="(max-width: 599px)" srcset="/images/n8n-lead-routing-branch.png" />
+        <img src="/images/n8n-lead-routing.png" width="2880" height="720" loading="lazy" decoding="async" alt="An n8n workflow: website form submitted, clean up the fields, look up the company, already in the CRM?, then update the record or create the contact, route by territory, alert the East or West owner." />
+      </picture>
+    ) : (
+      <img src="/images/n8n-lead-routing-branch.png" width="800" height="690" loading="lazy" decoding="async" alt="Part of an n8n workflow: an 'Already in the CRM?' check that sends a lead to 'Update the record' if true or 'Create the contact' if false." />
+    )
+  ) : slot && slot.src ? (
+    <img src={slot.src} alt={slot.alt} loading="lazy" decoding="async" />
+  ) : (
+    <div class="pic__dg">
+      {k === 'website-seo-geo' && (
+        <svg class="dg" viewBox="0 0 520 360" role="img" aria-label="A buyer's question can be answered in Google results, the map pack or an AI answer, and all three lead to your site.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          <rect class="b b--slate" x="110" y="10" width="300" height="56" rx="4" />
+          <text class="t t--on" x="260" y="45" text-anchor="middle">A buyer asks a question</text>
+          <path class="ln" d="M220 66 L84 126" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M260 66 L260 126" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M300 66 L436 126" marker-end={`url(#${mid})`} />
+          <rect class="b" x="0" y="130" width="160" height="88" rx="4" />
+          <rect class="b" x="180" y="130" width="160" height="88" rx="4" />
+          <rect class="b" x="360" y="130" width="160" height="88" rx="4" />
+          <text class="t t--sm" x="80" y="160" text-anchor="middle">Google results</text>
+          <text class="t t--sm" x="260" y="160" text-anchor="middle">Map pack</text>
+          <text class="t t--sm" x="440" y="160" text-anchor="middle">AI answers</text>
+          <text class="s" x="80" y="186" text-anchor="middle">Technical and</text><text class="s" x="80" y="205" text-anchor="middle">on-page SEO</text>
+          <text class="s" x="260" y="186" text-anchor="middle">Google Business</text><text class="s" x="260" y="205" text-anchor="middle">Profile</text>
+          <text class="s" x="440" y="186" text-anchor="middle">Schema and</text><text class="s" x="440" y="205" text-anchor="middle">entity work</text>
+          <path class="ln" d="M80 218 L220 288" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M260 218 L260 288" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M440 218 L300 288" marker-end={`url(#${mid})`} />
+          <rect class="b b--sun" x="110" y="292" width="300" height="56" rx="4" />
+          <text class="t" x="260" y="327" text-anchor="middle">Your site gets the visit</text>
+        </svg>
+      )}
+
+      {k === 'demand-generation' && (
+        <svg class="dg" viewBox="0 0 520 396" role="img" aria-label="A lead moves from a channel to a landing page, a form or call, a CRM record and a closed deal; the revenue is credited back to the channel.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          {[
+            ['Channel', 'ads, search, content, email'],
+            ['Landing page', 'one offer, one action'],
+            ['Form or call', 'tracked to its source'],
+            ['CRM record', 'owner assigned, follow-up starts'],
+            ['Closed won', 'revenue on the record'],
+          ].map(([t, s], i) => (
+            <g>
+              <rect class:list={['b', i === 4 && 'b--sun']} x="20" y={8 + i * 80} width="340" height="58" rx="4" />
+              <text class="t" x="40" y={8 + i * 80 + 26}>{t}</text>
+              <text class="s" x="40" y={8 + i * 80 + 47}>{s}</text>
+              {i < 4 && <path class="ln" d={`M190 ${8 + i * 80 + 58} L190 ${8 + (i + 1) * 80 - 3}`} marker-end={`url(#${mid})`} />}
+            </g>
+          ))}
+          <path class="ln ln--dash" d="M360 357 L432 357 L432 37 L365 37" marker-end={`url(#${mid})`} />
+          <text class="s s--strong" x="0" y="0" text-anchor="middle" transform="translate(462 197) rotate(-90)">revenue credited back to the channel</text>
+        </svg>
+      )}
+
+      {k === 'conversion-landing-pages' && (
+        <svg class="dg" viewBox="0 0 520 362" role="img" aria-label="Before: an ad click lands on a homepage with many exits. After: an ad click lands on a page for one offer that leads to a booked call.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          <path class="ln ln--quiet ln--dash" d="M260 10 L260 352" />
+          <text class="t" x="120" y="26" text-anchor="middle">Before</text>
+          <text class="t" x="400" y="26" text-anchor="middle">After</text>
+          <rect class="b" x="40" y="50" width="160" height="48" rx="4" /><text class="t t--sm" x="120" y="80" text-anchor="middle">Ad click</text>
+          <path class="ln" d="M120 98 L120 127" marker-end={`url(#${mid})`} />
+          <rect class="b" x="40" y="130" width="160" height="48" rx="4" /><text class="t t--sm" x="120" y="160" text-anchor="middle">Homepage</text>
+          <path class="ln ln--quiet" d="M120 178 L32 252" /><path class="ln ln--quiet" d="M120 178 L92 252" /><path class="ln ln--quiet" d="M120 178 L152 252" /><path class="ln ln--quiet" d="M120 178 L212 252" />
+          <text class="s" x="30" y="274" text-anchor="middle">About</text><text class="s" x="92" y="274" text-anchor="middle">Blog</text><text class="s" x="152" y="274" text-anchor="middle">Careers</text><text class="s" x="214" y="274" text-anchor="middle">Back</text>
+          <text class="s s--strong" x="120" y="322" text-anchor="middle">Many ways out,</text><text class="s s--strong" x="120" y="342" text-anchor="middle">none of them a booking</text>
+          <rect class="b" x="320" y="50" width="160" height="48" rx="4" /><text class="t t--sm" x="400" y="80" text-anchor="middle">Ad click</text>
+          <path class="ln" d="M400 98 L400 127" marker-end={`url(#${mid})`} />
+          <rect class="b" x="296" y="130" width="208" height="48" rx="4" /><text class="t t--sm" x="400" y="160" text-anchor="middle">Page for one offer</text>
+          <path class="ln" d="M400 178 L400 239" marker-end={`url(#${mid})`} />
+          <rect class="b b--sun" x="320" y="242" width="160" height="48" rx="4" /><text class="t t--sm" x="400" y="272" text-anchor="middle">Booked call</text>
+          <text class="s s--strong" x="400" y="322" text-anchor="middle">One page, one action,</text><text class="s s--strong" x="400" y="342" text-anchor="middle">and it is tracked</text>
+        </svg>
+      )}
+
+      {k === 'gtm-strategy' && (
+        <svg class="dg" viewBox="0 0 520 380" role="img" aria-label="Go-to-market decisions in order: ideal customer profile, positioning, channel mix, sales motion, operating cadence.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          {[
+            ['Ideal customer profile', 'who buys, from your real customer data'],
+            ['Positioning', 'why they pick you over the alternative'],
+            ['Channel mix', 'where you reach them'],
+            ['Sales motion', 'product-led, sales-led or partner-led'],
+            ['Operating cadence', 'the numbers you review every week'],
+          ].map(([t, s], i) => (
+            <g>
+              <rect class:list={['b', i === 4 && 'b--sun']} x={i * 45} y={i * 78} width="336" height="60" rx="4" />
+              <text class="t t--sm" x={i * 45 + 18} y={i * 78 + 26}>{t}</text>
+              <text class="s" x={i * 45 + 18} y={i * 78 + 47}>{s}</text>
+              {i < 4 && <path class="ln" d={`M${i * 45 + 22} ${i * 78 + 60} L${i * 45 + 22} ${(i + 1) * 78 + 30} L${(i + 1) * 45 - 3} ${(i + 1) * 78 + 30}`} marker-end={`url(#${mid})`} />}
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {k === 'retention-expansion' && (
+        <svg class="dg" viewBox="0 0 520 300" role="img" aria-label="A loop: first purchase, onboarding, check-in, renewal or repeat visit, review or referral, and a referred new customer who starts the loop again.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          <rect class="b" x="0" y="30" width="150" height="68" rx="4" /><text class="t t--sm" x="75" y="59" text-anchor="middle">First</text><text class="t t--sm" x="75" y="80" text-anchor="middle">purchase</text>
+          <rect class="b" x="185" y="30" width="150" height="68" rx="4" /><text class="t t--sm" x="260" y="70" text-anchor="middle">Onboarding</text>
+          <rect class="b" x="370" y="30" width="150" height="68" rx="4" /><text class="t t--sm" x="445" y="70" text-anchor="middle">Check-in</text>
+          <rect class="b b--sun" x="370" y="210" width="150" height="68" rx="4" /><text class="t t--sm" x="445" y="239" text-anchor="middle">Renewal or</text><text class="t t--sm" x="445" y="260" text-anchor="middle">repeat visit</text>
+          <rect class="b" x="185" y="210" width="150" height="68" rx="4" /><text class="t t--sm" x="260" y="239" text-anchor="middle">Review or</text><text class="t t--sm" x="260" y="260" text-anchor="middle">referral</text>
+          <rect class="b" x="0" y="210" width="150" height="68" rx="4" /><text class="t t--sm" x="75" y="239" text-anchor="middle">Referred</text><text class="t t--sm" x="75" y="260" text-anchor="middle">new customer</text>
+          <path class="ln" d="M150 64 L182 64" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M335 64 L367 64" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M445 98 L445 207" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M370 244 L338 244" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M185 244 L153 244" marker-end={`url(#${mid})`} />
+          <path class="ln" d="M75 210 L75 101" marker-end={`url(#${mid})`} />
+          <text class="s s--strong" x="260" y="150" text-anchor="middle">each step sets up</text><text class="s s--strong" x="260" y="170" text-anchor="middle">the next one</text>
+        </svg>
+      )}
+
+      {k === 'reporting-analytics' && (
+        <svg class="dg" viewBox="0 0 520 270" role="img" aria-label="Four pipeline stages, lead, qualified, proposal and won, with the share that moves on between each, feeding a forecast you can defend.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          {['Lead', 'Qualified', 'Proposal', 'Won'].map((t, i) => (
+            <g>
+              <rect class:list={['b', i === 3 && 'b--slate']} x="0" y={i * 72} width="190" height="48" rx="4" />
+              <text class:list={['t', 't--sm', i === 3 && 't--on']} x="20" y={i * 72 + 30}>{t}</text>
+              {i < 3 && <path class="ln" d={`M60 ${i * 72 + 48} L60 ${(i + 1) * 72 - 3}`} marker-end={`url(#${mid})`} />}
+              {i < 3 && <text class="s" x="74" y={i * 72 + 65}>share that moves on</text>}
+            </g>
+          ))}
+          <path class="ln" d="M232 6 L248 6 L248 258 L232 258" />
+          <path class="ln" d="M248 132 L292 132" marker-end={`url(#${mid})`} />
+          <rect class="b b--sun" x="296" y="92" width="224" height="80" rx="4" />
+          <text class="t" x="316" y="126">A forecast you</text><text class="t" x="316" y="151">can defend</text>
+          <text class="s" x="316" y="200">built from stage rates</text><text class="s" x="316" y="220">and time in each stage</text>
+        </svg>
+      )}
+
+      {k === 'sales-comp' && (
+        <svg class="dg" viewBox="0 0 520 310" role="img" aria-label="A commission rate that steps up with quota attainment: a base rate below quota, a higher rate at quota, and an accelerator above quota.">
+          <rect class="b--sun" x="352" y="80" width="150" height="182" />
+          <path class="ln" d="M50 30 L50 262 L505 262" />
+          <path class="ln ln--dash ln--quiet" d="M212 40 L212 262" />
+          <text class="s s--strong" x="212" y="30" text-anchor="middle">Quota</text>
+          <path class="ln ln--thick" d="M50 222 L212 222 L212 162 L352 162 L352 82 L502 82" />
+          <text class="t t--sm" x="131" y="210" text-anchor="middle">Base rate</text>
+          <text class="t t--sm" x="282" y="150" text-anchor="middle">At quota</text>
+          <text class="t t--sm" x="427" y="120" text-anchor="middle">Accelerator</text>
+          <text class="s" x="427" y="142" text-anchor="middle">past quota</text>
+          <text class="s s--strong" x="278" y="294" text-anchor="middle">Quota attainment</text>
+          <text class="s s--strong" x="0" y="0" text-anchor="middle" transform="translate(28 146) rotate(-90)">Commission rate</text>
+        </svg>
+      )}
+
+      {k === 'crm-implementation' && (
+        <svg class="dg" viewBox="0 0 520 320" role="img" aria-label="A CRM data model: a company record linked to its contacts and deals, contacts linked to their activities, deals linked to a pipeline stage.">
+          <path class="ln" d="M220 52 L110 130" /><path class="ln" d="M300 52 L410 130" />
+          <path class="ln ln--dash" d="M200 156 L320 156" />
+          <text class="s" x="260" y="146" text-anchor="middle">contact roles</text>
+          <path class="ln" d="M110 182 L110 250" /><path class="ln" d="M410 182 L410 250" />
+          <rect class="b b--slate" x="170" y="0" width="180" height="52" rx="4" /><text class="t t--on" x="260" y="33" text-anchor="middle">Company</text>
+          <rect class="b" x="20" y="130" width="180" height="52" rx="4" /><text class="t t--sm" x="110" y="162" text-anchor="middle">Contacts</text>
+          <rect class="b" x="320" y="130" width="180" height="52" rx="4" /><text class="t t--sm" x="410" y="162" text-anchor="middle">Deals</text>
+          <rect class="b" x="20" y="250" width="180" height="66" rx="4" /><text class="t t--sm" x="110" y="278" text-anchor="middle">Activities</text><text class="s" x="110" y="300" text-anchor="middle">calls, emails, meetings</text>
+          <rect class="b b--sun" x="320" y="250" width="180" height="66" rx="4" /><text class="t t--sm" x="410" y="278" text-anchor="middle">Pipeline stage</text><text class="s" x="410" y="300" text-anchor="middle">one owner, one next step</text>
+        </svg>
+      )}
+
+      {k === 'data-enrichment-hygiene' && (
+        <svg class="dg" viewBox="0 0 520 290" role="img" aria-label="Three partial records for the same example company are merged into one complete record that keeps the history of all three.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          {[
+            ['Acme Inc', 'owner: set', 'industry: missing'],
+            ['ACME', 'owner: missing', 'industry: logistics'],
+            ['acme.com', 'owner: missing', 'phone only'],
+          ].map(([t, a, b], i) => (
+            <g>
+              <rect class="b" x="0" y={i * 100} width="200" height="80" rx="4" />
+              <text class="t t--sm" x="16" y={i * 100 + 27}>{t}</text>
+              <text class="s" x="16" y={i * 100 + 50}>{a}</text>
+              <text class="s" x="16" y={i * 100 + 69}>{b}</text>
+              <path class="ln ln--quiet" d={`M200 ${i * 100 + 40} L252 140`} />
+            </g>
+          ))}
+          <path class="ln" d="M252 140 L296 140" marker-end={`url(#${mid})`} />
+          <rect class="b" x="300" y="45" width="220" height="190" rx="4" />
+          <rect class="b--sun" x="300" y="45" width="220" height="8" />
+          <text class="t" x="318" y="88">Acme Inc</text>
+          {['domain: acme.com', 'owner: set', 'industry: logistics', 'history from all three'].map((r, j) => (
+            <g>
+              <path class="tick" d={`M318 ${118 + j * 30} l5 5 l9 -10`} />
+              <text class="s s--strong" x="340" y={122 + j * 30}>{r}</text>
+            </g>
+          ))}
+        </svg>
+      )}
+
+      {k === 'tech-stack-audit' && (
+        <svg class="dg" viewBox="0 0 520 300" role="img" aria-label="Six example tools in a stack, each sorted into keep, combine or cancel.">
+          {[
+            ['CRM', 0], ['Email platform', 1], ['Second email tool', 1], ['Form builder', 2], ['Scheduling app', 0], ['Enrichment tool', 2],
+          ].map(([t, to], i) => (
+            <g>
+              <path class:list={['ln', to === 2 && 'ln--quiet']} d={`M210 ${i * 52 + 20} L330 ${(to as number) * 104 + 52}`} />
+              <rect class="b" x="0" y={i * 52} width="210" height="40" rx="4" />
+              <text class="t t--xs" x="16" y={i * 52 + 26}>{t}</text>
+            </g>
+          ))}
+          <rect class="b" x="330" y="20" width="190" height="64" rx="4" /><text class="t t--sm" x="348" y="46">Keep</text><text class="s" x="348" y="68">used and paying back</text>
+          <rect class="b b--sun" x="330" y="124" width="190" height="64" rx="4" /><text class="t t--sm" x="348" y="150">Combine</text><text class="s s--strong" x="348" y="172">two tools, one job</text>
+          <rect class="b b--quiet" x="330" y="228" width="190" height="64" rx="4" /><text class="t t--sm" x="348" y="254">Cancel</text><text class="s" x="348" y="276">nobody logs in</text>
+        </svg>
+      )}
+
+      {k === 'fractional-revops' && (
+        <svg class="dg" viewBox="0 0 520 280" role="img" aria-label="A month of a retainer: a weekly sync in each of four weeks, async help in between, a monthly ROI review, and next month's roadmap.">
+          <defs><marker id={mid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head" /></marker></defs>
+          {[1, 2, 3, 4].map((w, i) => (
+            <g>
+              <text class="s s--strong" x={i * 133 + 57} y="18" text-anchor="middle">Week {w}</text>
+              <rect class="b" x={i * 133} y="30" width="114" height="52" rx="4" />
+              <text class="t t--xs" x={i * 133 + 57} y="61" text-anchor="middle">Weekly sync</text>
+              <circle class="dot" cx={i * 133 + 57} cy="122" r="5" />
+            </g>
+          ))}
+          <path class="ln ln--dash" d="M0 122 L512 122" />
+          <text class="s" x="260" y="150" text-anchor="middle">async in Slack and email between syncs</text>
+          <path class="ln" d="M456 128 L456 206" marker-end={`url(#${mid})`} />
+          <rect class="b b--sun" x="300" y="210" width="220" height="56" rx="4" /><text class="t t--sm" x="410" y="244" text-anchor="middle">Monthly ROI review</text>
+          <path class="ln" d="M300 238 L253 238" marker-end={`url(#${mid})`} />
+          <rect class="b" x="0" y="210" width="250" height="56" rx="4" /><text class="t t--sm" x="125" y="244" text-anchor="middle">Next month's roadmap</text>
+        </svg>
+      )}
+    </div>
+  )}
+  {caption && cap && <figcaption class="pic__cap">{cap}</figcaption>}
+</figure>

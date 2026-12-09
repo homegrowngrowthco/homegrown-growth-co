@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaClose from '../components/CtaClose.astro';
 
 const title = 'Pricing & Engagement Models | Homegrown Growth Co.';
 const description = 'Four ways to engage a fractional growth partner: retainer, fixed-scope project, outcome-based, or one-time assessment. Pricing scoped on the free ROI call.';
@@ -41,67 +42,63 @@ const schema = {
   ],
 };
 
-const packages = [
+// Every model carries the same four fields, so they can be compared by reading down.
+const models = [
   {
     id: 'retainer',
     name: 'Retainer',
-    type: 'Ongoing engagement',
-    tag: 'The most common',
-    hook: 'Embedded senior ownership across your full operations stack.',
-    bestFor: 'Teams that need a consistent senior ops partner, not a one-time fix.',
-    includes: [
-      'Dedicated ops roadmap aligned to your goals',
-      'Weekly cadence and async access between syncs',
-      'Scope flexes across any HGC service',
-      'Monthly or quarterly billing, month-to-month after a 3-month minimum',
-    ],
-    howStarts: 'A free ROI call, then structured discovery, then a scoped retainer proposal.',
+    line: 'Ongoing senior ownership of your growth operations.',
+    note: 'Most clients end up here.',
+    get: ['A roadmap tied to your goals', 'A weekly sync and async access between syncs', 'Scope that moves across any service as priorities change'],
+    length: 'Three-month minimum, then month to month.',
+    fits: 'Teams that need a consistent senior partner, not a one-time fix.',
+    first: 'A free ROI call, then discovery, then a retainer proposal.',
   },
   {
     id: 'project',
-    name: 'Project-Based',
-    type: 'Fixed scope',
-    tag: 'A defined deliverable',
-    hook: 'A scoped initiative with a clear deliverable and exit.',
-    bestFor: 'A single defined initiative: CRM migration, comp plan design, demand gen audit, SEO migration, dashboard buildout, automation rollout.',
-    includes: [
-      'Statement of work with deliverables and timeline',
-      'Fixed fee or time-and-materials depending on scope',
-      'Documented handoff so your team owns it after',
-      'Typical duration 2-12 weeks',
-    ],
-    howStarts: 'A free ROI call, then a scoping conversation, then a fixed-scope proposal.',
+    name: 'Project',
+    line: 'One defined piece of work with a clear finish.',
+    note: '',
+    get: ['A statement of work with deliverables and a timeline', 'Fixed fee or time and materials, depending on scope', 'A documented handoff so your team owns it after'],
+    length: 'Usually 2 to 12 weeks.',
+    fits: 'A single initiative: a CRM migration, a comp plan, an SEO migration, a dashboard build or an automation rollout.',
+    first: 'A free ROI call, then a scoping conversation, then a fixed-scope proposal.',
   },
   {
     id: 'outcome',
-    name: 'Outcome-Based',
-    type: 'Performance-tied',
-    tag: 'Skin in the game',
-    hook: 'Compensation tied to a measurable business outcome.',
-    bestFor: 'Engagements where the metric is clean and the levers are agreed on: CPL targets, MQL volume, pipeline lift, comp accuracy, attribution clarity.',
-    includes: [
-      'Baseline measurement before work starts',
-      'Agreed metric, time window, and performance bands',
-      'Lower base + outcome-tied upside',
-      'Quarterly review and recalibration',
-    ],
-    howStarts: 'A free ROI call, then a baseline assessment, then an outcome contract.',
+    name: 'Outcome-based',
+    line: 'Part of the fee is tied to a number we agree on.',
+    note: '',
+    get: ['A baseline measured before work starts', 'An agreed metric, time window and performance bands', 'A lower base fee plus upside tied to the result', 'A quarterly review'],
+    length: 'Until the agreed metric is hit, reviewed every quarter.',
+    fits: 'Work where the metric is clean and the levers are agreed: cost per lead, lead volume, pipeline or attribution.',
+    first: 'A free ROI call, then a baseline assessment, then an outcome contract.',
   },
   {
     id: 'assessment',
     name: 'Assessment',
-    type: 'One-time audit',
-    tag: 'A diagnostic first',
-    hook: 'A senior diagnostic before you commit to the larger work.',
-    bestFor: 'Teams who aren\'t sure what they need or want a structured outside read before signing on for an ongoing engagement.',
-    includes: [
-      '2-3 week structured audit',
-      'Systems, data, motion, and acquisition reviewed',
-      'Prioritized recommendations with sizing and sequencing',
-      'Findings doc you keep regardless of next step',
-    ],
-    howStarts: 'A free ROI call, then a scoped audit proposal.',
+    line: 'A senior diagnostic before you commit to bigger work.',
+    note: '',
+    get: ['A structured review of your systems, data, motion and acquisition', 'Recommendations ranked, sized and put in order', 'A findings document you keep, whatever you do next'],
+    length: '2 to 3 weeks.',
+    fits: 'Teams that are not sure what they need, or want an outside read before an ongoing engagement.',
+    first: 'A free ROI call, then a scoped audit proposal.',
   },
+];
+
+const compare = [
+  { label: 'You get', cells: ['An owner for the whole stack', 'One finished deliverable', 'A result tied to a metric', 'A ranked list of fixes'] },
+  { label: 'Typical length', cells: ['3 months, then month to month', '2 to 12 weeks', 'Until the metric is hit', '2 to 3 weeks'] },
+  { label: 'How it is billed', cells: ['Monthly or quarterly', 'Fixed fee or time and materials', 'Lower base plus a share tied to the result', 'One fixed scope'] },
+  { label: 'Scope changes', cells: ['Absorbed as priorities move', 'A change order first', 'Set at the quarterly review', 'Fixed'] },
+  { label: 'Often leads to', cells: ['Stays as long as it pays back', 'A retainer, once the roadmap is clear', 'A retainer or a new target', 'A project for the most urgent fix'] },
+];
+
+const routes = [
+  { when: 'You know exactly what is broken and want it fixed once.', to: 'project', name: 'Project' },
+  { when: 'Nobody owns growth operations and the list keeps getting longer.', to: 'retainer', name: 'Retainer' },
+  { when: 'There is one number you want moved, and it is measured cleanly today.', to: 'outcome', name: 'Outcome-based' },
+  { when: 'Something is off but you cannot say where.', to: 'assessment', name: 'Assessment' },
 ];
 ---
 
@@ -113,36 +110,90 @@ const packages = [
 >
   <main id="main">
 
-    <section class="page-head" aria-labelledby="pricing-title">
+    <section class="price-head" aria-labelledby="pricing-title">
+      <div class="container price-head__grid">
+        <div>
+          <h1 id="pricing-title" class="price-head__title">Four ways to work together.</h1>
+          <p class="price-head__lead">The price follows the scope, so it is set on a call, not on this page. What you can see here is how each model works, how long it runs and who it suits.</p>
+        </div>
+        <div class="price-head__act">
+          <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+          <p class="human human--on-slate">
+            <img src="/images/ian-headshot.jpg" alt="" width="44" height="44" decoding="async" />
+            <span>30 minutes with me, Ian. I'll tell you which model fits, or that you don't need one yet.</span>
+          </p>
+        </div>
+      </div>
       <div class="container">
-        <h1 id="pricing-title" class="page-head__title">Four ways to engage. Scope first, price second.</h1>
-        <p class="page-head__lead">Pricing depends on what actually needs to move in your business. The structure follows the work, not the other way around. The free ROI call is where we work out which model fits.</p>
+        <ol class="price-head__nav" aria-label="The four models">
+          {models.map((m) => <li><a href={`#${m.id}`}>{m.name}</a></li>)}
+        </ol>
       </div>
     </section>
 
-    <section class="section section--rule" aria-labelledby="packages-heading">
+    <section class="section" aria-labelledby="models-heading">
       <div class="container">
-        <div class="intro">
-          <h2 class="h2" id="packages-heading">Choose the model that fits the work.</h2>
-          <p class="lead">A retainer for ongoing ownership. A project for a defined deliverable. Outcome-based when the metric is clean. An assessment for a senior diagnostic before you commit.</p>
-        </div>
-
-        <div class="models">
-          {packages.map((p) => (
-            <article class="model" id={p.id}>
-              <div class="model__head">
-                <h3 class="model__name">{p.name}</h3>
-                <p class="model__type">{p.type}. {p.tag}.</p>
-                <p class="model__hook">{p.hook}</p>
+        <h2 class="visually-hidden" id="models-heading">The four models</h2>
+        <div class="pmodels">
+          {models.map((m, i) => (
+            <article class:list={['pmodel', i === 0 && 'pmodel--lead']} id={m.id} aria-labelledby={`${m.id}-name`}>
+              <div class="pmodel__head">
+                <h3 class="pmodel__name" id={`${m.id}-name`}>{m.name}</h3>
+                <p class="pmodel__line">{m.line}</p>
+                {m.note && <p class="pmodel__note">{m.note}</p>}
+                <div class="pmodel__shape" aria-hidden="true">
+                  {m.id === 'retainer' && (
+                    <svg viewBox="0 0 320 74" class="shape">
+                      <path class="sl" d="M8 44 L300 44" /><path class="sl" d="M292 38 L304 44 L292 50" />
+                      {[0,1,2,3,4,5,6].map((j) => <path class:list={['sl', j < 3 && 'sl--sun']} d={`M${20 + j * 40} 34 L${20 + j * 40} 54`} />)}
+                      <path class="sl" d="M20 22 L100 22" /><path class="sl" d="M20 18 L20 26" /><path class="sl" d="M100 18 L100 26" />
+                      <text x="60" y="14" text-anchor="middle">first 3 months</text>
+                      <text x="200" y="72" text-anchor="middle">then month to month</text>
+                    </svg>
+                  )}
+                  {m.id === 'project' && (
+                    <svg viewBox="0 0 320 74" class="shape">
+                      <rect class="sf" x="8" y="34" width="232" height="18" rx="3" />
+                      <path class="sl" d="M248 43 L276 43" /><path class="sl" d="M268 37 L278 43 L268 49" />
+                      <rect class="sd" x="284" y="28" width="26" height="32" rx="2" />
+                      <text x="124" y="24" text-anchor="middle">2 to 12 weeks</text>
+                      <text x="297" y="20" text-anchor="middle">handoff</text>
+                    </svg>
+                  )}
+                  {m.id === 'outcome' && (
+                    <svg viewBox="0 0 320 74" class="shape">
+                      <path class="sl sl--dash" d="M8 16 L312 16" />
+                      <path class="sl" d="M20 58 C 110 56, 170 40, 270 17" />
+                      <circle class="sdot" cx="20" cy="58" r="6" /><circle class="sdot sdot--sun" cx="272" cy="16" r="7" />
+                      <text x="34" y="72">baseline</text>
+                      <text x="304" y="40" text-anchor="end">agreed metric</text>
+                    </svg>
+                  )}
+                  {m.id === 'assessment' && (
+                    <svg viewBox="0 0 320 74" class="shape">
+                      <rect class="sf" x="8" y="34" width="96" height="18" rx="3" />
+                      <path class="sl" d="M112 43 L150 43" /><path class="sl" d="M142 37 L152 43 L142 49" />
+                      <rect class="sd" x="160" y="26" width="28" height="36" rx="2" />
+                      <path class="sl" d="M166 36 L182 36 M166 44 L182 44 M166 52 L176 52" />
+                      <text x="56" y="24" text-anchor="middle">2 to 3 weeks</text>
+                      <text x="198" y="48">findings you keep</text>
+                    </svg>
+                  )}
+                </div>
               </div>
-              <div class="model__body">
-                <p class="model__best"><strong>Best for:</strong> {p.bestFor}</p>
-                <h4 class="model__sub">What's included</h4>
-                <ul class="plain-list">
-                  {p.includes.map((item) => <li>{item}</li>)}
-                </ul>
-                <p class="model__starts"><strong>How it starts:</strong> {p.howStarts}</p>
-                <a href="/roi-call" class="link link--go">Book a call<span class="visually-hidden"> about {p.name}</span> <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <div class="pmodel__body"><dl class="pmodel__fields">
+                <div class="pmodel__field pmodel__field--get">
+                  <dt>What you get</dt>
+                  <dd><ul class="ticks ticks--tight">{m.get.map((g) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{g}</span></li>)}</ul></dd>
+                </div>
+                <div class="pmodel__field"><dt>Typical length</dt><dd>{m.length}</dd></div>
+                <div class="pmodel__field"><dt>Who it fits</dt><dd>{m.fits}</dd></div>
+                <div class="pmodel__field"><dt>The first step</dt><dd>{m.first}</dd></div>
+              </dl>
+                <div class="pmodel__act">
+                  <a href="/roi-call" class="btn btn--primary">Book a free ROI call<span class="visually-hidden"> about the {m.name} model</span></a>
+                  <span class="pmodel__aside">30 minutes with Ian</span>
+                </div>
               </div>
             </article>
           ))}
@@ -150,33 +201,70 @@ const packages = [
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="included-heading">
+    <section class="section band" aria-labelledby="compare-heading">
+      <div class="container">
+        <h2 class="h2" id="compare-heading">The four side by side.</h2>
+        <div class="ctable-wrap" tabindex="0" role="region" aria-labelledby="compare-heading">
+          <table class="ctable">
+            <thead>
+              <tr><td></td>{models.map((m) => <th scope="col"><a href={`#${m.id}`}>{m.name}</a></th>)}</tr>
+            </thead>
+            <tbody>
+              {compare.map((r) => (
+                <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="route-heading">
       <div class="container split">
         <div class="split__head">
-          <h2 class="h2" id="included-heading">What every engagement includes.</h2>
+          <h2 class="h2" id="route-heading">Which one fits me?</h2>
+          <p class="body">Find the line that sounds most like you this month.</p>
+        </div>
+        <ul class="route">
+          {routes.map((r) => (
+            <li>
+              <a href={`#${r.to}`} class="route__row">
+                <span class="route__when">{r.when}</span>
+                <span class="route__to">{r.name} <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="included-heading">
+      <div class="container split">
+        <div class="split__head">
+          <h2 class="h2" id="included-heading">In every model.</h2>
         </div>
         <dl class="includes">
           <div class="includes__item">
             <dt>Direct access to Ian</dt>
-            <dd>No account managers, no hand-offs. You work directly with the founder on every engagement.</dd>
+            <dd>No account managers and no handoffs. You work with the founder on every engagement.</dd>
           </div>
           <div class="includes__item">
-            <dt>The full service catalogue</dt>
-            <dd>Scope flexes across every HGC service: GTM strategy, RevOps, CRM, reporting, automation, demand gen, SEO, comp and audits.</dd>
+            <dt>The full service list</dt>
+            <dd>Scope can move across every service: GTM strategy, RevOps, CRM, reporting, automation, demand gen, SEO, comp and audits.</dd>
           </div>
           <div class="includes__item">
             <dt>A roadmap and ROI reporting</dt>
-            <dd>A living roadmap, plus regular updates on what's moving, what's next and what the return looks like.</dd>
+            <dd>A living roadmap, plus regular updates on what is moving, what is next and what it is paying back.</dd>
           </div>
           <div class="includes__item">
-            <dt>Async Slack and email support</dt>
-            <dd>Questions and blockers don't wait for scheduled meetings. Async access is part of every engagement.</dd>
+            <dt>Async Slack and email</dt>
+            <dd>Questions and blockers don't wait for the next meeting.</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="faq-heading">
+    <section class="section band" aria-labelledby="faq-heading">
       <div class="container split">
         <div class="split__head">
           <h2 class="h2" id="faq-heading">Common questions.</h2>
@@ -193,13 +281,11 @@ const packages = [
       </div>
     </section>
 
-    <section class="cta-section" aria-labelledby="pricing-cta-title">
-      <div class="container cta-section__inner">
-        <h2 id="pricing-cta-title" class="h2">Not sure which model fits? Book a free ROI call.</h2>
-        <p class="cta-body">No pitch, no proposal. An honest conversation about where revenue is leaking, what's possible if it's rebuilt, and which engagement model would actually fit.</p>
-        <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
-      </div>
-    </section>
+    <CtaClose
+      id="pricing-cta-title"
+      title="Pick the model on the call."
+      body="Bring the problem. I'll suggest a model and a first step before we hang up, and the proposal follows the same week."
+    />
 
   </main>
 </BaseLayout>

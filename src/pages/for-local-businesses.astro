@@ -39,12 +39,12 @@ const schema = {
 };
 
 const painPoints = [
-  { icon: '📍', title: 'Invisible in the local pack', body: "Competitors show up in the three-pack and on the map. You don't. 'Near me' searches own local intent and you're losing them before the click." },
-  { icon: '📞', title: 'Leads go cold by Tuesday', body: 'Calls, web forms, and DMs land in different places. Follow-up depends on whoever sees it first. The fast businesses convert, the slow ones lose to whoever called back faster.' },
-  { icon: '⭐', title: 'Reviews are sporadic and reactive', body: "Happy customers don't think to leave a review. The unhappy ones do. Your 4.2 average is costing you more than you think on click-through." },
-  { icon: '📅', title: 'Booking lives in someone\'s head', body: 'Double-bookings, missed confirmations, no-show rates climbing. The booking tool exists but nobody trusts it to handle reminders, deposits, or rescheduling cleanly.' },
-  { icon: '💸', title: 'Ads work, but you can\'t prove it', body: "You're spending on Google or Meta. Which campaign drove that customer who walked in last Tuesday? Nobody can say. The attribution stops at the form submit." },
-  { icon: '🏢', title: 'Multi-location consistency is theoretical', body: 'Two locations, three Google Business profiles with different hours, conflicting review responses, separate quote forms. Brand consistency exists in the brand book, not in reality.' },
+  { title: 'Invisible in the local pack', body: "Competitors show up in the three-pack and on the map. You don't. 'Near me' searches own local intent and you're losing them before the click." },
+  { title: 'Leads go cold by Tuesday', body: 'Calls, web forms, and DMs land in different places. Follow-up depends on whoever sees it first. The fast businesses convert, the slow ones lose to whoever called back faster.' },
+  { title: 'Reviews are sporadic and reactive', body: "Happy customers don't think to leave a review. The unhappy ones do. Your 4.2 average is costing you more than you think on click-through." },
+  { title: 'Booking lives in someone\'s head', body: 'Double-bookings, missed confirmations, no-show rates climbing. The booking tool exists but nobody trusts it to handle reminders, deposits, or rescheduling cleanly.' },
+  { title: 'Ads work, but you can\'t prove it', body: "You're spending on Google or Meta. Which campaign drove that customer who walked in last Tuesday? Nobody can say. The attribution stops at the form submit." },
+  { title: 'Multi-location consistency is theoretical', body: 'Two locations, three Google Business profiles with different hours, conflicting review responses, separate quote forms. Brand consistency exists in the brand book, not in reality.' },
 ];
 
 const localServices = [
@@ -104,7 +104,7 @@ const fitBad = [
       heroImageAlt="Local business storefront"
     >
       <div class="btn-group">
-        <a href="/roi-call" class="btn btn--primary btn--lg">Book a Free ROI Call</a>
+        <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
         <a href="/services" class="btn btn--outline btn--lg">See what's included</a>
       </div>
     </PageHero>
@@ -133,7 +133,6 @@ const fitBad = [
         <div class="pain-grid">
           {painPoints.map((p, i) => (
             <div class:list={['pain-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <div class="pain-card__icon" aria-hidden="true">{p.icon}</div>
               <h3 class="pain-card__title">{p.title}</h3>
               <p class="pain-card__body">{p.body}</p>
             </div>
@@ -209,18 +208,18 @@ const fitBad = [
 
         <div class="fit-cols">
           <div class="fit-col fit-col--good fade-up">
-            <div class="fit-col__label">✓ Strong Fit</div>
+            <div class="fit-col__label">A strong fit</div>
             <ul class="fit-list">
               {fitGood.map((f) => (
-                <li class="fit-list__item"><span class="fit-list__icon" aria-hidden="true">✓</span><span>{f}</span></li>
+                <li class="fit-list__item"><svg class="fit-list__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{f}</span></li>
               ))}
             </ul>
           </div>
           <div class="fit-col fit-col--bad fade-up fade-up-delay-1">
-            <div class="fit-col__label">Not the Right Fit</div>
+            <div class="fit-col__label">Not the right fit</div>
             <ul class="fit-list">
               {fitBad.map((f) => (
-                <li class="fit-list__item"><span class="fit-list__icon fit-list__icon--muted" aria-hidden="true">✗</span><span>{f}</span></li>
+                <li class="fit-list__item"><svg class="fit-list__icon fit-list__icon--muted" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></svg><span>{f}</span></li>
               ))}
             </ul>
           </div>
@@ -252,7 +251,7 @@ const fitBad = [
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">Ready to be found, booked, and reviewed?</h2>
           <p class="cta-body">A free ROI call to find out exactly where customers are leaking out of your funnel, and whether this is the right fit. No pitch, no proposal. An honest conversation.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
         </div>
       </div>
     </section>

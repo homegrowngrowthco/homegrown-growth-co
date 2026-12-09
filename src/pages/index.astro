@@ -1,17 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
 
 const title = 'Homegrown Growth Co. | Fractional Growth, SEO & Demand Partner';
 const description = 'I help growing businesses get found, win more customers, and keep them coming back: SEO and AI search, demand gen, CRM, and automation from one senior partner.';
 const canonical = 'https://homegrowngrowth.co/';
-
-// The visible FAQ and the FAQPage schema both render from this array.
-const faqs = [
-  { q: 'Why this model instead of a full-time hire?', a: 'A senior growth ops leader runs $200K+ in base salary before benefits, plus a three to six month hiring runway. Most growing businesses get more value from one senior partner at 30% of that cost, with the option to scale up or step out cleanly. No severance, no recruiter fees, no learning curve.' },
-  { q: "How do I know you'll understand my business?", a: 'Every engagement starts with a structured diagnostic. Nothing gets built until there is a clear picture of your motion, your team and where the real friction is.' },
-  { q: 'Can you work with our existing team?', a: 'Yes. This is embedded work, not advisory. Everything happens inside your tools with a weekly cadence and documentation, so the team stays aligned and nothing lives in my head.' },
-  { q: 'What if we only need help for a short period?', a: 'Project-based engagements cover defined scopes: a CRM rebuild, a comp plan design, a demand gen audit, an SEO migration. Not everything needs to be ongoing.' },
-];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -61,21 +54,14 @@ const schema = {
         'https://theautomationsguide.com',
       ],
     },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    },
   ],
 };
 
 const outcomes = [
   {
     name: 'More customers',
-    blurb: 'Get found, bring people in, and turn them into customers.',
+    blurb: 'Get found, bring people in, and turn them into customers, with every lead tracked from the first click to the closed deal.',
+    visual: 'demand-generation',
     services: [
       { title: 'Website SEO & GEO', href: '/website-seo-geo', desc: 'Visible on Google and in AI answers.' },
       { title: 'Demand Generation', href: '/demand-generation', desc: 'Paid and organic, tied to revenue.' },
@@ -84,7 +70,8 @@ const outcomes = [
   },
   {
     name: 'More revenue',
-    blurb: 'Work every lead and grow what you already have.',
+    blurb: 'Work every lead and grow what you already have, in a CRM your team trusts and a forecast you can defend.',
+    visual: 'reporting-analytics',
     services: [
       { title: 'CRM Implementation', href: '/crm-implementation', desc: 'Salesforce or HubSpot, done right.' },
       { title: 'Retention & Expansion', href: '/retention-expansion', desc: 'Keep customers and grow their value.' },
@@ -93,7 +80,8 @@ const outcomes = [
   },
   {
     name: 'More time back',
-    blurb: 'Put the busywork on autopilot.',
+    blurb: 'Put the busywork on autopilot. The picture is a real lead-routing workflow in n8n, the kind of handoff that usually lives in someone\'s inbox.',
+    visual: 'process-automation',
     services: [
       { title: 'Workflows & Automation', href: '/process-automation', desc: 'Logic in systems, not in heads.' },
       { title: 'Data Enrichment & Hygiene', href: '/data-enrichment-hygiene', desc: 'Clean, deduped, compliant data, automatically.' },
@@ -102,16 +90,11 @@ const outcomes = [
   },
 ];
 
-const who = [
-  { name: 'Local & multi-location', desc: 'Restaurants, home services, medical and wellness, auto, and other businesses that need to get found and booked.', href: '/for-local-businesses', cta: 'For local businesses' },
-  { name: 'B2B & SaaS', desc: 'Software and B2B teams that need senior RevOps, GTM and demand gen without a full-time hire.', href: '/for-saas', cta: 'For B2B & SaaS' },
-];
-
 const steps = [
-  { title: 'Free ROI call', when: 'Day one', body: '30 minutes on where the money is leaking. You leave with at least one thing to act on, either way.' },
-  { title: 'Scoped proposal', when: 'The same week', body: 'A model that fits the work: retainer, project, outcome-based or audit. No bloat.' },
-  { title: 'Embedded execution', when: 'Every week', body: 'The work happens in your tools, with a weekly cadence and async access between syncs.' },
-  { title: 'Measurable ROI', when: 'Every month', body: 'A review against agreed metrics. If it is not paying off in dollars or hours, you hear it first.' },
+  { title: 'Free ROI call', when: 'Day one' },
+  { title: 'Scoped proposal', when: 'The same week' },
+  { title: 'The work, in your tools', when: 'Every week' },
+  { title: 'ROI review', when: 'Every month' },
 ];
 ---
 
@@ -145,15 +128,7 @@ const steps = [
           <p class="stat"><span class="stat__num">$1M+</span><span class="stat__label">in pipeline added in year one, from a rebuilt go-to-market motion.</span></p>
           <p class="stat"><span class="stat__num">$30K+</span><span class="stat__label">a year in wasted ad spend cut, once the attribution was real.</span></p>
         </div>
-        <div class="proof__rest">
-          <ul class="proof__list">
-            <li>A typical tech stack audit finds <strong>$50K+</strong> in savings.</li>
-            <li>Automation gives most teams back <strong>10+ hours</strong> a week.</li>
-            <li>Forecasts get <strong>2 to 4x</strong> more accurate once they run on data, not gut feel.</li>
-            <li>First measurable return usually lands in <strong>30 to 90 days</strong>.</li>
-          </ul>
-          <p class="proof__note">Representative outcomes from recent engagements. The case study write-ups are in progress. Until they are live, I'll walk you through work that matches your industry, stack and stage on a call. <a href="/case-studies" class="link">See case studies</a></p>
-        </div>
+        <p class="proof__note proof__note--line">Representative outcomes from recent engagements; the case study write-ups are in progress. <a href="/case-studies" class="link">See case studies</a></p>
       </div>
     </section>
 
@@ -161,93 +136,46 @@ const steps = [
       <div class="container">
         <div class="intro">
           <h2 id="cap-title" class="h2">Three outcomes. Twelve ways to get there.</h2>
-          <p class="lead">Pick the outcome you need. The work underneath is scoped to it, built in your tools and handed over documented.</p>
+          <p class="lead">Inside HubSpot, Salesforce, n8n, Zapier, Clay and the other tools you already pay for.</p>
         </div>
 
-        <div class="outcomes">
-          {outcomes.map((o) => (
-            <div class="outcome">
-              <div class="outcome__head">
-                <h3 class="outcome__name">{o.name}</h3>
-                <p class="outcome__blurb">{o.blurb}</p>
-              </div>
+        {outcomes.map((o, i) => (
+          <div class:list={['hrow', i % 2 === 1 && 'hrow--flip', o.visual === 'process-automation' && 'hrow--wide']}>
+            <div class="hrow__text">
+              <h3 class="hrow__name">{o.name}</h3>
+              <p class="hrow__blurb">{o.blurb}</p>
               <ul class="svc">
                 {o.services.map((s) => (
                   <li><a href={s.href}><span class="svc__name">{s.title}</span><span class="svc__desc">{s.desc}</span><svg class="svc__go" width="20" height="20" aria-hidden="true"><use href="#i-arrow" /></svg></a></li>
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
-        <p class="outcomes__also"><span>Also: <a href="/gtm-strategy">GTM Strategy</a>, <a href="/tech-stack-audit">Tech Stack Audit</a> and <a href="/sales-comp-enablement">Sales Comp &amp; Enablement</a>.</span> <a href="/services" class="link link--go">See all twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+            <ServiceVisual kind={o.visual} crop={o.visual === 'process-automation' ? 'wide' : 'auto'} class="hrow__pic" />
+          </div>
+        ))}
+
+        <p class="outcomes__also"><span>Also: <a href="/gtm-strategy">GTM Strategy</a>, <a href="/tech-stack-audit">Tech Stack Audit</a> and <a href="/sales-comp-enablement">Sales Comp &amp; Enablement</a>. Built for <a href="/for-local-businesses">local and multi-location businesses</a> and <a href="/for-saas">B2B and SaaS teams</a>.</span> <a href="/services" class="link link--go">See all twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="stack-title">
-      <div class="container">
-        <div class="tools">
-          <h2 id="stack-title" class="h2">It works inside the tools you already pay for.</h2>
-          <p class="tools__list">HubSpot, Salesforce, Clay, n8n, Zapier, Stripe, Slack and Notion. There is no new platform to buy, and if yours isn't on the list it is probably still covered.</p>
-        </div>
-
-        <div class="who">
-          <h2 class="h3 who__title">Built for growing businesses, not one kind.</h2>
-          {who.map((w) => (
-            <a class="who__item" href={w.href}>
-              <span class="who__name">{w.name}</span>
-              <span class="who__desc">{w.desc}</span>
-              <span class="link link--go">{w.cta} <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="how-title">
-      <div class="container">
-        <div class="intro">
-          <h2 id="how-title" class="h2">Four steps, no theatre.</h2>
-        </div>
-        <ol class="steps">
-          {steps.map((s, i) => (
-            <li class="step">
-              <span class="step__num" aria-hidden="true">{i + 1}</span>
-              <h3 class="step__title">{s.title}</h3>
-              <p class="step__when">{s.when}</p>
-              <p class="step__body">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section--rule" aria-labelledby="op-title">
+    <section class="section band" aria-labelledby="op-title">
       <div class="container operator">
         <div class="operator__photo">
           <img src="/images/ian-headshot.jpg" alt="Ian Chamberland, founder of Homegrown Growth Co." width="360" height="450" loading="lazy" decoding="async" />
         </div>
         <div class="operator__body">
           <h2 id="op-title" class="h2">You work with me, not a junior team.</h2>
-          <p class="lead">I'm Ian Chamberland. I spent 8+ years in growth and revenue operations, most recently as Head of Global Revenue Operations, before going independent.</p>
-          <p class="body">When you hire Homegrown Growth Co., I'm the one in your tools every week, across marketing, sales and service, and I drive adoption so the systems actually get used. I'm HubSpot Revenue Operations certified.</p>
+          <p class="lead">I'm Ian Chamberland. I spent 8+ years in growth and revenue operations, most recently as Head of Global Revenue Operations, and I'm HubSpot Revenue Operations certified.</p>
+          <ol class="msteps" aria-label="How it works">
+            {steps.map((s, i) => (
+              <li class="mstep">
+                <span class="mstep__num" aria-hidden="true">{i + 1}</span>
+                <span class="mstep__title">{s.title}</span>
+                <span class="mstep__when">{s.when}</span>
+              </li>
+            ))}
+          </ol>
           <a href="/about" class="link link--go">More about how I work <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--rule" aria-labelledby="faq-title">
-      <div class="container split">
-        <div class="split__head">
-          <h2 id="faq-title" class="h2">What new clients ask first.</h2>
-          <p class="body">Something else on your mind? Ask it on the call.</p>
-        </div>
-        <div class="faq">
-          {faqs.map((f, i) => (
-            <details open={i === 0}>
-              <summary>{f.q}<span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
         </div>
       </div>
     </section>

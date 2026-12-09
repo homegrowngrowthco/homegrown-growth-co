@@ -40,12 +40,12 @@ const schema = {
 };
 
 const painPoints = [
-  { icon: '📊', title: 'Your pipeline data is a guess', body: 'Weekly forecast is whatever the rep said in standup. Nobody knows conversion rates. Board prep takes two days of manual spreadsheet work.' },
-  { icon: '🎯', title: "GTM motion isn't repeatable yet", body: "You're closing customers, but the pattern isn't predictable. CAC climbs each quarter, the playbook lives in someone's head, and every new rep relearns it from scratch." },
-  { icon: '🏗️', title: 'CRM built for what you were, not what you are', body: "Set up when you had two reps and a simple motion. Now you have segments, channels, and a product line the original setup can't model." },
-  { icon: '🔁', title: "Manual handoffs that shouldn't exist", body: "Lead routing lives in Slack. Data entry nobody trusts. Sequences that break when a rep leaves. Everything works until it doesn't." },
-  { icon: '📡', title: 'Acquisition stalled and AI search is invisible', body: 'Paid channels plateaued. Organic traffic flat. ChatGPT, Perplexity, and Google AI Overviews are starting to send buyers, but you are not on those surfaces. The next dollar of spend is not clearly the right one.' },
-  { icon: '⏳', title: 'Your founder is still doing ops work', body: 'Growth ops fell to the CEO or head of sales because nobody else owned it. The work is getting done, just by the wrong person at the wrong cost.' },
+  { title: 'Your pipeline data is a guess', body: 'Weekly forecast is whatever the rep said in standup. Nobody knows conversion rates. Board prep takes two days of manual spreadsheet work.' },
+  { title: "GTM motion isn't repeatable yet", body: "You're closing customers, but the pattern isn't predictable. CAC climbs each quarter, the playbook lives in someone's head, and every new rep relearns it from scratch." },
+  { title: 'CRM built for what you were, not what you are', body: "Set up when you had two reps and a simple motion. Now you have segments, channels, and a product line the original setup can't model." },
+  { title: "Manual handoffs that shouldn't exist", body: "Lead routing lives in Slack. Data entry nobody trusts. Sequences that break when a rep leaves. Everything works until it doesn't." },
+  { title: 'Acquisition stalled and AI search is invisible', body: 'Paid channels plateaued. Organic traffic flat. ChatGPT, Perplexity, and Google AI Overviews are starting to send buyers, but you are not on those surfaces. The next dollar of spend is not clearly the right one.' },
+  { title: 'Your founder is still doing ops work', body: 'Growth ops fell to the CEO or head of sales because nobody else owned it. The work is getting done, just by the wrong person at the wrong cost.' },
 ];
 
 const saasServices = [
@@ -108,7 +108,7 @@ const fitBad = [
       heroImageAlt="Modern SaaS team workspace"
     >
       <div class="btn-group">
-        <a href="/roi-call" class="btn btn--primary btn--lg">Book a Free ROI Call</a>
+        <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
         <a href="/services" class="btn btn--outline btn--lg">See what's included</a>
       </div>
     </PageHero>
@@ -137,7 +137,6 @@ const fitBad = [
         <div class="pain-grid">
           {painPoints.map((p, i) => (
             <div class:list={['pain-card', 'fade-up', `fade-up-delay-${(i % 3) + 1}`]}>
-              <div class="pain-card__icon" aria-hidden="true">{p.icon}</div>
               <h3 class="pain-card__title">{p.title}</h3>
               <p class="pain-card__body">{p.body}</p>
             </div>
@@ -213,18 +212,18 @@ const fitBad = [
 
         <div class="fit-cols">
           <div class="fit-col fit-col--good fade-up">
-            <div class="fit-col__label">✓ Strong Fit</div>
+            <div class="fit-col__label">A strong fit</div>
             <ul class="fit-list">
               {fitGood.map((f) => (
-                <li class="fit-list__item"><span class="fit-list__icon" aria-hidden="true">✓</span><span>{f}</span></li>
+                <li class="fit-list__item"><svg class="fit-list__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{f}</span></li>
               ))}
             </ul>
           </div>
           <div class="fit-col fit-col--bad fade-up fade-up-delay-1">
-            <div class="fit-col__label">Not the Right Fit</div>
+            <div class="fit-col__label">Not the right fit</div>
             <ul class="fit-list">
               {fitBad.map((f) => (
-                <li class="fit-list__item"><span class="fit-list__icon fit-list__icon--muted" aria-hidden="true">✗</span><span>{f}</span></li>
+                <li class="fit-list__item"><svg class="fit-list__icon fit-list__icon--muted" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></svg><span>{f}</span></li>
               ))}
             </ul>
           </div>
@@ -256,7 +255,7 @@ const fitBad = [
         <div class="fade-up">
           <h2 class="display-lg section-title title--on-dark-spaced">Ready to own growth operations end-to-end?</h2>
           <p class="cta-body">A free thirty-minute call to map where your GTM is leaking, what's possible if it's rebuilt, and whether this is a fit. No pitch, no proposal. An honest conversation.</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
+          <a href="/roi-call" class="btn btn--slate btn--lg">Book a free ROI call</a>
         </div>
       </div>
     </section>

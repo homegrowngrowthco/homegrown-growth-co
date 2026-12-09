@@ -5,6 +5,8 @@
 // related services, CTA) and builds the @graph JSON-LD (Service +
 // BreadcrumbList + FAQPage) from the same data.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceVisual from './ServiceVisual.astro';
+import CtaClose from './CtaClose.astro';
 
 interface Faq {
   q: string;
@@ -122,12 +124,12 @@ const schema = {
             </h1>
             <p class="page-hero__sub fade-up fade-up-delay-2">{subtitle}</p>
             <div class="btn-group fade-up fade-up-delay-3">
-              <a href="/roi-call" class="btn btn--primary btn--lg">Book Your Free ROI Call</a>
-              <a href="/services" class="btn btn--outline btn--lg">View All Services</a>
+              <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+              <a href="/services" class="link link--go">All twelve services <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </div>
           </div>
-          <div class="page-hero__visual fade-up fade-up-delay-1" aria-hidden="true">
-            <img src={heroImage} alt="" class="page-hero__image" loading="eager" fetchpriority="high" decoding="async" width="972" height="778" />
+          <div class="page-hero__pic fade-up fade-up-delay-1">
+            <ServiceVisual kind={slug} />
           </div>
         </div>
       </div>
@@ -157,10 +159,10 @@ const schema = {
           <div class="included-row__intro">
             <p class="service-hook">{hook}</p>
           </div>
-          <div class="included-row__list">
-            <h2 class="included-row__title">What's included</h2>
-            <ul class="plain-list plain-list--lg">
-              {whatsIncluded.map((item) => <li>{item}</li>)}
+          <div class="included-row__list included">
+            <h2 class="included__title included__title--lg">What's included</h2>
+            <ul class="ticks ticks--lg">
+              {whatsIncluded.map((item) => <li><svg class="ticks__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg><span>{item}</span></li>)}
             </ul>
           </div>
         </div>
@@ -202,15 +204,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="cta-section" aria-label="Call to action">
-      <div class="container container--narrow text-center">
-        <div class="fade-up">
-          <h2 class="display-lg section-title title--on-dark-spaced">{ctaHeadline}</h2>
-          <p class="cta-body">{ctaBody}</p>
-          <a href="/roi-call" class="btn btn--slate btn--lg">Book Your Free ROI Call</a>
-        </div>
-      </div>
-    </section>
+    <CtaClose id="service-cta-title" title={ctaHeadline} body={ctaBody} />
 
   </main>
 </BaseLayout>

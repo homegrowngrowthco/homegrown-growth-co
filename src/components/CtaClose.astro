@@ -1,0 +1,22 @@
+---
+// The closing call to action (op #1893): slate block, one sun-yellow button with the one wording used
+// site-wide ("Book a free ROI call"), and a human line beside it.
+interface Props { id: string; title: string; body: string; }
+const { id, title, body } = Astro.props;
+---
+
+<section class="cta-close" aria-labelledby={id}>
+  <div class="container cta-close__grid">
+    <div>
+      <h2 id={id} class="h2 cta-close__title">{title}</h2>
+      <p class="cta-close__body">{body}</p>
+    </div>
+    <div class="cta-close__act">
+      <a href="/roi-call" class="btn btn--primary btn--lg">Book a free ROI call</a>
+      <p class="human">
+        <img src="/images/ian-headshot.jpg" alt="" width="44" height="44" loading="lazy" decoding="async" />
+        <span>30 minutes with me, Ian. No pitch deck, and you leave with a next step.</span>
+      </p>
+    </div>
+  </div>
+</section>
