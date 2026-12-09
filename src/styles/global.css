@@ -1329,3 +1329,7 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 .steps-band { padding-bottom: clamp(40px, 4vw, 64px); }
 .steps-band + .section { padding-top: clamp(40px, 4vw, 64px); }
 @media (max-width: 599px) { .builtfor__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* service pages: an even split so the n8n capture shows its labels at 13px or more */
+.svc-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 899px) { .svc-hero__inner { grid-template-columns: minmax(0, 1fr); } }
