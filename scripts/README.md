@@ -1,5 +1,21 @@
 # scripts/
 
+## dash-scan.mjs
+
+Fails the build on an em dash (U+2014) or en dash (U+2013) in `src/pages`,
+`src/content` or `src/data`, as the character or as an HTML entity (`&mdash;`,
+`&ndash;`, `&#8212;`, `&#8211;` and the hex forms). A plain hyphen is never
+flagged. Runs as `prebuild`, so every `npm run build` (CI and Netlify) runs it,
+and as its own step in `.github/workflows/deploy.yml` after its selftest.
+
+```
+npm run qa:dashes            # prints file:line:column per hit, exits 1 on any
+npm run qa:dashes-selftest   # planted em, en, entity and a clean hyphen file
+```
+
+Fix a hit by rewriting the sentence (a comma, a period, "to" for a range,
+parentheses), never by swapping in a spaced hyphen. Added op #1946.
+
 ## gsc-index-status.py
 
 Pulls the live Google index status for every sitemap URL via the Search Console

@@ -19,6 +19,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Ian never publishes em or en dashes (op #1946). The selftest proves the
+      # scan catches a planted dash; the scan itself also runs as `prebuild`, so
+      # `npm run build` (here and on Netlify) fails on any hit.
+      - name: Dash scan (selftest, then src/pages, src/content, src/data)
+        run: npm run qa:dashes-selftest && npm run qa:dashes
+
       - name: Build Astro site
         run: npm run build
 
