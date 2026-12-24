@@ -804,8 +804,9 @@ h4, h5, h6 { font-family: var(--font-text); font-weight: 700; color: var(--text)
    ============================================================ */
 .pic { margin: 0; min-width: 0; }
 .pic__dg { background: var(--band); border-radius: var(--r); padding: clamp(18px, 2.6vw, 36px); }
-.pic--shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); background: #F5F5F5; }
+.pic--shot img, .pic--slot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r); background: #F5F5F5; }
 .pic__cap { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--text-3); max-width: 38em; }
+.pic__credit { display: block; margin-top: 2px; font-size: 13px; }
 .dg { width: 100%; height: auto; overflow: visible; }
 .dg text { font-family: var(--font-text); fill: var(--text); }
 .dg .t { font-size: 19px; font-weight: 700; }
@@ -1064,7 +1065,7 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 }
 @media (max-width: 599px) {
   .pic__dg { margin: 0 calc(var(--pad) * -1); padding: 14px 8px; border-radius: 0; }
-  .pic--shot img { width: calc(100% + var(--pad) * 2); max-width: none; margin: 0 calc(var(--pad) * -1); border-radius: 0; border-left: 0; border-right: 0; }
+  .pic--shot img, .pic--slot img { width: calc(100% + var(--pad) * 2); max-width: none; margin: 0 calc(var(--pad) * -1); border-radius: 0; border-left: 0; border-right: 0; }
   .operator__photo img { max-width: 200px; }
   .included, .included-row__list.included { padding: 18px 18px 8px; }
   .pmodel__field { grid-template-columns: minmax(0, 1fr); }
@@ -1306,7 +1307,7 @@ svg.fit-list__icon { width: 18px; height: 18px; margin-top: 3px; fill: none; str
 }
 @media (max-width: 599px) {
   .pic__dg { margin: 0; padding: 12px 6px; border: 1px solid var(--line); border-radius: var(--r); }
-  .pic--shot img { width: 100%; margin: 0; border: 1px solid var(--line); border-radius: var(--r); }
+  .pic--shot img, .pic--slot img { width: 100%; margin: 0; border: 1px solid var(--line); border-radius: var(--r); }
   .dg .t { font-size: 21px; }
   .dg .t--sm { font-size: 20.5px; }
   .dg .t--xs { font-size: 19px; }
