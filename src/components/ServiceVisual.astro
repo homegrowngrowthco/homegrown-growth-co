@@ -4,10 +4,13 @@
 // service shows a small diagram that explains how the work runs. Diagrams carry no numbers and no invented results.
 // Text sizes are set so nothing shows under 12px at 390, 820 or 1440 (viewBox 520 wide; smallest text 18 units).
 //
-// IMAGE SLOTS waiting for Ian's screenshots (HubSpot or Salesforce, real UI, client data blurred):
-//   crm-record           used on /crm-implementation and the CRM block on /services
-//   reporting-dashboard  used on /reporting-analytics and the Reporting block on /services
-// To fill a slot: put the file in public/images/slots/ and set its `src` below. The diagram stays as the fallback.
+// IMAGE SLOTS (real product screens, credited in the caption):
+//   crm-record           used on /crm-implementation and the CRM block on /services. Filled (op #1993): HubSpot's own
+//                        sample company record, from HubSpot's product blog, credited "Image: HubSpot".
+//   reporting-dashboard  used on /reporting-analytics and the Home "More revenue" row. Still the diagram: no plain,
+//                        current HubSpot dashboard picture passed review (op #1993).
+// To fill a slot: put the file in public/images/slots/ and set its `src`, `width`, `height`, `alt`, `caption` and
+// `credit` below. A slot with no `src` shows its diagram.
 interface Props {
   kind: string;
   /** 'branch' swaps the n8n canvas for the hand-drawn 'workflow-rule' diagram (Services index; the canvas stays on home and /process-automation). */
@@ -17,8 +20,17 @@ interface Props {
 }
 const { kind, crop, caption = true, class: cls } = Astro.props;
 
-const SLOTS: Record<string, { name: string; src: string | null; alt: string }> = {
-  'crm-implementation': { name: 'crm-record', src: null, alt: 'A company record in the CRM with its contacts, deals and activity' },
+type Slot = { name: string; src: string | null; width?: number; height?: number; alt: string; caption?: string; credit?: string };
+const SLOTS: Record<string, Slot> = {
+  'crm-implementation': {
+    name: 'crm-record',
+    src: '/images/slots/hubspot-company-record.png',
+    width: 1400,
+    height: 875,
+    alt: 'A sample company record in HubSpot: the company name, website and phone with a Snapshot of owner, lead status and lifecycle stage on the left, company details and recent website visits in the middle, and the linked contact plus Deals, Companies and Tickets cards on the right.',
+    caption: 'A sample company record in HubSpot: the company details in the middle, with its contacts, deals and tickets linked on the right.',
+    credit: 'Image: HubSpot',
+  },
   'reporting-analytics': { name: 'reporting-dashboard', src: null, alt: 'A pipeline report in the CRM' },
 };
 const slot = SLOTS[kind];
@@ -40,7 +52,8 @@ const CAPTIONS: Record<string, string> = {
   'local-loop':'The loop a local business runs on: every lead answered, every job followed by a review request.',
 };
 const k = kind === 'sales-comp-enablement' ? 'sales-comp' : (kind === 'process-automation' && crop === 'branch' ? 'workflow-rule' : kind);
-const cap = CAPTIONS[k];
+const filled = slot && slot.src ? slot : null;
+const cap = filled && filled.caption ? filled.caption : CAPTIONS[k];
 const mid = `ah-${k}`;
 ---
 
@@ -50,8 +63,8 @@ const mid = `ah-${k}`;
       <source media="(max-width: 599px)" srcset="/images/n8n-lead-path-phone.png" width="868" height="358" />
       <img src="/images/n8n-lead-routing-v2.png" width="1380" height="752" loading="lazy" decoding="async" alt="An n8n workflow: Website form sent, then Already in the CRM?. If true, Tell the owner in Slack. If false, Create the contact in HubSpot." />
     </picture>
-  ) : slot && slot.src ? (
-    <img src={slot.src} alt={slot.alt} loading="lazy" decoding="async" />
+  ) : filled ? (
+    <img src={filled.src} width={filled.width} height={filled.height} alt={filled.alt} loading="lazy" decoding="async" />
   ) : (
     <div class="pic__dg">
       {k === 'website-seo-geo' && (
@@ -320,5 +333,4 @@ const mid = `ah-${k}`;
       )}
     </div>
   )}
-  {caption && cap && <figcaption class="pic__cap">{cap}</figcaption>}
-</figure>
+  {caption && cap && <figcaption class="pic__cap">{cap}{filled && filled.credit && <span class="pic__credit">{filled.credit}</span>}</figcaption>}</figure>
